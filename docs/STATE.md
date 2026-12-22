@@ -9,6 +9,7 @@ Last updated: 22 December 2026.
 | Fractions, decimals, percentages | Maths | `fdp.html` | converter grid, multiplier machine | A–D + scheme |
 | The turning effect | Physics | `moments.html` | balance beam | A–D + scheme |
 | Speed, distance, time | Physics | `speed.html` | journey machine, solver | A–D + scheme |
+| The human musculoskeletal system | Biology | `musculoskeletal.html` | bone map, elbow model, 40 practice problems | A–D + scheme |
 | Gas exchange | Biology | `respiration.html` | lung machine, alveoli lab | A–D + scheme |
 | The human circulatory system | Biology | `circulation.html` | double-circuit machine, pressure drop | the two biology mocks |
 | Ecosystems, habitats and food webs | Biology | `ecosystems.html` | food-web machine, energy pyramid | the two biology mocks |
@@ -222,6 +223,17 @@ Five pages, all on the `respiration.html` engine: `digital.html`, `spreadsheets.
 - **Papers: A–D + scheme on all five**, in `tools/papers/computing_<page>.py` → `sheets/computing-<page>-paper-a..d.pdf` plus `-answers.pdf`. Each generator carries its own independent evaluator (spreadsheet formulas, truth tables, HTML/CSS checkers, WCAG contrast) and asserts 30 marks. They monkeypatch layout helpers inside the generator rather than editing `paper_lib.py` (keep-stem-with-first-part, taller grids, drawn gate symbols, code listings); folding those into `paper_lib.py` would be a tidy-up, but re-render every paper if you do.
 
 (This paragraph used to sit under the Hindi heading by mistake; it was moved here on 22 December 2026.)
+
+## Biology — Unit 2.1
+
+Added 22 December 2026. `musculoskeletal.html` covers the skeleton, synovial joints, connective tissues,
+antagonistic pairs and the difference between active movement and controlled lowering.
+The bone map has 12 prompts. The elbow has six puzzles and models two muscles without gravity.
+The 40 ladder ticks use stable array positions in `S.lab` and are separate from the 30 marks.
+Run `node tools/test_musculoskeletal.js` for the controls, arithmetic, saved answers and hub progress.
+`tools/papers/bio_musculoskeletal.py` generates four 30-mark papers and the tutor booklet.
+The existing biology mocks still cover 2.2, 2.3, 3.1 and 3.2. All six video links passed oEmbed.
+The models were previewed at 390 px. Full videos and physical phones remain unchecked.
 
 ## Biology — circulation, ecosystems, human impact, and two mocks
 
