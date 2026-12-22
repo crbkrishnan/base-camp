@@ -250,6 +250,33 @@
           font-size: 18px;
         }
       }
+      #path {
+        margin: 18px 0;
+        padding: 17px 22px;
+        border-left: 5px solid var(--green);
+      }
+      #path p {
+        margin-bottom: 10px;
+        font-size: 15px;
+      }
+      #path h3 {
+        margin: 4px 0;
+      }
+      #path button {
+        margin: 4px 0;
+      }
+      .skill {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(60px, 32%) auto;
+        gap: 10px;
+        align-items: center;
+        font-size: 15px;
+        margin: 6px 0;
+      }
+      meter {
+        width: 100%;
+        accent-color: var(--green);
+      }
     </style>
   </head>
   <body>
@@ -257,6 +284,7 @@
       <header><a href="index.html">← Base Camp</a> English / Grade 7</header>
       <h1>Reading <em>Detective</em></h1>
       <p>What does the writer leave unsaid? Find a clue and make your case.</p>
+      <aside class="card" id="path" aria-label="My reading path"></aside>
       <nav aria-label="Practice modes"></nav>
       <div class="grid">
         <article class="card"></article>
@@ -490,6 +518,404 @@
             'Could the room be a success for more than one reason? What evidence supports each?',
           ],
         },
+        {
+          title: 'The spare chair',
+          kind: 'Fiction · school life',
+          level: 0,
+          lines: [
+            'When Dev entered the art room, every table looked full. He stopped by the door, holding his sketchbook against his chest.',
+            'Mina looked up. She lifted her heavy bag off the chair beside her and slid it under the table.',
+            '“I needed more space for my paints,” she said to nobody in particular. She nudged the empty chair towards Dev with her foot.',
+            'Dev sat down. By the end of the lesson, two pencils were moving across the same sheet of paper.',
+          ],
+          items: [
+            [
+              'What was on the chair?',
+              ['A bag', 'A sketchbook', 'Some paints'],
+              0,
+              'Mina lifts her bag off the chair.',
+            ],
+            [
+              'What does “nudged” mean here?',
+              ['Pulled hard', 'Painted over', 'Pushed gently'],
+              2,
+              'Mina moves the chair a little with her foot.',
+            ],
+            [
+              '“Give one clue” asks for…',
+              ['A guess about tomorrow', 'One relevant detail', 'A list of characters'],
+              1,
+              'A clue is a detail you can point to.',
+            ],
+            [
+              'Why might Dev stop by the door?',
+              ['He is leaving early', 'He has lost his book', 'He is unsure where to sit'],
+              2,
+              'The tables look full to him.',
+            ],
+            [
+              'Which detail suggests that the pupils work together?',
+              ['The same sheet of paper', 'The heavy bag', 'The door'],
+              0,
+              'Two pencils share one page.',
+            ],
+            [
+              'Why end with two moving pencils?',
+              [
+                'To price the materials',
+                'To show the pupils working together without naming them',
+                'To explain how to sharpen a pencil',
+              ],
+              1,
+              'The shared activity shows how things have changed.',
+            ],
+            [
+              'Which idea goes beyond the story?',
+              ['Dev sits down', 'Mina moves her bag', 'They have always been best friends'],
+              2,
+              'We know nothing about earlier lessons.',
+            ],
+          ],
+          write: 'How does Dev’s situation change?',
+          model:
+            'Dev first “stopped” at the door, unsure where to sit. By the end, the “same” sheet suggests he has a partner.',
+          question: 'Was Mina simply making room for her paints?',
+          choices: [
+            'Yes, she mentions paints.',
+            'She may be quietly inviting Dev.',
+            'She wants Dev to go away.',
+          ],
+          responses: [
+            'Who benefits from the newly empty chair?',
+            'What movement makes the invitation clearer?',
+            'Would she move the chair closer if she wanted him to leave?',
+          ],
+          clues: ['“heavy bag”', '“towards Dev”', '“my paints”'],
+          best: 1,
+          zoom: /towards|dev/i,
+          feedback: [
+            'Weight tells us about the bag. Which way does the chair move?',
+            '',
+            'Those are her words. What do her feet do?',
+          ],
+          hints: [
+            'Look for an action.',
+            'Reread paragraph three.',
+            'Which way does the chair move?',
+            'How can someone offer a seat without speaking?',
+          ],
+          example:
+            '“Towards Dev” gives the chair a direction. She makes it easy for him to sit beside her without having to ask.',
+          starters: [
+            'Where does Dev stop?',
+            'How might Dev feel at the door?',
+            'Why might Mina mention paints?',
+            'What does “nudged” add to “moved”?',
+            'Could Mina need space and want to help Dev? Explain both.',
+          ],
+        },
+        {
+          title: 'The missing labels',
+          kind: 'Non-fiction · garden log',
+          level: 0,
+          lines: [
+            'On Monday our class planted beans and peas in two trays. We put a paper label in each tray and left both on the windowsill.',
+            'On Tuesday the labels were soggy. The ink had run into blue clouds. We could still see the paper but could not read a single letter.',
+            'The monitor remembered watering both trays from above. She suggested we put new labels on the outside of the trays.',
+            'Luckily, our class photograph from Monday showed the words clearly. We used it to label the trays again.',
+          ],
+          items: [
+            [
+              'Where did the class leave the trays?',
+              ['In the hall', 'On the windowsill', 'In the garden'],
+              1,
+              'The first entry names the windowsill.',
+            ],
+            [
+              'What does “soggy” mean?',
+              ['Very wet', 'Very small', 'Very old'],
+              0,
+              'The ink has spread after watering.',
+            ],
+            [
+              '“Describe the problem” means…',
+              ['Name every pupil', 'Suggest a different plant', 'Say what went wrong'],
+              2,
+              'Describe the difficulty before solving it.',
+            ],
+            [
+              'Why put labels outside the trays?',
+              ['To give the seeds light', 'To keep water off the labels', 'To change the plants'],
+              1,
+              'Water from above could soak labels inside.',
+            ],
+            [
+              'What helped the class identify each tray?',
+              ['The blue ink stains', 'The height of the plants', 'A photograph showing the words'],
+              2,
+              'The last entry tells us how they recovered the information.',
+            ],
+            [
+              'What do “blue clouds” help us picture?',
+              ['Ink spreading into fuzzy shapes', 'A rainstorm outside', 'A new flower'],
+              0,
+              'The edges of the letters have blurred.',
+            ],
+            [
+              'What remains unknown?',
+              ['Which seeds grew first', 'Where the labels were', 'What the class planted'],
+              0,
+              'The log ends before any growth is reported.',
+            ],
+          ],
+          write: 'How does the writer show that the original labels were useless?',
+          model:
+            'They could not read “a single letter”. “Single” stresses that even the smallest part of the message was lost.',
+          question: 'Did the paper labels disappear?',
+          choices: [
+            'Yes, they washed away.',
+            'The paper stayed but the words were lost.',
+            'Someone stole them.',
+          ],
+          responses: [
+            'What could the class still see?',
+            'Which phrase proves the paper remained?',
+            'What evidence would theft leave?',
+          ],
+          clues: ['“still see the paper”', '“both trays”', '“new labels”'],
+          best: 0,
+          zoom: /still|paper/i,
+          feedback: [
+            '',
+            'This counts trays. Look for what the class could see.',
+            'New labels tell us about the solution. What was left of the old ones?',
+          ],
+          hints: [
+            'Separate the paper from the words.',
+            'Find the Tuesday entry.',
+            'Look before “but”.',
+            'What stayed visible even after the ink ran?',
+          ],
+          example:
+            'The class could “still see the paper”. “Still” means the paper remained even though the writing was unreadable.',
+          starters: [
+            'What did the class plant?',
+            'What probably caused the ink to spread?',
+            'Why use the photograph?',
+            'Why compare ink to clouds?',
+            'Could a label be present but useless? Explain both parts.',
+          ],
+        },
+        {
+          title: 'The second bow',
+          kind: 'Fiction · backstage',
+          level: 2,
+          lines: [
+            'For six weeks I had waited for the curtain call. In my bedroom I had practised the exact depth of my bow, somewhere between a polite nod and a search for a missing coin.',
+            'On opening night the lights failed halfway through my final speech. From the wings came a familiar click. A narrow pool of light settled on my shoes, climbed to my face and stayed there. I finished to a roar.',
+            'At the curtain call I bowed exactly as planned. Behind the scenery, Jo was winding the cable around an old bicycle lamp. Nobody had written her name in the programme.',
+            'I took another bow. This one went sideways, towards the gap in the curtains. The audience, thinking I had forgotten where they were, laughed. From the dark came two small clicks.',
+            'In the review the next morning, the critic praised my “delightful comic timing”. I cut out the paragraph and slipped it into Jo’s toolbox.',
+          ],
+          items: [
+            [
+              'When did the lights fail?',
+              ['During the first bow', 'During rehearsals', 'During the final speech'],
+              2,
+              'The failure interrupts the final speech on opening night.',
+            ],
+            [
+              'What are “the wings” here?',
+              ['Areas beside the stage', 'Parts of a costume', 'Seats above the stage'],
+              0,
+              'The click comes from beside the performance, where Jo works.',
+            ],
+            [
+              'To contrast the two bows, which approach works best?',
+              [
+                'Describe only the audience',
+                'Explain how their directions and purposes differ',
+                'Count the clicks',
+              ],
+              1,
+              'A contrast needs both actions and a meaningful difference.',
+            ],
+            [
+              'What do the two small clicks most likely mean?',
+              ['The audience wants silence', 'Jo acknowledges the gesture', 'The critic is taking notes'],
+              1,
+              'The earlier click links the sound to Jo’s lamp.',
+            ],
+            [
+              'Which clue best supports the idea that Jo’s work went uncredited?',
+              ['The cable was wound up', 'The audience laughed', 'Her name was missing from the programme'],
+              2,
+              'The public record omits her contribution.',
+            ],
+            [
+              'Why include the critic’s praise at the end?',
+              [
+                'It highlights the gap between public interpretation and private meaning',
+                'It proves Jo wrote the review',
+                'It establishes the exact time of the performance',
+              ],
+              0,
+              'The critic sees comedy where the reader can see thanks.',
+            ],
+            [
+              'Which claim is too certain?',
+              ['The narrator rehearsed a bow', 'The critic deliberately ignored Jo', 'The audience laughed'],
+              1,
+              'There is no evidence the critic knew about Jo.',
+            ],
+          ],
+          write: 'How does the meaning of the bow change across the story?',
+          model:
+            'The first bow is “exactly as planned”, a rehearsed claim to applause. “Sideways” turns the second away from the audience, directing recognition towards Jo.',
+          question: 'Was the second bow just a joke for the audience?',
+          choices: [
+            'Yes, even the critic laughed at the timing.',
+            'It might be a private thank-you.',
+            'The narrator must have forgotten the rehearsal.',
+          ],
+          responses: [
+            'Can a comic effect happen without comic intent?',
+            'Which physical detail identifies the intended recipient?',
+            'How precisely does the narrator describe the movement?',
+          ],
+          clues: ['“delightful comic timing”', '“finished to a roar”', '“towards the gap in the curtains”'],
+          best: 2,
+          zoom: /towards|gap|curtains/i,
+          feedback: [
+            'That is an outsider’s interpretation. Where is the narrator looking?',
+            'The roar comes before either bow. Follow the second movement.',
+            '',
+          ],
+          hints: [
+            'Separate the audience’s reaction from the narrator’s intention.',
+            'Who is missing from the programme?',
+            'Trace the direction of the second bow.',
+            'How does leaving the review in the toolbox repeat that gesture?',
+          ],
+          example:
+            '“Towards the gap” redirects the bow to the hidden helper. Leaving the praise in Jo’s toolbox repeats that private act of giving credit.',
+          starters: [
+            'Where is the clipping left?',
+            'What might the clicks communicate?',
+            'Why give Jo the review?',
+            'How does the comparison with a missing coin set the tone?',
+            'How might the audience and Jo interpret the same bow differently?',
+          ],
+        },
+        {
+          title: 'A river returns?',
+          kind: 'Non-fiction · local news',
+          level: 2,
+          lines: [
+            '“Our river is alive again,” declared the banner at Saturday’s clean-up. Beneath it the mayor held up two surveys. Five kinds of bird had been recorded last autumn. This spring the count was twelve.',
+            'The volunteers deserve their applause. They have hauled three vanloads of plastic from the bank and cleared a path that had been impassable for years. I walked its length yesterday without once climbing a fence.',
+            'But turn the spring survey over. In small print, below the sponsors’ names, it lists six observers, each watching for an hour at sunrise. The autumn sheet carries a single signature. Its author had spent twenty minutes there at noon.',
+            'The old path, moreover, ended at the mill. The new one reaches a reed bed where four of the twelve kinds were spotted and where last year’s observer could not go.',
+            'Next autumn the bird club plans to repeat the spring route at dawn with six watchers. Until then, I would happily put my name to a slightly shorter banner. “Our river is easier to see.”',
+          ],
+          items: [
+            [
+              'Where were four kinds of bird spotted?',
+              ['At the mill', 'In the reed bed', 'By the fence'],
+              1,
+              'The fourth paragraph specifies the reed bed.',
+            ],
+            [
+              'What does “impassable” suggest about the old path?',
+              ['It was unpopular', 'It lacked a sign', 'People could not get through'],
+              2,
+              'Clearing it lets the writer walk without climbing a fence.',
+            ],
+            [
+              '“Evaluate the mayor’s claim” asks you to…',
+              [
+                'Weigh the evidence and its limits',
+                'Repeat the two counts',
+                'Describe the banner’s lettering',
+              ],
+              0,
+              'Evaluation calls for a judgement supported by reasons.',
+            ],
+            [
+              'Why might the later count be higher even without more kinds of bird living there?',
+              [
+                'The banner attracted birds',
+                'The volunteers removed the mill',
+                'More people searched a larger area for longer',
+              ],
+              2,
+              'Effort and access changed between surveys.',
+            ],
+            [
+              'What most directly supports improved public access?',
+              [
+                'The writer walked the path without climbing a fence',
+                'Six people signed up',
+                'The count rose to twelve',
+              ],
+              0,
+              'The writer experienced the change in access directly.',
+            ],
+            [
+              'What is the effect of “turn the spring survey over”?',
+              [
+                'It tells us the writer dislikes surveys',
+                'It invites the reader to inspect overlooked evidence',
+                'It reveals the mayor wrote both surveys',
+              ],
+              1,
+              'The direct instruction draws attention to the small print.',
+            ],
+            [
+              'What will still differ when the club repeats the spring method next autumn?',
+              ['Number of watchers', 'Route', 'Season'],
+              2,
+              'Matching route, time of day and team size leaves a seasonal difference.',
+            ],
+          ],
+          write: 'How does the final banner qualify the opening claim?',
+          model:
+            '“Easier to see” shifts the claim from recovery to visibility. The writer can verify better access while the surveys leave actual recovery uncertain.',
+          question: 'Does the writer dismiss everything the volunteers achieved?',
+          choices: [
+            'Yes, the writer questions the survey.',
+            'No, the writer separates access from recovery.',
+            'No, the writer accepts the whole banner.',
+          ],
+          responses: [
+            'Which achievement does the writer describe from experience?',
+            'What could the writer verify personally?',
+            'Why replace the banner if the first wording was accurate?',
+          ],
+          clues: ['“without once climbing a fence”', '“a single signature”', '“twelve”'],
+          best: 0,
+          zoom: /without|once|fence|climbing/i,
+          feedback: [
+            '',
+            'The signature describes survey effort. Look for a first-hand experience.',
+            'A count is open to interpretation. What did the writer do personally?',
+          ],
+          hints: [
+            'Distinguish a cleaner path from a healthier river.',
+            'Reread the second paragraph.',
+            'What barrier no longer interrupts the walk?',
+            'Which claim does the new banner keep?',
+          ],
+          example:
+            '“Without once climbing a fence” shows that the entire walk is now possible. The writer credits that change while questioning whether bird life has recovered.',
+          starters: [
+            'How long did the first observer watch?',
+            'What might the banner lead readers to assume?',
+            'Why does the club plan a repeat survey?',
+            'What is the effect of “slightly shorter”?',
+            'Could both counts be accurate but the comparison misleading? Explain.',
+          ],
+        },
       ];
       const modes = ['Diagnostic', 'Socratic tutor', 'Question setter'];
       const tasks = [
@@ -544,16 +970,225 @@
       }
       const record = () => state.records[state.which];
       const current = () => cases[state.which];
+      const levels = ['Supported', 'Core', 'Stretch'];
+      const levelOf = (i) => cases[i].level ?? 1;
+      const tips = [
+        'Name the person or place in the question. Scan for that name and read the whole sentence.',
+        'Swap the word for a simpler one. Does it fit the action before and after it?',
+        'Circle the command word in your mind. Do you need one clue, a comparison or a judgement?',
+        'Join two details. What would explain both without adding a new event?',
+        'Cover the rest of the passage. Does your chosen phrase still support your claim?',
+        'Replace the writer’s word with a plain one. What feeling or image disappears?',
+        'Ask what else could explain the same clue. Which part is certain and which is a guess?',
+      ];
+      // Keep first completions separate from replaceable work. Legacy records have no dates.
+      function snapshot(r) {
+        return {
+          answers: [...r.answers],
+          marks: [...r.marks],
+          guided: !!(r.usedPractice || r.tutor.stage || r.setter.i || r.setter.entries.some((e) => e.review)),
+        };
+      }
+      function plan() {
+        const done = state.records
+          .map((r, i) => ({ i, first: r.first }))
+          .filter((x) => x.first)
+          .sort((a, b) => a.first.order - b.first.order);
+        const counts = tips.map(
+          (_, j) => done.filter((x) => x.first.answers[j] === cases[x.i].items[j][2]).length
+        );
+        const focus = counts.findIndex((v) => v < done.length && v === Math.min(...counts));
+        const last = done.at(-1);
+        let target = 1,
+          reason = 'Start with the two core passages to try fiction and non-fiction.';
+        if (last && done.length >= 2) {
+          const score = cases[last.i].items.filter((item, j) => last.first.answers[j] === item[2]).length;
+          const delta = score <= 3 ? -1 : score >= 6 && !last.first.guided ? 1 : 0;
+          target = Math.max(0, Math.min(2, levelOf(last.i) + delta));
+          reason =
+            'On “' +
+            cases[last.i].title +
+            '” you got ' +
+            score +
+            (last.first.legacy ? '/7 in your saved work. ' : '/7 on your first try. ') +
+            (last.first.guided ? 'You used practice first, so this result won’t move you up. ' : '') +
+            (target < levelOf(last.i)
+              ? 'Try a shorter text with more direct clues.'
+              : target > levelOf(last.i)
+              ? 'Try a text with more layers.'
+              : 'Practise at this level again.');
+        }
+        const pending = cases.map((_, i) => i).filter((i) => !state.records[i].first);
+        const distance = (i) => Math.abs(levelOf(i) - target);
+        const sameGenre = (i) =>
+          last && cases[i].kind.split(' ·')[0] === cases[last.i].kind.split(' ·')[0] ? 1 : 0;
+        pending.sort(
+          (a, b) => distance(a) - distance(b) || levelOf(a) - levelOf(b) || sameGenre(a) - sameGenre(b)
+        );
+        const next = pending[0];
+        if (next === undefined)
+          reason =
+            'You have tried all six passages. Choose a passage to revisit or set questions for another reader.';
+        else if (levelOf(next) !== target)
+          reason += ' The closest unused level is ' + levels[levelOf(next)] + '.';
+        return { done, counts, focus, next, reason };
+      }
+      function recommendation(p) {
+        const { next, reason } = p;
+        return (
+          '<p>' +
+          reason +
+          '</p>' +
+          (next === undefined
+            ? btn('mode2', 'Set questions', '')
+            : next === state.which && state.mode === 0
+            ? '<strong>Continue below · ' + cases[next].title + '</strong>'
+            : btn('recommend', 'Read ' + cases[next].title + ' · ' + levels[levelOf(next)]))
+        );
+      }
+      function progressView(p) {
+        const { done, counts, focus } = p;
+        const n = done.length;
+        const summary =
+          focus >= 0
+            ? 'Focus on ' + skills[focus].toLowerCase()
+            : n
+            ? 'Try explaining two possible readings.'
+            : 'Start with “The last crossing”.';
+        const scoreRows = counts
+          .map(
+            (v, j) =>
+              '<div class="skill"><span>' +
+              skills[j] +
+              '</span><meter min="0" max="' +
+              n +
+              '" value="' +
+              v +
+              '"></meter><b>' +
+              v +
+              '/' +
+              n +
+              '</b></div>'
+          )
+          .join('');
+        const reviewed = checks
+          .map((s, j) => '<li>' + s + ' ' + done.filter((x) => x.first.marks[j]).length + '/' + n + '</li>')
+          .join('');
+        return (
+          '<small>My reading path · ' +
+          n +
+          '/6 complete</small><h3>' +
+          summary +
+          '</h3>' +
+          (focus >= 0 ? '<p>' + tips[focus] + '</p>' : '') +
+          recommendation(p) +
+          (n
+            ? '<details><summary>My first attempts and writing checks</summary><p>Correct choices across different passages. Retakes stay out of these totals.</p>' +
+              scoreRows +
+              '<h3>Writing · self-checks</h3><ul>' +
+              reviewed +
+              '</ul><h3>First attempts</h3>' +
+              done
+                .map(
+                  ({ i, first }) =>
+                    '<p>' +
+                    cases[i].title +
+                    ' · ' +
+                    cases[i].items.filter((x, j) => first.answers[j] === x[2]).length +
+                    '/7' +
+                    (first.legacy ? ' · imported score' : first.guided ? ' · practised first' : '') +
+                    '</p>'
+                )
+                .join('') +
+              '</details>'
+            : '')
+        );
+      }
+      // A retry here is coaching, never another scored attempt.
+      function practiceSkill(r) {
+        const focus = plan().focus;
+        const missed = tips
+          .map((_, j) => j)
+          .filter(
+            (j) => r.answers[j] !== current().items[j][2] && r.corrections?.[j] !== current().items[j][2]
+          );
+        return missed.includes(focus) ? focus : missed[0] ?? -1;
+      }
+      function secondLook(r) {
+        const j = practiceSkill(r);
+        const last = r.lastCorrection;
+        const previous =
+          last === undefined ? '' : note('<b>That fits.</b> ' + current().items[last][3], true);
+        if (j < 0)
+          return (
+            previous +
+            note(
+              last === undefined
+                ? 'Try setting a question that has two defensible answers.'
+                : 'You have revisited every missed question. Your diagnostic score stays the same.'
+            )
+          );
+        const [q, opts] = current().items[j];
+        const attempt = r.corrections?.[j];
+        return (
+          previous +
+          '<h3>Second look · ' +
+          skills[j] +
+          '</h3>' +
+          note(tips[j]) +
+          '<p>' +
+          q +
+          '</p>' +
+          '<p>First choice · ' +
+          opts[r.answers[j]] +
+          '</p>' +
+          (attempt !== undefined
+            ? '<p>Try again. Which detail would you need to prove “' + opts[attempt] + '”?</p>'
+            : '') +
+          options(opts, 'correct')
+        );
+      }
+      function coach(r) {
+        const p = plan();
+        const missed = r.finished
+          ? tips.map((_, j) => j).filter((j) => r.answers[j] !== current().items[j][2])
+          : [];
+        const j = missed.includes(p.focus) ? p.focus : missed[0] ?? p.focus;
+        const writing = r.finished ? checks.findIndex((_, k) => !r.marks[k]) : -1;
+        const messages = [];
+        if (j >= 0) messages.push('<b>' + skills[j] + '</b> · ' + tips[j]);
+        if (writing >= 0)
+          messages.push(
+            [
+              'Start with a direct answer before adding a quote.',
+              'Choose a few exact words as proof.',
+              'Zoom in on one word and explain what it suggests.',
+            ][writing]
+          );
+        if (!messages.length && p.done.length)
+          messages.push('Challenge yourself. Can you rule out a second interpretation with a specific word?');
+        return messages.length ? note(messages.join('<br>'), true) : '';
+      }
+
       function render(focus = true) {
         const r = record(),
           c = current();
+        const path = $('#path');
+        const expanded = path.querySelector('details')?.open;
+        path.innerHTML = progressView(plan());
+        if (expanded && path.querySelector('details')) path.querySelector('details').open = true;
         $('nav').innerHTML = modes
           .map((m, i) => `<button aria-pressed="${state.mode === i}" data-action="mode${i}">${m}</button>`)
           .join('');
         $('article').innerHTML = `<label>Passage<select id="passage">${cases
-          .map((x, i) => `<option value="${i}" ${i === state.which ? 'selected' : ''}>${x.title}</option>`)
+          .map(
+            (x, i) =>
+              `<option value="${i}" ${i === state.which ? 'selected' : ''}>${
+                state.records[i].finished ? '✓ ' : ''
+              }${x.title} · ${levels[levelOf(i)]}</option>`
+          )
           .join('')}</select></label>
- <small>${c.kind}</small><h2>${c.title}</h2>${c.lines
+ <small>${c.kind} · ${levels[levelOf(state.which)]}</small><h2>${c.title}</h2>${c.lines
           .map((line, i) => `<p><b>${i + 1}</b>${line}</p>`)
           .join('')}`;
         const view = [diagnostic, tutor, setter][state.mode];
@@ -578,7 +1213,7 @@
             }</p>${ok ? '' : '<b>' + opts[k] + '</b> '}${why}</details>`;
           });
           const count = c.items.filter((x, j) => x[2] === r.answers[j]).length;
-          const next = c.items.findIndex((x, j) => x[2] !== r.answers[j]);
+
           return `<small>Diagnostic · ${c.title}</small><h2>${count} of 7 choices correct</h2>
  <p>Open a skill to review it. One question per skill gives a first impression.</p>
  ${results.join('')}<details><summary>Self-check · Written explanation (${
@@ -586,12 +1221,8 @@
           }/3)</summary>${esc(r.draft)}${note(c.model)}${checks
             .map((s, j) => (r.marks[j] ? '✓ ' : 'Practise · ') + s)
             .join('<br>')}</details>
- ${note(
-   next < 0
-     ? 'Try setting a question that has two defensible answers.'
-     : 'Next, practise ' + skills[next].toLowerCase() + '. ' + c.items[next][3]
- )}
- ${row(btn('mode1', 'Try the tutor'), btn('other', 'Other passage', ''), btn('retry', 'Retake', ''))}`;
+ ${secondLook(r)}
+ ${row(btn('mode1', 'Try the tutor'), btn('other', 'Next in list', ''), btn('retry', 'Retake', ''))}`;
         }
         if (i < c.items.length) {
           const [q, list] = c.items[i];
@@ -622,7 +1253,7 @@
       }
       function tutor(c, r) {
         const t = r.tutor;
-        const head = '<small>Socratic tutor · Guided practice</small><h2>' + c.question + '</h2>';
+        const head = coach(r) + '<small>Socratic tutor · Guided practice</small><h2>' + c.question + '</h2>';
         const history =
           t.view === undefined
             ? ''
@@ -659,7 +1290,7 @@
               .map((h, i) => note(i + 1 + '. ' + h))
               .join('')
           );
-        const zoom = c === cases[0] ? /\b(bell|again|ring)\b/i : /\b(shortest|queue|mangoes)\b/i;
+        const zoom = c.zoom ?? (c === cases[0] ? /\b(bell|again|ring)\b/i : /\b(shortest|queue|mangoes)\b/i);
         const followup = !zoom.test(t.text)
           ? 'Which word from your clue could you weave into your answer?'
           : !/suggest|because|impli|show|mean|indicat|reveal|since|might|could|so |seem/i.test(t.text)
@@ -736,7 +1367,7 @@
               )
               .join('') +
             '<hr>' +
-            btn('other', 'Try the other passage')
+            btn('other', 'Next in list')
           );
         const e = s.entries[i];
         return (
@@ -767,16 +1398,35 @@
         const norm = (v) => v.trim().toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, ' ');
         if (action.startsWith('mode')) state.mode = n;
         else if (action.startsWith('pick')) r.answers.push(n);
-        else if (action === 'back') r.answers.pop();
+        else if (action.startsWith('correct')) {
+          const j = practiceSkill(r);
+          if (j < 0) return;
+          r.corrections ??= {};
+          r.corrections[j] = n;
+          r.lastCorrection = c.items[j][2] === n ? j : undefined;
+        } else if (action === 'back') r.answers.pop();
         else if (action === 'review') {
           if (!r.draft.trim()) return warn('Write your idea first.');
           r.review = true;
-        } else if (action === 'finish') r.finished = true;
-        else if (action === 'retry') {
-          if (!confirm('Replace this passage’s diagnostic? Tutor and question work will stay.')) return;
-          state.records[state.which] = { ...fresh(), tutor: t, setter: s };
-        } else if (action === 'other') state.which = 1 - state.which;
-        else if (action.startsWith('view')) {
+        } else if (action === 'finish') {
+          r.finished = true;
+          if (!r.first) r.first = { ...snapshot(r), order: plan().done.length + 1 };
+        } else if (action === 'retry') {
+          if (
+            !confirm(
+              'Retake this diagnostic? Your first score, tutor and questions will stay. Your latest written answer will be replaced.'
+            )
+          )
+            return;
+          state.records[state.which] = { ...fresh(), first: r.first, tutor: t, setter: s };
+        } else if (action === 'other') state.which = (state.which + 1) % cases.length;
+        else if (action === 'recommend') {
+          const next = plan().next;
+          if (next === undefined) return;
+          state.which = next;
+          state.mode = 0;
+        } else if (action.startsWith('view')) {
+          r.usedPractice = true;
           t.view = n;
           t.stage = 1;
         } else if (action === 'rethink') t.stage = 0;
@@ -799,6 +1449,7 @@
             return warn('Find the exact words in one paragraph. Try copying them.');
           if (s.entries.some((x) => x !== e && norm(x.q) === norm(e.q)))
             return warn('You already asked this. Try a different angle.');
+          r.usedPractice = true;
           e.review = true;
         } else if (action === 'keep' && e.review) {
           s.i = s.entries.findIndex((x, j) => j > s.i && !x.review);
@@ -807,6 +1458,8 @@
         }
         save();
         render();
+        if (['recommend', 'other'].includes(action)) $('#passage').focus();
+        if (action.startsWith('correct')) $('section [data-action=correct0]')?.focus();
       }
       document.addEventListener('click', (ev) => {
         const action = ev.target.dataset.action;
@@ -844,7 +1497,7 @@
         save();
       });
       $('#reset').onclick = () => {
-        if (!confirm('Clear both passages, including all your questions and answers?')) return;
+        if (!confirm('Clear all six passages, including your first attempts, questions and answers?')) return;
         state = { mode: 0, which: 0, records: cases.map(fresh) };
         save();
         render();
@@ -852,8 +1505,19 @@
       (async () => {
         try {
           const data = JSON.parse((await window.storage.get(key))?.value || 'null');
-          if (data?.records?.length === cases.length && data.records[data.which] && modes[data.mode])
-            state = data;
+          if (
+            Array.isArray(data?.records) &&
+            data.records.length <= cases.length &&
+            data.records[data.which] &&
+            modes[data.mode]
+          ) {
+            state = { ...data, records: cases.map((_, i) => data.records[i] ?? fresh()) };
+            let order = 0;
+            for (const r of state.records) {
+              if (r.finished && !r.first)
+                r.first = { ...snapshot(r), order: ++order, guided: false, legacy: true };
+            }
+          }
         } catch {}
         if (window.sessionOnly) $('#status').textContent = 'For this session only';
         render(false);
