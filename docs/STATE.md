@@ -10,6 +10,9 @@ Last updated: 22 December 2026.
 | The turning effect | Physics | `moments.html` | balance beam | A–D + scheme |
 | Speed, distance, time | Physics | `speed.html` | journey machine, solver | A–D + scheme |
 | Gas exchange | Biology | `respiration.html` | lung machine, alveoli lab | A–D + scheme |
+| The human circulatory system | Biology | `circulation.html` | double-circuit machine, pressure drop | the two biology mocks |
+| Ecosystems, habitats and food webs | Biology | `ecosystems.html` | food-web machine, energy pyramid | the two biology mocks |
+| Human impact on ecosystems | Biology | `humanimpact.html` | three-dial landscape, six steps to a dead river | the two biology mocks |
 | The particle model | Chemistry | `particles.html` | particle box, heating curve | A–D + scheme |
 | Ratio and proportion | Maths | `ratio.html` | share bar, best-buy comparer | A–D + scheme |
 | Laws of indices | Maths | `indices.html` | factor counter, pattern ladder | A–D + scheme |
@@ -39,7 +42,7 @@ Last updated: 22 December 2026.
 | Sequences and functions (Unit 9) | Maths | `sequences.html` | pattern builder, sequence machine | A–D + scheme |
 | Translation, reflection, rotation (Unit 14.3–14.5) | Maths | `transformations.html` | transformation grid, describe-it bench | A–D + scheme |
 
-All topic pages above carry their four papers, and every paper is linked from the `#papers` section of the page that teaches it. The hub carries them all, a climb ladder, a six-puzzle weekly rotation, and a Practice sheets section that signposts each topic's papers rather than listing sixty PDFs.
+Every topic page above with "A–D + scheme" carries its four papers, linked from the `#papers` section of the page that teaches it. The three later biology pages link the two biology mocks instead, and the five Hindi pages have no papers yet. The eight Olympiad pages (see below) have no papers either. The hub carries them all, a climb ladder, a six-puzzle weekly rotation, and a Practice sheets section that signposts each topic's papers rather than listing sixty PDFs.
 
 ## Grade 7 maths syllabus coverage
 
@@ -84,6 +87,19 @@ Three deliberate departures, recorded here so they are not "fixed" back:
 - **80 marks, not 30.** `CLAUDE.md` non-negotiable #5 fixes 30 marks per paper. That rule is about *topic* papers, where 30 mirrors the 30 on-screen marks of the page that teaches it. A mock is a different artefact and the tutor set 80. The assert was not removed — it asserts 80, alongside a section-balance assert of 10 / 16 / 24 / 30. **Do not change #5**; this is an exception, not a new rule.
 - **No formula or method reminder on any of the four.** `WRITING-PAPERS.md` says medium papers print the formula and only hard papers withhold it. Overridden on the tutor's instruction — recall is part of what a mock is for — so A and B carry the same bare instruction box as C and D. Difficulty separates the pairs through the questions alone.
 - **The hub carries them in a hand-written `<section id="mock">`**, not through `TOPICS`. `renderSheets()` derives the Practice sheets list from `TOPICS` and hardcodes "30 marks each", so it cannot carry these, and a mock belongs to no topic page. The section is static HTML reusing the existing `.sheet` / `.badge` classes, so no render function can break on it. The mark-scheme booklet is linked from nowhere, like the other seven.
+
+**Mock exam 2 — Units 9, 11 and 14.** Added 22 December 2026. `tools/papers/maths_mock_u9_11_14.py` →
+`sheets/maths-mock-u9-11-14-paper-a..d.pdf` plus `-answers.pdf` (linked from nowhere, like the first mock's). Same pattern and
+the same three departures as the first mock: 80 marks split 10 / 16 / 24 / 30 in 75 minutes, no formula or method reminder,
+and the hub's hand-written `#mock` section, which now has two labelled groups. A and B Medium, C and D Hard; every Section 4
+question needs two units at once; Paper D ends with two wrong answers to diagnose. It imports the grid, graph and vector
+drawing code from `maths_transformations.py` and `maths_graphs.py` without editing them, so a change to either generator's
+drawing code also changes this mock — re-run it after touching them. `_verify()` recomputes every answer, checks every
+figure (lines through the named points, read-offs on grid lines, blank grids big enough), checks that each "describe fully"
+answer is the only transformation that fits, and checks the mark tags; `coverage_check()` fails the build unless all eleven
+subtopics (9.1–9.4, 11.1–11.4, 14.3–14.5) are on every paper. Papers run to 10–11 pages because of the grids.
+
+**The cumulative paper.** `tools/papers/maths_cumulative_t1.py` → `sheets/maths-cumulative-1-paper.pdf` + `maths-cumulative-1-answers.pdf`: one hour, 80 marks, Units 1, 2, 3, 4, 7, 10 and 12, written alongside the mock. Nothing on the site links to it. `sheets/maths-cumulative-1-paper-1.pdf` is a stray copy from the same commit that no script produces — confirm with the tutor before deleting it.
 
 `maths_mock.py` runs `_verify()` on every build, recomputing all four papers' answers from scratch, and `coverage_check()`, which fails the build if an edit ever drops one of the 24 subtopics. The ordering questions assert that no two values tie.
 
@@ -184,9 +200,37 @@ one row in `SUBJECTS`, `'hindi'` in the `register_topic.py` allowlist).
 - **Two tools:** the sentence builder (tap tiles into Hindi order; the machine names the rule broken; 10 sentences + 6 first-time-right puzzles) and the marker machine (noun + number + marker, showing the oblique change; 8 state-checked puzzles).
 - **Extras that are not marks:** a 100-verb bank (`VERBS`; every-day/past/future forms, T/I/B badge for ने) and a 24-sentence marker drill (`DRILL`). Neither counts towards the 30.
 - **The 30 marks are unchanged:** 5 MCQ + 5 short + 5 word. Progress key `hindi-progress-v1`.
-- **Papers: A–D + scheme on all five**, in `tools/papers/computing_<page>.py` → `sheets/computing-<page>-paper-a..d.pdf` plus `-answers.pdf`. Each generator carries its own independent evaluator (spreadsheet formulas, truth tables, HTML/CSS checkers, WCAG contrast) and asserts 30 marks. They monkeypatch layout helpers inside the generator rather than editing `paper_lib.py` (keep-stem-with-first-part, taller grids, drawn gate symbols, code listings); folding those into `paper_lib.py` would be a tidy-up, but re-render every paper if you do.
+- **Papers: none yet** on any of the five Hindi pages (`hindi`, `letters`, `tenses`, `essay`, `wordbank`). A generator would need a Devanagari font and a mark scheme suited to language answers.
 - **Video durations are unchecked.** Every URL was confirmed to exist via YouTube oEmbed, but nobody
   has watched them; skim all 30 before the student does.
+
+## Computing — Units 1–4
+
+Five pages, all on the `respiration.html` engine: `digital.html`, `spreadsheets.html`, `logicgates.html`, `uxdesign.html`,
+`htmlcss.html`. `spreadsheets`, `uxdesign` and `htmlcss` each carry a Problem Lab (26, 23 and 27 problems) that is not marks.
+
+- **Papers: A–D + scheme on all five**, in `tools/papers/computing_<page>.py` → `sheets/computing-<page>-paper-a..d.pdf` plus `-answers.pdf`. Each generator carries its own independent evaluator (spreadsheet formulas, truth tables, HTML/CSS checkers, WCAG contrast) and asserts 30 marks. They monkeypatch layout helpers inside the generator rather than editing `paper_lib.py` (keep-stem-with-first-part, taller grids, drawn gate symbols, code listings); folding those into `paper_lib.py` would be a tidy-up, but re-render every paper if you do.
+
+(This paragraph used to sit under the Hindi heading by mistake; it was moved here on 22 December 2026.)
+
+## Biology — circulation, ecosystems, human impact, and two mocks
+
+Added 14 September 2026 (commit `922d688`), recorded here on 22 December 2026.
+
+| Unit | Subtopic | Page |
+|---|---|---|
+| 2.2 | Gas exchange | `respiration.html` |
+| 2.3 | The human circulatory system | `circulation.html` |
+| 3.1 | Ecosystems, habitats and food webs | `ecosystems.html` |
+| 3.2 | Human impact on ecosystems | `humanimpact.html` |
+
+- The three new pages are standard topic pages: 30 marks, six lessons, six videos, two tools, five traps. Progress keys
+  `circulation-progress-v1`, `ecosystems-progress-v1`, `humanimpact-progress-v1`.
+- **No per-topic papers.** Each page's papers section is "The two biology mocks", and the hub manifest says `papers: 2`.
+- **The biology mocks:** `tools/papers/bio_mocks.py` → `sheets/biology-mock-1.pdf`, `biology-mock-2.pdf`,
+  `biology-mock-answers.pdf`. 80 marks each, 90 minutes, medium to hard, spanning 2.2, 2.3, 3.1 and 3.2. `_verify()` asserts
+  80 per paper and that every part-mark total agrees with its question. Like the maths mock, 80 is an exception to
+  `CLAUDE.md` #5, not a change to it.
 
 ## English story-writing tips
 
