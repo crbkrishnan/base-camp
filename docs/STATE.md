@@ -99,7 +99,7 @@ figure (lines through the named points, read-offs on grid lines, blank grids big
 answer is the only transformation that fits, and checks the mark tags; `coverage_check()` fails the build unless all eleven
 subtopics (9.1–9.4, 11.1–11.4, 14.3–14.5) are on every paper. Papers run to 10–11 pages because of the grids.
 
-**The cumulative paper.** `tools/papers/maths_cumulative_t1.py` → `sheets/maths-cumulative-1-paper.pdf` + `maths-cumulative-1-answers.pdf`: one hour, 80 marks, Units 1, 2, 3, 4, 7, 10 and 12, written alongside the mock. Nothing on the site links to it. `sheets/maths-cumulative-1-paper-1.pdf` is a stray copy from the same commit that no script produces — confirm with the tutor before deleting it.
+**The cumulative paper.** `tools/papers/maths_cumulative_t1.py` → `sheets/maths-cumulative-1-paper.pdf` + `maths-cumulative-1-answers.pdf`: one hour, 80 marks, Units 1, 2, 3, 4, 7, 10 and 12, written alongside the mock. Nothing on the site links to it. `sheets/maths-cumulative-1-paper-1.pdf` is a copy from the same commit that no script produces. The tutor chose to keep it (22 December 2026); do not delete it.
 
 `maths_mock.py` runs `_verify()` on every build, recomputing all four papers' answers from scratch, and `coverage_check()`, which fails the build if an edit ever drops one of the 24 subtopics. The ordering questions assert that no two values tie.
 

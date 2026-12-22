@@ -179,8 +179,6 @@ new topic, the way Units 9, 11 and 14 were specified.
    answers. IOQM papers would follow the Olympiad answer format: integer answers, no partial credit.
 5. **A full-year maths mock.** There are two mocks: Units 1, 2, 3, 4, 7, 10 and 12 (`maths_mock.py`), and Units 9, 11
    and 14 (`maths_mock_u9_11_14.py`). Nothing yet mixes all of them in one sitting.
-6. **Housekeeping:** `sheets/maths-cumulative-1-paper-1.pdf` is a stray copy that no script produces. Ask the tutor
-   before deleting it.
 
 ## 8. Working agreements
 
