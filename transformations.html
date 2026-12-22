@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slide, Flip, Turn — Grade 7 IGCSE Maths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<script type="application/json" id="hub-card">
+{
+  "id": "transformations",
+  "file": "transformations.html",
+  "subject": "maths",
+  "status": "ready",
+  "papers": 4,
+  "title": "Slide, Flip, Turn",
+  "sub": "Translation, reflection and rotation on a coordinate grid",
+  "blurb": "A live transformation grid where you slide, flip and turn a flag onto a target, and a describe-it bench that applies your written description and shows you where it really lands. Pitched above textbook level, with a warm-up gate, a toolkit and a 40-problem practice ladder that climbs from one-step to final-question level.",
+  "meta": ["30 marks", "6 lessons", "40-problem ladder", "transformation grid"]
+}
+</script>
+
+<style>
+:root{
+  --ink:#1A211F;
+  --ink-soft:#4E5A56;
+  --paper:#E8EEF0;
+  --card:#FFFFFF;
+  --line:#D3D7E3;
+  --line-soft:#E1E4EE;
+  --im:#2B5797;          /* the image — always blue */
+  --im-tint:#E3EBF6;
+  --mi:#B4471F;          /* mirror lines and vectors — always burnt orange */
+  --mi-tint:#FAEBE4;
+  --ce:#6E3F8C;          /* centres of rotation and targets — always purple */
+  --ce-tint:#F2EAF6;
+  --fr:var(--im); --fr-tint:var(--im-tint);
+  --de:var(--mi); --de-tint:var(--mi-tint);
+  --pc:var(--ce); --pc-tint:var(--ce-tint);
+  --steel:#94A5A0;
+  --steel-dark:#63736E;
+  --ok:#1B7F4B;
+  --ok-tint:#E6F3EC;
+  --no:#98241B;
+  --no-tint:#FBEAE8;
+  --display:'Bricolage Grotesque','Trebuchet MS',sans-serif;
+  --body:'Newsreader',Georgia,serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 90px}
+h1,h2,h3,h4,.ui{font-family:var(--display);font-weight:700;letter-spacing:-0.01em;line-height:1.15}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+a{color:var(--fr)}
+:focus-visible{outline:3px solid var(--fr);outline-offset:2px;border-radius:4px}
+
+/* ---------- masthead ---------- */
+.mast{padding:42px 0 22px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.mast h1{font-size:clamp(34px,7.2vw,62px);font-weight:800;margin:12px 0 6px}
+.mast h1 i{font-style:normal;color:var(--fr)}
+.mast h1 em{font-style:normal;color:var(--de)}
+.mast h1 b{font-weight:800;color:var(--pc)}
+.mast p.lede{font-size:19px;color:var(--ink-soft);max-width:58ch;margin:0}
+.target{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ok);
+  border-radius:0 var(--r) var(--r) 0;padding:12px 15px;font-size:15.5px}
+.target strong{font-family:var(--display)}
+
+.strip{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin:22px 0 10px}
+.stat{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.stat b{display:block;font-family:var(--mono);font-size:26px;font-weight:700;line-height:1.1}
+.stat span{font-family:var(--display);font-size:12.5px;color:var(--ink-soft);letter-spacing:.02em}
+.bar{height:8px;background:var(--line-soft);border-radius:99px;overflow:hidden;margin-top:9px}
+.bar i{display:block;height:100%;width:0;background:var(--fr);border-radius:99px;transition:width .45s ease}
+
+nav.jump{position:sticky;top:0;z-index:20;margin:18px -20px 0;padding:10px 20px;
+  background:rgba(232,238,240,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+nav.jump a{flex:0 0 auto;font-family:var(--display);font-size:13.5px;font-weight:700;text-decoration:none;
+  color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 13px}
+nav.jump a:hover{border-color:var(--fr);color:var(--fr)}
+
+section{padding-top:46px}
+.shead{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:20px}
+.shead h2{font-size:clamp(24px,4.4vw,32px);margin:0}
+.shead .tag{font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin-left:auto;white-space:nowrap}
+.snote{margin-top:-8px;color:var(--ink-soft);font-size:15.5px}
+
+/* ---------- machine panels ---------- */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.panel-top{padding:16px 18px 6px}
+.panel-top h2{font-size:22px;margin:0 0 4px}
+.panel-top p{margin:0;font-size:15.5px;color:var(--ink-soft)}
+svg.stage{display:block;width:100%;height:auto;touch-action:none;user-select:none}
+
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line)}
+.ctrl label{font-family:var(--display);font-size:13px;color:var(--ink-soft);flex:0 0 auto}
+input[type=range]{flex:1 1 160px;accent-color:var(--pc);min-width:130px}
+input[type=number]{font-family:var(--mono);font-size:15px;width:110px;padding:7px 9px;border:1px solid var(--line);
+  border-radius:9px;background:var(--paper);color:var(--ink)}
+.btn{font-family:var(--display);font-weight:700;font-size:13.5px;cursor:pointer;border-radius:99px;
+  padding:8px 15px;border:1px solid var(--ink);background:var(--ink);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover:not([disabled]){background:var(--ink);color:#fff}
+.btn.small{font-size:12.5px;padding:6px 12px}
+.btn.on{background:var(--fr);border-color:var(--fr);color:#fff}
+.btn[disabled]{opacity:.35;cursor:default}
+.btn.step{font-family:var(--mono);font-size:12.5px;padding:7px 12px;border-color:var(--line);color:var(--ink);text-align:left}
+.btn.step:hover:not([disabled]){background:var(--pc);border-color:var(--pc);color:#fff}
+.steps{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 14px}
+
+.rows{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line-soft)}
+.rows.two{grid-template-columns:1fr 1fr}
+.cell{background:var(--card);padding:11px 15px}
+.cell .lab{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.cell .val{font-family:var(--mono);font-weight:700;font-size:19px;margin-top:3px}
+.cell .sub{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);margin-top:2px}
+.cell.f .lab{color:var(--fr)} .cell.f .val{color:var(--fr)}
+.cell.d .lab{color:var(--de)} .cell.d .val{color:var(--de)}
+.cell.p .lab{color:var(--pc)} .cell.p .val{color:var(--pc)}
+.phasebar{grid-column:1/-1;background:var(--card);padding:12px 15px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+  font-family:var(--display);font-weight:700;font-size:16px;border-top:1px solid var(--line-soft)}
+.pill{font-family:var(--mono);font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
+.pill.bal{background:var(--ok-tint);color:var(--ok)}
+.pill.go{background:var(--fr-tint);color:var(--fr)}
+.pill.up{background:var(--pc-tint);color:var(--pc)}
+.pill.down{background:var(--no-tint);color:var(--no)}
+.push{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.quizbox{grid-column:1/-1;background:var(--fr-tint);border-top:1px solid var(--line-soft);padding:12px 16px;font-size:15.5px;display:none}
+.quizbox.on{display:block}
+.quizbox .qrow{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap;align-items:center}
+.transcript{font-family:var(--mono);font-size:13.5px;background:var(--paper);border-top:1px solid var(--line);
+  padding:12px 16px;min-height:52px}
+.transcript div{padding:1px 0}
+.transcript .op{color:var(--ink-soft);font-size:11.5px}
+
+/* ---------- videos ---------- */
+.vid{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;
+  display:grid;grid-template-columns:auto 1fr;gap:14px}
+.vid .play{width:40px;height:40px;border-radius:11px;background:var(--fr);color:#fff;display:grid;place-items:center;
+  font-family:var(--mono);font-size:15px;font-weight:700}
+.vid h3{margin:0 0 3px;font-size:17.5px}
+.vid h3 a{text-decoration:none;color:var(--ink);border-bottom:2px solid var(--fr-tint)}
+.vid h3 a:hover{border-bottom-color:var(--fr)}
+.vid .chan{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);letter-spacing:.04em}
+.vid p{margin:8px 0 0;font-size:15.5px}
+.vid .task{margin-top:9px;background:var(--paper);border-left:3px solid var(--pc);padding:9px 12px;border-radius:0 8px 8px 0;font-size:15px}
+
+/* ---------- lessons ---------- */
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+.lesson > summary{list-style:none;cursor:pointer;padding:15px 17px;display:flex;gap:14px;align-items:center}
+.lesson > summary::-webkit-details-marker{display:none}
+.lesson .no{font-family:var(--mono);font-size:12px;font-weight:700;color:#fff;background:var(--ink);
+  width:26px;height:26px;border-radius:7px;display:grid;place-items:center;flex:0 0 auto}
+.lesson .ttl{font-family:var(--display);font-weight:700;font-size:17.5px;flex:1}
+.lesson .len{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);flex:0 0 auto}
+.lesson[open] .no{background:var(--fr)}
+.lbody{padding:0 17px 17px;border-top:1px solid var(--line-soft);margin-top:2px;padding-top:14px}
+.lbody p{margin:0 0 11px}
+.lbody ol,.lbody ul{margin:0 0 11px;padding-left:20px}
+.lbody li{margin-bottom:5px}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin:16px 0 5px}
+.demo{background:var(--paper);border-left:3px solid var(--de);padding:11px 14px;border-radius:0 8px 8px 0;font-size:15.5px}
+.cliff{border-left:3px solid var(--pc);background:var(--pc-tint);padding:11px 14px;border-radius:0 8px 8px 0;font-size:15.5px}
+.done{display:flex;align-items:center;gap:9px;margin-top:15px;font-family:var(--display);font-size:14px;cursor:pointer}
+.done input{width:18px;height:18px;accent-color:var(--ok)}
+.eqline{font-family:var(--mono);font-size:14.5px;background:var(--paper);padding:9px 12px;border-radius:8px;margin:10px 0;overflow-x:auto}
+.frtxt{color:var(--fr);font-weight:700}
+.detxt{color:var(--de);font-weight:700}
+.pctxt{color:var(--pc);font-weight:700}
+table.data{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13.5px;margin:10px 0}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+table.data th{background:var(--paper);font-family:var(--display);font-size:13px}
+
+/* ---------- questions ---------- */
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 17px;margin-bottom:11px}
+.qhead{display:flex;gap:10px;align-items:baseline;margin-bottom:9px}
+.qhead .qn{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+.qhead .lvl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--paper);color:var(--ink-soft)}
+.qhead .lvl.hard{background:var(--pc-tint);color:var(--pc)}
+.qhead .mk{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);margin-left:auto;border:1px solid var(--line);border-radius:99px;padding:2px 9px}
+.qtext{margin:0 0 12px}
+.opts{display:grid;gap:7px}
+.opt{display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:10px 13px;cursor:pointer;font-family:var(--body);font-size:16.5px;color:var(--ink)}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt .k{font-family:var(--mono);font-weight:700;font-size:13.5px;flex:0 0 auto;padding-top:2px}
+.opt.right{background:var(--ok-tint);border-color:var(--ok)}
+.opt.wrong{background:var(--no-tint);border-color:var(--no)}
+.opt[disabled]{cursor:default;opacity:.85}
+.opt.right[disabled],.opt.wrong[disabled]{opacity:1}
+.fb{margin-top:11px;font-size:15.5px;padding:10px 13px;border-radius:9px;display:none}
+.fb.on{display:block}
+.fb.good{background:var(--ok-tint);color:#14512F}
+.fb.bad{background:var(--no-tint);color:#6E1D17}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.hintbox{background:var(--de-tint);border-radius:9px;padding:10px 13px;margin-top:9px;font-size:15.5px}
+.solbox{background:var(--paper);border-radius:9px;padding:12px 14px;margin-top:9px;font-size:15.5px;border:1px solid var(--line)}
+.solbox ol{margin:6px 0 0;padding-left:20px}
+.solbox li{margin-bottom:5px}
+.selfmark{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:12px;border-top:1px dashed var(--line);padding-top:11px}
+.selfmark .q{font-family:var(--display);font-size:13.5px;color:var(--ink-soft)}
+.mbtn{font-family:var(--mono);font-weight:700;font-size:13.5px;min-width:36px;height:32px;border-radius:8px;
+  border:1px solid var(--line);background:var(--paper);cursor:pointer;color:var(--ink)}
+.mbtn:hover{border-color:var(--ink)}
+.mbtn.sel{background:var(--ok);border-color:var(--ok);color:#fff}
+textarea{width:100%;min-height:74px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+  font-family:var(--body);font-size:16px;color:var(--ink);background:var(--paper);resize:vertical}
+.tipline{font-size:14.5px;color:var(--ink-soft);margin-top:10px;font-style:italic}
+
+.traps{display:grid;gap:11px}
+.trap{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:0 var(--r) var(--r) 0;padding:14px 16px}
+.trap h4{margin:0 0 5px;font-size:16.5px}
+.trap p{margin:0;font-size:15.5px;color:var(--ink-soft)}
+
+.papers{display:grid;gap:11px}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;text-decoration:none;color:inherit}
+.paper:hover{border-color:var(--ink)}
+.paper .pn{font-family:var(--mono);font-weight:700;font-size:12px;color:#fff;background:var(--ink);padding:4px 9px;border-radius:7px}
+.paper .pn.hard{background:var(--pc)}
+.paper .pt{font-family:var(--display);font-weight:700;font-size:16.5px;flex:1 1 220px}
+.paper .pd{font-size:14.5px;color:var(--ink-soft);flex:1 1 100%;margin:0}
+
+footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink-soft)}
+
+@media (max-width:600px){
+  body{font-size:16.5px}
+  .rows,.rows.two{grid-template-columns:1fr}
+  .vid{grid-template-columns:1fr}
+  .vid .play{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- transformations page additions ---------- */
+select{font-family:var(--mono);font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink)}
+svg.qfig{display:block;width:100%;max-width:470px;height:auto;margin:10px 0;background:var(--card);border:1px solid var(--line-soft);border-radius:10px}
+.fmwrap{border-top:1px solid var(--line)}
+.fmflow{padding:12px 16px 0;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fmflow .box{border:2px solid var(--fr);color:var(--fr);border-radius:8px;padding:3px 10px;font-weight:700}
+.fmflow .arr{color:var(--ink-soft)}
+.drill{display:grid;gap:7px}
+.drow{display:grid;grid-template-columns:28px 1fr 130px 110px;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.drow .dn{font-weight:700;color:var(--ink-soft);font-size:13px}
+.drow input{font-family:var(--mono);font-size:15px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--paper);width:100%}
+.drow input.ok{border-color:var(--ok);background:var(--ok-tint)}
+.drow input.no{border-color:var(--no);background:var(--no-tint)}
+.drow .dv{font-family:var(--mono);font-size:12.5px;font-weight:700}
+.drow .dv.ok{color:var(--ok)} .drow .dv.no{color:var(--no)}
+.refbox{margin-top:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--fr);border-radius:0 var(--r) var(--r) 0;padding:12px 16px;font-size:15.5px}
+.refbox h4{margin:0 0 6px;font-size:16px}
+.refbox ul{margin:0;padding-left:20px} .refbox li{margin-bottom:5px}
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.kitcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:15px}
+.kitcard h4{margin:0 0 8px;font-size:16.5px}
+.kitcard ol{margin:0;padding-left:20px} .kitcard li{margin-bottom:5px}
+.kitcard .eqline{font-size:13px;margin:6px 0}
+.worked{border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow:hidden}
+.worked .wq{background:var(--fr-tint);padding:10px 13px;font-size:15.5px}
+.worked details{padding:0 13px}
+.worked summary{cursor:pointer;font-family:var(--display);font-weight:700;font-size:13.5px;padding:9px 0;color:var(--fr)}
+.worked ol{margin:0 0 10px;padding-left:20px}
+.labcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:0 var(--r) var(--r) 0;padding:16px 17px;margin-bottom:11px}
+.labscore{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--pc);background:var(--pc-tint);display:inline-block;padding:5px 12px;border-radius:99px;margin-bottom:12px}
+.tierhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:26px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.tierhead h3{margin:0;font-size:20px}
+.tierhead .tiercount{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink-soft);margin-left:auto}
+.tierhead p{flex:1 0 100%;margin:2px 0 0;font-size:15px;color:var(--ink-soft)}
+.labcard.tier-warm-up{border-left-color:var(--ok)} .labcard.tier-standard{border-left-color:var(--de)}
+.labcard.tier-exam{border-left-color:var(--fr)}
+.cv{display:inline-flex;flex-direction:column;vertical-align:middle;font-family:var(--mono);font-size:.86em;line-height:1.08;
+  padding:1px 6px;margin:0 2px;border-left:1.6px solid currentColor;border-right:1.6px solid currentColor;border-radius:8px;text-align:center}
+.qhead .lvl.exam{background:var(--fr-tint);color:var(--fr)}
+.trow{display:none}
+.trow.on{display:flex}
+.modebar .btn.on{background:var(--fr);border-color:var(--fr);color:#fff}
+@media (max-width:600px){
+  .kit{grid-template-columns:1fr}
+  .drow{grid-template-columns:24px 1fr;}
+  .drow input{grid-column:2} .drow .dv{grid-column:2}
+}
+</style>
+
+
+<script>
+/* ---- hub bridge (1/2): storage that works both inside Claude and on a plain web server ---- */
+(function(){
+  if(window.storage) return;
+  var mem = {};
+  var ls = null;
+  try{ ls = window.localStorage; ls.setItem('__t','1'); ls.removeItem('__t'); }catch(e){ ls = null; }
+  window.storage = {
+    get: function(k){ var v = ls ? ls.getItem(k) : (k in mem ? mem[k] : null);
+                      return Promise.resolve(v===null||v===undefined ? null : {key:k, value:v}); },
+    set: function(k,v){ try{ ls ? ls.setItem(k,v) : (mem[k]=v); }catch(e){}
+                        return Promise.resolve({key:k, value:v}); },
+    delete: function(k){ try{ ls ? ls.removeItem(k) : delete mem[k]; }catch(e){}
+                         return Promise.resolve({key:k, deleted:true}); },
+    list: function(p){ p = p||''; var keys=[];
+                       try{ var src = ls ? Object.keys(ls) : Object.keys(mem);
+                            keys = src.filter(function(k){ return k.indexOf(p)===0; }); }catch(e){}
+                       return Promise.resolve({keys:keys, prefix:p}); }
+  };
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+
+<a href="index.html" style="display:inline-block;margin:22px 0 -20px;font-family:var(--mono);font-size:12px;
+   letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft);
+   border:1px solid var(--line);border-radius:99px;padding:6px 14px;background:var(--card)">&larr;&nbsp; Base camp</a>
+
+
+<header class="mast">
+  <div class="eyebrow">IGCSE Mathematics · Grade 7 · Position and transformation</div>
+  <h1><i>Slide</i>, <em>Flip</em>, <b>Turn</b></h1>
+  <p class="lede">Three moves, and not one of them changes the size or shape of anything. A translation slides, a reflection flips, a rotation turns. The marks are not in doing them — you could do them with scissors — they are in doing them <em>exactly</em> on a grid, and in describing them so completely that a stranger could repeat your move without seeing the picture.</p>
+
+  <div class="target">
+    <strong>The deal.</strong> You've been landing around <span class="num">10 out of 15</span>. This page is out of <span class="num">30</span>, so the honest target is <span class="num">21</span> on the first pass and <span class="num">26</span> on the second. This page is pitched <strong>above</strong> the textbook exercise, because the school papers are: Q11 onwards are written at the level of the last questions on a real paper. The practice ladder at the bottom has 40 problems in four tiers. If you only want the easy marks, stop after the first tier. If you want the grade, the fourth tier is where it is won.
+  </div>
+
+  <div class="strip">
+    <div class="stat"><b class="num" id="s-marks">0<span style="font-size:15px;color:var(--ink-soft)">/30</span></b><span>marks banked</span><div class="bar"><i id="bar-marks"></i></div></div>
+    <div class="stat"><b class="num" id="s-lessons">0<span style="font-size:15px;color:var(--ink-soft)">/6</span></b><span>lessons finished</span><div class="bar"><i id="bar-lessons"></i></div></div>
+    <div class="stat"><b class="num" id="s-puzzles">0</b><span>machine puzzles solved</span><div class="bar"><i id="bar-puzzles"></i></div></div>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Sections">
+  <a href="#start">Before you start</a>
+  <a href="#tgrid">Transformation grid</a>
+  <a href="#videos">6 videos</a>
+  <a href="#lessons">6 lessons</a>
+  <a href="#bench">Describe-it bench</a>
+  <a href="#toolkit">Toolkit</a>
+  <a href="#quick">Quick checks</a>
+  <a href="#short">Short answers</a>
+  <a href="#word">Word problems</a>
+  <a href="#traps">Exam traps</a>
+  <a href="#ladder">Practice ladder</a>
+  <a href="#papers">Test papers</a>
+</nav>
+
+<!-- ============ PREREQUISITES ============ -->
+<section id="start">
+  <div class="shead"><h2>Before you start: the five-minute gate</h2><span class="tag">not marked · 8 items</span></div>
+  <p class="snote">Transformation questions are lost on coordinates and negative numbers far more often than on the transformations themselves. Type an answer and press Enter — the box checks itself. If you miss two or more, read the box underneath before going on, because everything below assumes these are automatic.</p>
+  <div class="drill" id="drillList"></div>
+  <div class="refbox">
+    <h4>If you missed any of those</h4>
+    <ul>
+      <li><strong>Coordinates are (across, up)</strong> — x first, always. (−3, 4) is three left of the origin and four up. The axes cut the grid into four <em>quadrants</em>, and every one of them turns up on exam grids.</li>
+      <li><strong>Moving right adds to x; moving down subtracts from y.</strong> (2, −1) moved 4 down is (2, −5), not (2, 3). Down from a negative goes more negative.</li>
+      <li><strong>Distance to a vertical line is an x-difference.</strong> (5, 2) is 5 − 1 = 4 squares from x = 1. Nothing about the y-coordinate matters.</li>
+      <li><strong>Halfway between two numbers is their total halved.</strong> Halfway between −2 and 6 is (−2 + 6) ÷ 2 = 2. Lessons 4 and 6 use this to find mirror lines and centres.</li>
+      <li><strong>Three-quarters of a turn one way is a quarter turn the other way.</strong> 270° anticlockwise ends up exactly where 90° clockwise does.</li>
+      <li>Your fallback for negatives is <a href="integers.html">the integers page</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ HERO 1: THE TRANSFORMATION GRID ============ -->
+<section id="tgrid">
+  <div class="panel">
+    <div class="panel-top">
+      <h2>The transformation grid</h2>
+      <p>The grey flag is the <strong>object</strong>. The <span class="frtxt">blue</span> flag is its <strong>image</strong> — wherever your move sends it. Pick a move, then set its numbers. Watch what changes and, more importantly, what doesn't: the flag never gets bigger or smaller, and only one of the three moves ever makes it face the other way.</p>
+    </div>
+
+    <svg class="stage" id="tg-svg" viewBox="0 0 470 470" role="img" aria-label="A coordinate grid from minus 6 to 6 with a flag and its image"></svg>
+
+    <div class="ctrl">
+      <label>The move</label>
+      <span class="modebar">
+        <button class="btn ghost small" type="button" data-tgmode="T" id="tg-mT">Translate</button>
+        <button class="btn ghost small" type="button" data-tgmode="M" id="tg-mM">Reflect</button>
+        <button class="btn ghost small" type="button" data-tgmode="R" id="tg-mR">Rotate</button>
+      </span>
+    </div>
+    <div class="ctrl trow" id="tg-rowT" style="border-top:none;padding-top:0">
+      <label for="tg-a" style="color:var(--de)">across</label>
+      <input type="range" id="tg-a" min="-12" max="12" step="1" value="0" aria-label="vector across">
+      <label for="tg-b" style="color:var(--de)">up</label>
+      <input type="range" id="tg-b" min="-12" max="12" step="1" value="0" aria-label="vector up">
+    </div>
+    <div class="ctrl trow" id="tg-rowM" style="border-top:none;padding-top:0">
+      <label for="tg-line" style="color:var(--de)">mirror line</label>
+      <select id="tg-line" aria-label="mirror line type">
+        <option value="x">x = k (vertical)</option><option value="y">y = k (horizontal)</option>
+        <option value="yx">y = x</option><option value="ynx">y = −x</option>
+      </select>
+      <label for="tg-k" style="color:var(--de)">k</label>
+      <input type="range" id="tg-k" min="-6" max="6" step="0.5" value="0" aria-label="mirror line value k">
+    </div>
+    <div class="ctrl trow" id="tg-rowR" style="border-top:none;padding-top:0">
+      <label for="tg-cx" style="color:var(--pc)">centre x</label>
+      <input type="range" id="tg-cx" min="-6" max="6" step="1" value="0" aria-label="centre x">
+      <label for="tg-cy" style="color:var(--pc)">centre y</label>
+      <input type="range" id="tg-cy" min="-6" max="6" step="1" value="0" aria-label="centre y">
+      <select id="tg-ang" aria-label="angle"><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select>
+      <select id="tg-dir" aria-label="direction"><option value="cw">clockwise</option><option value="acw">anticlockwise</option></select>
+    </div>
+
+    <div class="rows">
+      <div class="cell f"><div class="lab">The move, described fully</div><div class="val" id="tg-desc" style="font-size:15px">—</div><div class="sub" id="tg-descs"></div></div>
+      <div class="cell d"><div class="lab">Image corners</div><div class="val" id="tg-img" style="font-size:13px">—</div><div class="sub">object: (1, 1) (1, 4) (3, 3) (2, 2) (2, 1)</div></div>
+      <div class="cell p"><div class="lab">Points that did not move</div><div class="val" id="tg-inv" style="font-size:15px">—</div><div class="sub" id="tg-invs"></div></div>
+      <div class="phasebar">
+        <span class="pill go" id="tg-pill">Explore</span>
+        <span id="tg-note">Reflect in y = x and look at the two corners sitting on the mirror line. They don't move. Now rotate 90° and compare which way the flag faces.</span>
+        <span class="push"><button class="btn ghost" type="button" id="tgPuzzle">Set me a puzzle</button></span>
+      </div>
+      <div class="quizbox" id="tgQuiz"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIDEOS ============ -->
+<section id="videos">
+  <div class="shead"><h2>Watch these six, in this order</h2><span class="tag">~45 min total</span></div>
+  <p class="snote">Each video comes with one written job. Do the job, or the video was a screensaver with maths on it. These are GCSE videos — a year ahead of you on paper, and exactly the level your school papers pull from.</p>
+  <div id="videoList"></div>
+</section>
+
+<!-- ============ LESSONS ============ -->
+<section id="lessons">
+  <div class="shead"><h2>Six lessons</h2><span class="tag">~65 min total</span></div>
+  <p class="snote">Each lesson has a worked example. Cover the working, try it on squared paper, then uncover it line by line. Reading a worked example you have not attempted is the slowest way there is to learn maths.</p>
+  <div id="lessonList"></div>
+</section>
+
+<!-- ============ HERO 2: THE DESCRIBE-IT BENCH ============ -->
+<section id="bench">
+  <div class="panel">
+    <div class="panel-top">
+      <h2>The describe-it bench</h2>
+      <p>Grey <strong>A</strong> is the object, <span class="frtxt">blue</span> <strong>B</strong> is the image. Your job is the one the exam gives you: describe the single transformation that maps A onto B. The bench does not guess what you meant. It takes your description literally, applies it to A, and draws where that really lands in <span class="detxt">orange</span>. Leave something out and it refuses — exactly as a mark scheme does.</p>
+    </div>
+
+    <svg class="stage" id="db-svg" viewBox="0 0 470 470" role="img" aria-label="A grid showing shape A and its image B"></svg>
+
+    <div class="ctrl">
+      <label for="db-type">It is a</label>
+      <select id="db-type" aria-label="type of transformation">
+        <option value="">— choose a type —</option><option value="T">translation</option><option value="M">reflection</option><option value="R">rotation</option>
+      </select>
+    </div>
+    <div class="ctrl trow" id="db-rowT" style="border-top:none;padding-top:0">
+      <label>by the vector — across</label><input type="number" id="db-a" aria-label="vector across" style="width:80px">
+      <label>up</label><input type="number" id="db-b" aria-label="vector up" style="width:80px">
+    </div>
+    <div class="ctrl trow" id="db-rowM" style="border-top:none;padding-top:0">
+      <label for="db-line">in the line</label>
+      <select id="db-line" aria-label="mirror line type"><option value="">— choose —</option><option value="x">x = …</option><option value="y">y = …</option><option value="yx">y = x</option><option value="ynx">y = −x</option></select>
+      <input type="number" id="db-k" step="0.5" aria-label="mirror line value" style="width:80px">
+    </div>
+    <div class="ctrl trow" id="db-rowR" style="border-top:none;padding-top:0">
+      <select id="db-ang" aria-label="angle"><option value="">— angle —</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select>
+      <select id="db-dir" aria-label="direction"><option value="">— direction —</option><option value="cw">clockwise</option><option value="acw">anticlockwise</option></select>
+      <label>about the centre (</label><input type="number" id="db-cx" step="0.5" aria-label="centre x" style="width:70px">
+      <label>,</label><input type="number" id="db-cy" step="0.5" aria-label="centre y" style="width:70px"><label>)</label>
+    </div>
+    <div class="ctrl" style="border-top:none;padding-top:0">
+      <button class="btn" type="button" id="db-go">Apply my description</button>
+    </div>
+
+    <div class="rows two">
+      <div class="cell f"><div class="lab">Your description reads</div><div class="val" id="db-read" style="font-size:15px">—</div></div>
+      <div class="cell d"><div class="lab">Where it sends A</div><div class="val" id="db-land" style="font-size:13px">—</div></div>
+      <div class="phasebar">
+        <span class="pill go" id="db-pill">Explore</span>
+        <span id="db-note">Try this pair first. Then press “Set me a puzzle” — only puzzles count on the strip at the top.</span>
+        <span class="push"><button class="btn ghost" type="button" id="dbPuzzle">Set me a puzzle</button></span>
+      </div>
+      <div class="quizbox" id="dbQuiz"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOOLKIT ============ -->
+<section id="toolkit">
+  <div class="shead"><h2>The toolkit</h2><span class="tag">keep this open while you do the questions</span></div>
+  <p class="snote">Everything on one screen. The medium papers remind you what a full description needs; the hard papers do not, so by Paper C this box should be in your head, not on the page.</p>
+  <div class="kit">
+    <div class="kitcard">
+      <h4>The coordinate rules</h4>
+      <div class="eqline">translation by <span class="cv"><span>a</span><span>b</span></span>: &nbsp;(x, y) → (x + a, y + b)</div>
+      <div class="eqline">reflect in x = k: &nbsp;(x, y) → (2k − x, y) &nbsp;·&nbsp; in y = k: (x, 2k − y)</div>
+      <div class="eqline">reflect in y = x: &nbsp;(x, y) → (y, x) &nbsp;·&nbsp; in y = −x: (−y, −x)</div>
+      <div class="eqline">rotate about (0, 0): &nbsp;90° clockwise (y, −x) &nbsp;·&nbsp; 90° anticlockwise (−y, x) &nbsp;·&nbsp; 180° (−x, −y)</div>
+      <div class="eqline">about any other centre: subtract the centre, apply the rule, add the centre back</div>
+    </div>
+    <div class="kitcard">
+      <h4>The words, exactly</h4>
+      <table class="data">
+        <tr><th>Word</th><th>Means</th></tr>
+        <tr><td>object / image</td><td>the shape before / after the move; image corners get a dash: A → A′</td></tr>
+        <tr><td>congruent</td><td>same shape and same size; all three moves on this page keep it</td></tr>
+        <tr><td>column vector</td><td><span class="cv"><span>across</span><span>up</span></span>, negative for left or down</td></tr>
+        <tr><td>mirror line</td><td>the line of reflection, named by its equation</td></tr>
+        <tr><td>centre of rotation</td><td>the one point that does not move in a rotation</td></tr>
+        <tr><td>invariant point</td><td>any point that lands on itself</td></tr>
+        <tr><td>orientation</td><td>which way round the shape faces; only reflection reverses it</td></tr>
+      </table>
+    </div>
+    <div class="kitcard">
+      <h4>Describe fully: what each mark is for</h4>
+      <table class="data">
+        <tr><th>Type</th><th>Marks for</th></tr>
+        <tr><td>Translation</td><td>the word <strong>translation</strong> + the <strong>column vector</strong></td></tr>
+        <tr><td>Reflection</td><td>the word <strong>reflection</strong> + the <strong>equation</strong> of the mirror line</td></tr>
+        <tr><td>Rotation</td><td>the word <strong>rotation</strong> + <strong>angle and direction</strong> + <strong>centre</strong> as coordinates</td></tr>
+      </table>
+      <p style="margin:8px 0 0">Naming two transformations when the question says “single” scores <strong>nothing</strong>, even if both are right.</p>
+    </div>
+    <div class="kitcard">
+      <h4>Finding the hidden number</h4>
+      <ol>
+        <li><strong>Vector:</strong> image minus object, for any one corner. A(1, 6) → A′(4, 2) is <span class="cv"><span>3</span><span>−4</span></span>.</li>
+        <li><strong>Mirror line:</strong> halfway between a corner and its image. Do it for two corners — both midpoints are on the line.</li>
+        <li><strong>Centre of a 180° turn:</strong> the midpoint of any corner and its image.</li>
+        <li><strong>Centre of a 90° turn:</strong> try a point with tracing paper; check that the arrow from it to A, turned 90°, is the arrow from it to A′.</li>
+        <li><strong>Which type?</strong> Corners in the reverse order → reflection. Same order, sides still pointing the same way → translation. Same order, turned → rotation.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUESTIONS ============ -->
+<section id="quick">
+  <div class="shead"><h2>Quick checks</h2><span class="tag">Q1–Q5 · 5 marks</span></div>
+  <p class="snote">One try each, and the feedback tells you why. No calculator. Q4 and Q5 are built to catch the two most common ways of losing a transformation mark.</p>
+  <div id="mcqList"></div>
+</section>
+
+<section id="short">
+  <div class="shead"><h2>Short answers</h2><span class="tag">Q6–Q10 · 10 marks</span></div>
+  <p class="snote">Write your answer first — on squared paper if there is a shape — <em>then</em> open the mark scheme and mark yourself honestly. Marking your own work is where the improvement actually happens.</p>
+  <div id="shortList"></div>
+</section>
+
+<section id="word">
+  <div class="shead"><h2>Word problems</h2><span class="tag">Q11–Q15 · 15 marks</span></div>
+  <p class="snote">Stuck? Take one hint, not the whole solution. A hint costs you nothing; reading the answer costs you the question. Q14 and Q15 are the two that separate a 21 from a 26 — they are also the two most likely to appear, in some form, at the end of a school paper.</p>
+  <div id="wordList"></div>
+</section>
+
+<section id="traps">
+  <div class="shead"><h2>Six traps</h2><span class="tag">Read before any test</span></div>
+  <div class="traps">
+    <div class="trap"><h4>Drawing x = 2 as a horizontal line</h4><p>“Reflect in x = 2” and the pencil heads for the line two squares <em>up</em>. But x = 2 is every point whose x-coordinate is 2: (2, −5), (2, 0), (2, 7). Join them and the line is <strong>vertical</strong>. Say it before you draw it: “x equals means up-and-down.” Reflect (4, 1) in x = 2 and you get (0, 1); reflect it in the wrong line, y = 2, and you get (4, 3) — and lose every mark on the question.</p></div>
+    <div class="trap"><h4>Clockwise and anticlockwise swapped</h4><p>The rule (x, y) → (y, −x) is 90° <strong>clockwise</strong> about the origin. Test any rule you half-remember on the point (1, 0), which points right: clockwise turns it to point down, (0, −1). If your rule sends (1, 0) to (0, 1), it is the anticlockwise one. Ten seconds of checking saves the whole question.</p></div>
+    <div class="trap"><h4>The vector upside down, or back to front</h4><p>A column vector is <span class="cv"><span>across</span><span>up</span></span>, never the other way, and it is <strong>image minus object</strong>. From A(1, 6) to A′(4, 2) is <span class="cv"><span>3</span><span>−4</span></span>. Writing <span class="cv"><span>−4</span><span>3</span></span> swaps the parts; writing <span class="cv"><span>−3</span><span>4</span></span> describes the journey back. And writing (3, −4) in a row is a coordinate, not a vector — some mark schemes accept it, the strict ones don't.</p></div>
+    <div class="trap"><h4>A rotation with no centre</h4><p>“Rotation 90° clockwise” is two-thirds of an answer and scores two-thirds of the marks at best. The same turn about (0, 0) and about (3, 1) sends the shape to completely different places, so the centre is not optional. Say it every time, even when it is the origin: <strong>“about (0, 0)”</strong>. And for 90° or 270°, the direction is not optional either — only 180° gets away without one.</p></div>
+    <div class="trap"><h4>Two moves when the question asked for one</h4><p>“Reflected in the y-axis and then moved down 3” might be a perfectly accurate account of how the shape got there. If the question says <em>single</em> transformation, it scores <strong>0</strong>. There is always one move that does the job — Lesson 6 shows how to find it. If you cannot, write the best single description you can rather than a list.</p></div>
+    <div class="trap"><h4>Calling a reflection a rotation</h4><p>A shape reflected in y = x often looks as if it has been turned through 90°. Check the order of the corners: go round the object A → B → C and see whether you are going clockwise; then go round A′ → B′ → C′. If the direction has reversed, it is a <strong>reflection</strong>, full stop — no rotation can reverse it. On an unlabelled shape, look for the side that sticks out: does it stick out to the same side when you turn the image back?</p></div>
+  </div>
+</section>
+
+<!-- ============ PRACTICE LADDER ============ -->
+<section id="ladder">
+  <div class="shead"><h2>The practice ladder</h2><span class="tag">40 problems · not marked</span></div>
+  <p class="snote">Forty problems in four tiers, each harder than the one before, and each tier harder from its first problem to its tenth. Warm-up is one step. Standard is the textbook. Exam is the shape of the last third of a school paper. Stretch is the final question — find the centre, undo it, combine two moves, explain why. None of it counts on the strip at the top, which means the only reason to do it is that it works. Tick a problem only if you got it <em>without</em> opening the solution. Squared paper, every time.</p>
+  <div class="labscore" id="labScore">0 of 40 solved without the solution</div>
+  <div id="labList"></div>
+</section>
+
+<section id="papers">
+  <div class="shead"><h2>The four test papers</h2><span class="tag">Non-calculator · 30 marks each · bring a ruler and tracing paper</span></div>
+  <p class="snote">These are the printed papers that go with this page. Do them on paper, timed, with your phone in another room. Bring a ruler and tracing paper: every paper has grids to draw on, and the pencil, the ruler and the tracing paper are part of the answer. Medium ones first; only move to the hard papers once you're clearing 21 on a medium one.</p>
+  <div class="papers">
+    <a class="paper" href="sheets/maths-transformations-paper-a.pdf" download><span class="pn">A</span><span class="pt">Paper A — Medium</span><span class="num" style="color:var(--ink-soft);font-size:13px">40 min</span>
+      <p class="pd">Coordinates in four quadrants, translating by a column vector and back again, reflecting in x = k and in y = x, rotating about the origin, and describing three transformations fully.</p></a>
+    <a class="paper" href="sheets/maths-transformations-paper-b.pdf" download><span class="pn">B</span><span class="pt">Paper B — Medium</span><span class="num" style="color:var(--ink-soft);font-size:13px">40 min</span>
+      <p class="pd">Same level, different questions. Finding a translation vector, reflecting in a horizontal line and in y = −x, 90° and 180° rotations about the origin, finding a mirror line, and describing transformations fully.</p></a>
+    <a class="paper" href="sheets/maths-transformations-paper-c.pdf" download><span class="pn hard">C</span><span class="pt">Paper C — Hard</span><span class="num" style="color:var(--ink-soft);font-size:13px">50 min</span>
+      <p class="pd">Rotation about a centre that is not the origin, mirror lines between grid lines, finding a centre of rotation, two reflections replaced by one move, and working backwards from an image to the object.</p></a>
+    <a class="paper" href="sheets/maths-transformations-paper-d.pdf" download><span class="pn hard">D</span><span class="pt">Paper D — Hard</span><span class="num" style="color:var(--ink-soft);font-size:13px">50 min</span>
+      <p class="pd">Finding a centre and a mirror line from coordinates alone, two moves combined into one, inverse translations and rotations, invariant points, and two students' wrong working to diagnose.</p></a>
+  </div>
+</section>
+
+<footer>
+  <span>Your answers, marks, finished lessons and ladder ticks are saved on this device.</span>
+  <button class="btn ghost" type="button" id="resetBtn" style="margin-left:auto">Reset my progress</button>
+</footer>
+
+</div>
+
+<!-- Every figure and every machine puzzle on this page is drawn from this block. An image is never typed in:
+     {"of":0,"tf":"R(0,0,180,cw)"} means "shape 0 after that transformation", computed at render time.
+     tf codes: T(a,b) translation · X(k) reflect in x = k · Y(k) reflect in y = k · D reflect in y = x ·
+     E reflect in y = −x · R(cx,cy,angle,cw|acw) rotation. tools/legacy/maths_u9_u14/verify_transformations.py
+     reads this block and checks every stated answer on the page against it. -->
+<script type="application/json" id="geo-data">
+{
+ "flag": [[1,1],[1,4],[3,3],[2,2],[2,1]],
+ "figs": {
+  "l1": {"g":[-6,6,-6,6], "s":[{"p":[[-3,1],[-1,1],[-1,4]],"v":["A","B","C"]},{"of":0,"tf":"R(0,0,180,cw)"}]},
+  "l2": {"g":[-6,6,-4,6], "s":[{"p":[[-4,1],[-2,1],[-4,4]],"v":["P","Q","R"]},{"of":0,"tf":"T(5,-3)"}], "a":[[[-4,1],[1,-2]]]},
+  "l3": {"g":[-7,5,-1,6], "s":[{"p":[[1,2],[4,2],[1,4]],"v":["A","B","C"]},{"of":0,"tf":"X(-1)"}], "m":["X(-1)"]},
+  "l4": {"g":[-1,6,-1,6], "s":[{"p":[[1,3],[1,5],[4,5]],"v":["P","Q","R"]},{"of":0,"tf":"D"}], "m":["D"]},
+  "l5": {"g":[-3,5,-3,4], "s":[{"p":[[2,1],[4,1],[2,2]],"v":["A","B","C"]},{"of":0,"tf":"R(1,-1,90,acw)"}], "c":[[1,-1]]},
+  "l6": {"g":[-4,4,-3,4], "s":[{"p":[[1,1],[3,1],[1,2]],"v":["A","B","C"]},{"of":0,"tf":"R(-1,2,90,cw)"}]},
+  "q5": {"g":[-1,6,-1,6], "s":[{"p":[[1,1],[4,1],[4,2],[2,2],[2,5],[1,5]],"lab":"A","lp":[1.5,3.5]},{"of":0,"tf":"D","lab":"B","lp":[3.5,1.5]}]},
+  "q7": {"g":[-1,7,-6,4], "s":[{"p":[[2,3],[5,3],[5,1]],"v":["A","B","C"]}], "m":["Y(-1)"]},
+  "q9": {"g":[-3,6,-1,5], "s":[{"p":[[-2,1],[0,1],[-2,4]],"lab":"A"},{"of":0,"tf":"X(1.5)","lab":"B"}]},
+  "q11": {"g":[-6,6,-6,6], "s":[{"p":[[1,1],[4,1],[1,3]],"lab":"A"},{"of":0,"tf":"T(-6,2)","lab":"B"},{"of":0,"tf":"Y(-1)","lab":"C"},{"of":0,"tf":"R(0,0,180,cw)","lab":"D"}]},
+  "q13": {"g":[-1,7,-5,3], "s":[{"p":[[3,1],[5,1],[5,2]],"v":["A","B","C"]}], "c":[[2,-1]]},
+  "q14": {"g":[-3,5,-5,5], "s":[{"p":[[1,2],[4,2],[1,4]],"lab":"P"},{"of":0,"tf":"R(-1,1,90,cw)","lab":"Q"}]},
+  "q15": {"g":[-2,10,-1,4], "s":[{"p":[[2,1],[3,1],[2,3]],"lab":"F"}], "m":["X(1)","X(4)"]},
+  "s9": {"g":[-5,5,-1,5], "s":[{"p":[[2,1],[4,1],[2,4]],"lab":"A"},{"of":0,"tf":"R(0,0,90,acw)","lab":"B"}]},
+  "e5": {"g":[-6,2,-8,5], "s":[{"p":[[-4,2],[-1,2],[-1,4]],"lab":"A"},{"of":0,"tf":"Y(-1.5)","lab":"B"}]},
+  "e6": {"g":[-1,6,-2,4], "s":[{"p":[[1,2],[4,2],[4,3]],"lab":"A"},{"of":0,"tf":"R(2,1,180,cw)","lab":"B"}]},
+  "x1": {"g":[-5,5,-4,4], "s":[{"p":[[1,1],[4,1],[1,3]],"v":["A","B","C"]},{"of":0,"tf":"R(1,-2,90,acw)"}]},
+  "x8": {"g":[-4,1,-1,4], "s":[{"p":[[-3,1],[-1,1],[-1,2]],"lab":"A","lp":[-1.7,1.3]},{"of":0,"tf":"E","lab":"B","lp":[-1.3,2.3]}]},
+  "x9": {"g":[-1,5,-3,4], "s":[{"p":[[1,1],[2,1],[1,3]],"lab":"A"},{"of":0,"tf":"R(2.5,0.5,180,cw)","lab":"B"}]}
+ },
+ "tg": [
+  {"tf":"T(-5,-4)",       "need":"T", "txt":"Land the flag exactly on the dashed target. Use a <strong>translation</strong>, and write the vector on paper before you touch a slider."},
+  {"tf":"X(0)",           "need":"M", "txt":"Land the flag on the target with a <strong>reflection</strong>. Which line is halfway between them?"},
+  {"tf":"Y(-1)",          "need":"M", "txt":"Land the flag on the target with a <strong>reflection</strong>. The mirror line is not an axis this time."},
+  {"tf":"D",              "need":"M", "txt":"Land the flag on the target. Two of its corners are already in place — what kind of line do they sit on?"},
+  {"tf":"R(0,0,90,cw)",   "need":"R", "txt":"Land the flag on the target with a <strong>rotation</strong> about the origin. Which direction, and how far?"},
+  {"tf":"R(-1,1,90,acw)", "need":"R", "txt":"Land the flag on the target with a <strong>rotation</strong>. The centre is not the origin. Find it with tracing paper first if you have some."},
+  {"tf":"T(-6,0)",        "need":"T", "txt":"The target was made by reflecting the flag in x = −1 and then reflecting that in x = −4. Do it in <strong>one</strong> move: a translation."},
+  {"tf":"E",              "need":"M", "txt":"Land the flag on the target with a <strong>reflection</strong>. It is a diagonal line."},
+  {"tf":"X(3.5)",         "need":"M", "txt":"Land the flag on the target with a <strong>reflection</strong>. The mirror line runs between grid lines."},
+  {"tf":"R(0,-1,90,cw)",  "need":"R", "txt":"Land the flag on the target with a <strong>rotation</strong>. The centre is on the y-axis."},
+  {"tf":"R(1,0,180,cw)",  "need":"R", "txt":"The target was made by reflecting in x = 1 and then in the x-axis. Do it in <strong>one</strong> move: a rotation. Where do the two mirror lines cross?"}
+ ],
+ "db": [
+  {"p":[[1,1],[4,1],[1,3]],         "tf":"T(-5,-4)"},
+  {"p":[[1,2],[3,2],[3,5]],         "tf":"X(-0.5)"},
+  {"p":[[-4,3],[-1,3],[-1,5]],      "tf":"Y(1)"},
+  {"p":[[2,-4],[5,-4],[2,-2]],      "tf":"D"},
+  {"p":[[1,1],[4,1],[1,3]],         "tf":"R(0,0,90,acw)"},
+  {"p":[[2,1],[5,1],[5,3]],         "tf":"R(0,0,180,cw)"},
+  {"p":[[-5,2],[-2,2],[-5,4]],      "tf":"E"},
+  {"p":[[1,1],[4,1],[1,3]],         "tf":"R(1,-1,90,cw)"},
+  {"p":[[1,1],[4,1],[3,3],[1,3]],   "tf":"R(-1,0,180,cw)"},
+  {"p":[[-1,1],[-1,4],[1,1]],       "tf":"X(2.5)"},
+  {"p":[[1,2],[4,2],[1,4]],         "tf":"R(2,1,90,acw)"},
+  {"p":[[-3,2],[1,2],[1,4]],        "tf":"Y(-0.5)"}
+ ]
+}
+</script>
+
+<script>
+/* ---------------- storage (safe wrapper) ---------------- */
+const KEY = 'transformations-progress-v1';
+let S = { lessons:{}, mcq:{}, marks:{}, notes:{}, puzzles:0, drill:{}, lab:{} };
+let saveTimer = null;
+
+async function loadState(){
+  try{
+    const r = await window.storage.get(KEY);
+    if(r && r.value) S = Object.assign(S, JSON.parse(r.value));
+  }catch(e){ /* first visit, or storage unavailable */ }
+  S.drill = S.drill || {}; S.lab = S.lab || {};
+}
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async ()=>{
+    try{ await window.storage.set(KEY, JSON.stringify(S)); }catch(e){}
+  }, 350);
+}
+
+/* ---------------- shared: numbers, points, vectors ---------------- */
+function fmt(v){
+  if(Math.abs(v - Math.round(v)) < 1e-9) v = Math.round(v);
+  else v = Math.round(v*100)/100;
+  if(Object.is(v, -0)) v = 0;
+  return String(v).replace('-', '−');
+}
+function fmtP(p){ return '(' + fmt(p[0]) + ', ' + fmt(p[1]) + ')'; }
+function cv(a, b){ return `<span class="cv"><span>${fmt(a)}</span><span>${fmt(b)}</span></span>`; }
+
+/* ---------------- shared: the geometry ----------------
+   One tiny language for every transformation on the page (the same one verify_transformations.py reads):
+   T(a,b) · X(k) reflect in x = k · Y(k) reflect in y = k · D reflect in y = x · E reflect in y = −x · R(cx,cy,ang,cw|acw) */
+const GEO = JSON.parse(document.getElementById('geo-data').textContent);
+function parseTf(s){
+  s = String(s).replace(/\s/g,'');
+  if(s==='D' || s==='E') return {k:s};
+  const m = s.match(/^([TXYR])\((.*)\)$/), a = m[2].split(',');
+  if(m[1]==='R') return {k:'R', cx:+a[0], cy:+a[1], ang:+a[2], dir:a[3]};
+  if(m[1]==='T') return {k:'T', a:+a[0], b:+a[1]};
+  return {k:m[1], v:+a[0]};
+}
+function apply(t, p){
+  if(typeof t === 'string') t = parseTf(t);
+  const x = p[0], y = p[1];
+  switch(t.k){
+    case 'T': return [x + t.a, y + t.b];
+    case 'X': return [2*t.v - x, y];
+    case 'Y': return [x, 2*t.v - y];
+    case 'D': return [y, x];
+    case 'E': return [-y, -x];
+    case 'R': {
+      let u = x - t.cx, v = y - t.cy;
+      let q = ((t.ang/90) % 4 + 4) % 4;
+      if(t.dir === 'cw') q = (4 - q) % 4;
+      for(let i=0;i<q;i++){ const w = u; u = -v; v = w; }      // one quarter turn anticlockwise
+      return [u + t.cx, v + t.cy];
+    }
+  }
+}
+function imgOf(t, P){ return P.map(p=>apply(t, p)); }
+function ptKey(P){ return P.map(p=>p.map(v=>{ const r = Math.round(v*2)/2; return String(r===0?0:r); }).join(',')).sort().join(';'); }
+function same(P, Q){ return ptKey(P) === ptKey(Q); }
+function kindOf(tf){ const k = parseTf(tf).k; return k==='T' ? 'T' : k==='R' ? 'R' : 'M'; }
+function tfText(tf){
+  const t = parseTf(tf);
+  if(t.k==='T') return 'Translation by the vector ' + cv(t.a, t.b);
+  if(t.k==='X') return 'Reflection in the line x = ' + fmt(t.v);
+  if(t.k==='Y') return 'Reflection in the line y = ' + fmt(t.v);
+  if(t.k==='D') return 'Reflection in the line y = x';
+  if(t.k==='E') return 'Reflection in the line y = −x';
+  const d = ((t.ang % 360) + 360) % 360;
+  return 'Rotation ' + d + '°' + (d===180 ? '' : (t.dir==='cw' ? ' clockwise' : ' anticlockwise')) + ' about ' + fmtP([t.cx, t.cy]);
+}
+function mirrorSeg(tf, g){
+  const t = parseTf(tf), x0=g[0], x1=g[1], y0=g[2], y1=g[3];
+  if(t.k==='X') return {a:[t.v,y0], b:[t.v,y1], lab:'x = '+fmt(t.v)};
+  if(t.k==='Y') return {a:[x0,t.v], b:[x1,t.v], lab:'y = '+fmt(t.v)};
+  if(t.k==='D'){ const lo=Math.max(x0,y0), hi=Math.min(x1,y1); return {a:[lo,lo], b:[hi,hi], lab:'y = x'}; }
+  if(t.k==='E'){ const lo=Math.max(x0,-y1), hi=Math.min(x1,-y0); return {a:[lo,-lo], b:[hi,-hi], lab:'y = −x'}; }
+  return null;
+}
+
+/* ---------------- shared: a grid drawn as SVG ----------------
+   o = {x0,x1,xs, y0,y1,ys, xl,yl, w,h | sq (pixels per square), lines:[{pts,col,dash}], segs:[{a,b,col,dash}],
+        pts:[{x,y,lab,col,ring}], text:[{x,y,t,col,anchor}],
+        polys:[{pts, style:'obj'|'img'|'target'|'try', lab, lp, vl}], mirrors:[{a,b,lab}], centres:[[x,y]], arrows:[{a,b}],
+        xt, yt, alt}   */
+const PSTYLE = {
+  obj:    {stroke:'var(--ink)', fill:'#D5DCE0', dash:false, w:1.8},
+  img:    {stroke:'var(--fr)',  fill:'var(--fr-tint)', dash:false, w:2.4},
+  target: {stroke:'var(--pc)',  fill:'none', dash:true, w:2.6},
+  try:    {stroke:'var(--de)',  fill:'none', dash:true, w:2.6}
+};
+function gsvg(o){
+  const nx = Math.round((o.x1-o.x0)/o.xs), ny = Math.round((o.y1-o.y0)/o.ys);
+  const L = 48, R = 16, T = 14, B = 40;
+  const W = o.sq ? L+R+o.sq*nx : (o.w||440), H = o.sq ? T+B+o.sq*ny : (o.h||300);
+  const pw = W-L-R, ph = H-T-B;
+  const X = x => L + (x-o.x0)/(o.x1-o.x0)*pw;
+  const Y = y => T + ph - (y-o.y0)/(o.y1-o.y0)*ph;
+  const xl = o.xl||1, yl = o.yl||1;
+  const cid = 'cp' + (o.id||'g');
+  let s = `<svg class="qfig" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.alt||'a grid'}"${o.sq?` style="max-width:${Math.min(W,520)}px"`:''}><g font-family="JetBrains Mono, monospace" font-size="11">`;
+  const ax = (o.x0<=0 && o.x1>=0) ? X(0) : L, ay = (o.y0<=0 && o.y1>=0) ? Y(0) : T+ph;
+  for(let i=0;i<=nx;i++){ const v=o.x0+i*o.xs, x=X(v);
+    s += `<line x1="${x}" y1="${T}" x2="${x}" y2="${T+ph}" stroke="var(--line)" stroke-width="1"/>`;
+    if(i%xl===0 && !(v===0 && o.y0<0)) s += `<text x="${x}" y="${T+ph+15}" text-anchor="middle" fill="var(--ink-soft)">${fmt(v)}</text>`; }
+  for(let j=0;j<=ny;j++){ const v=o.y0+j*o.ys, y=Y(v);
+    s += `<line x1="${L}" y1="${y}" x2="${L+pw}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`;
+    if(j%yl===0) s += `<text x="${L-6}" y="${y+4}" text-anchor="end" fill="var(--ink-soft)">${fmt(v)}</text>`; }
+  s += `<line x1="${L}" y1="${ay}" x2="${L+pw}" y2="${ay}" stroke="var(--ink)" stroke-width="1.4"/>`;
+  s += `<line x1="${ax}" y1="${T}" x2="${ax}" y2="${T+ph}" stroke="var(--ink)" stroke-width="1.4"/>`;
+  if(o.xt) s += `<text x="${L+pw}" y="${H-4}" text-anchor="end" fill="var(--ink)" font-family="Bricolage Grotesque, sans-serif" font-size="12">${o.xt}</text>`;
+  if(o.yt) s += `<text x="${L}" y="${T-2}" text-anchor="start" fill="var(--ink)" font-family="Bricolage Grotesque, sans-serif" font-size="12" dx="4" dy="10">${o.yt}</text>`;
+  s += `<clipPath id="${cid}"><rect x="${L}" y="${T}" width="${pw}" height="${ph}"/></clipPath><g clip-path="url(#${cid})">`;
+  (o.polys||[]).forEach(P=>{
+    const st = PSTYLE[P.style||'obj'];
+    s += `<polygon points="${P.pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="${st.fill}" fill-opacity="${st.fill==='none'?0:0.85}" stroke="${st.stroke}" stroke-width="${st.w}" stroke-linejoin="round" ${st.dash?'stroke-dasharray="7 5"':''}/>`; });
+  (o.mirrors||[]).forEach(m=>{
+    s += `<line x1="${X(m.a[0])}" y1="${Y(m.a[1])}" x2="${X(m.b[0])}" y2="${Y(m.b[1])}" stroke="var(--de)" stroke-width="2.6" stroke-dasharray="10 5"/>`; });
+  (o.lines||[]).forEach(l=>{
+    s += `<polyline fill="none" stroke="${l.col||'var(--fr)'}" stroke-width="${l.wd||2.6}" ${l.dash?'stroke-dasharray="6 5"':''} stroke-linejoin="round" points="${l.pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`; });
+  (o.segs||[]).forEach(g=>{
+    s += `<line x1="${X(g.a[0])}" y1="${Y(g.a[1])}" x2="${X(g.b[0])}" y2="${Y(g.b[1])}" stroke="${g.col||'var(--de)'}" stroke-width="${g.wd||2}" ${g.dash?'stroke-dasharray="5 4"':''}/>`; });
+  (o.arrows||[]).forEach(a=>{
+    const x1=X(a.a[0]), y1=Y(a.a[1]), x2=X(a.b[0]), y2=Y(a.b[1]), th=Math.atan2(y2-y1, x2-x1), hl=10;
+    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--de)" stroke-width="2.4"/>`;
+    s += `<polygon points="${x2},${y2} ${x2-hl*Math.cos(th-0.4)},${y2-hl*Math.sin(th-0.4)} ${x2-hl*Math.cos(th+0.4)},${y2-hl*Math.sin(th+0.4)}" fill="var(--de)"/>`; });
+  s += `</g>`;
+  (o.mirrors||[]).forEach(m=>{
+    if(m.lab) s += `<text x="${X(m.b[0])+4}" y="${Y(m.b[1])+12}" fill="var(--de)" font-weight="700" font-size="12">${m.lab}</text>`; });
+  (o.centres||[]).forEach(c=>{
+    s += `<circle cx="${X(c[0])}" cy="${Y(c[1])}" r="7" fill="none" stroke="var(--pc)" stroke-width="2.4"/><circle cx="${X(c[0])}" cy="${Y(c[1])}" r="2.6" fill="var(--pc)"/>`; });
+  (o.polys||[]).forEach(P=>{
+    const cx = P.pts.reduce((t,p)=>t+p[0],0)/P.pts.length, cy = P.pts.reduce((t,p)=>t+p[1],0)/P.pts.length;
+    const col = P.style==='img' ? 'var(--fr)' : P.style==='target' ? 'var(--pc)' : P.style==='try' ? 'var(--de)' : 'var(--ink)';
+    if(P.lab){ const lp = P.lp || [cx, cy];
+      s += `<text x="${X(lp[0])}" y="${Y(lp[1])+5}" text-anchor="middle" fill="${col}" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15">${P.lab}</text>`; }
+    (P.vl||[]).forEach((lab,i)=>{
+      const p = P.pts[i]; let dx = X(p[0])-X(cx), dy = Y(p[1])-Y(cy); const d = Math.hypot(dx,dy)||1;
+      s += `<text x="${X(p[0])+dx/d*13}" y="${Y(p[1])+dy/d*13+4}" text-anchor="middle" fill="${col}" font-weight="700" font-size="12">${lab}</text>`; });
+  });
+  (o.pts||[]).forEach(p=>{
+    s += p.ring ? `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="7" fill="none" stroke="${p.col||'var(--pc)'}" stroke-width="2.4"/>`
+                : `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4.2" fill="${p.col||'var(--ink)'}"/>`;
+    if(p.lab) s += `<text x="${X(p.x)+8}" y="${Y(p.y)-8}" fill="var(--ink)">${p.lab}</text>`; });
+  (o.text||[]).forEach(t=>{
+    s += `<text x="${X(t.x)}" y="${Y(t.y)}" text-anchor="${t.anchor||'start'}" fill="${t.col||'var(--ink)'}" font-weight="700">${t.t}</text>`; });
+  return s + `</g></svg>`;
+}
+
+/* A figure from the geo-data block. Images are computed from their object, never typed in. */
+function shapesOf(F){
+  const out = [];
+  F.s.forEach(s=>{
+    const src = s.of !== undefined ? out[s.of] : null;
+    const pts = src ? imgOf(s.tf, src.pts) : s.p;
+    const vl = s.v || (src && src.vl && !s.lab ? src.vl.map(v=>v+'′') : null);
+    out.push({pts, vl, lab:s.lab, lp:s.lp, style: src ? 'img' : 'obj'});
+  });
+  return out;
+}
+function fig(id){
+  const F = GEO.figs[id], g = F.g;
+  return gsvg({id, x0:g[0], x1:g[1], xs:1, y0:g[2], y1:g[3], ys:1, sq:30,
+    polys: shapesOf(F), mirrors:(F.m||[]).map(m=>mirrorSeg(m, g)), centres:F.c||[],
+    arrows:(F.a||[]).map(a=>({a:a[0], b:a[1]})), xt:'x', yt:'y',
+    alt:'Shapes on a coordinate grid for this question'});
+}
+
+/* ---------------- prerequisites drill ---------------- */
+const DRILL = [
+ {q:"(−3, 4) moves 5 squares right. What is its new x-coordinate?", a:2},
+ {q:"(2, −1) moves 4 squares down. What is its new y-coordinate?", a:-5},
+ {q:"How many squares is (5, 2) from the vertical line x = 1?", a:4},
+ {q:"Work out −4 − (−7).", a:3},
+ {q:"What number is exactly halfway between −2 and 6?", a:2},
+ {q:"(1, 6) moves to (4, 2). How far up did it move? (Down counts as negative.)", a:-4},
+ {q:"A quarter of a full turn is how many degrees?", a:90},
+ {q:"Turning 90° clockwise ends facing the same way as turning how many degrees anticlockwise?", a:270}
+];
+function parseNum(s){
+  s = String(s).trim().replace(/−/g,'-').replace(/\s+/g,'');
+  if(!s) return NaN;
+  const f = s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  if(f) return parseFloat(f[1])/parseFloat(f[2]);
+  return Number(s);
+}
+const drillList = document.getElementById('drillList');
+DRILL.forEach((D,i)=>{
+  const r = document.createElement('div');
+  r.className = 'drow';
+  r.innerHTML = `<span class="dn num">${i+1}</span><span class="dq">${D.q}</span>
+    <input type="text" inputmode="decimal" data-drill="${i}" aria-label="Answer to warm-up ${i+1}"><span class="dv" id="dv${i}"></span>`;
+  drillList.appendChild(r);
+});
+function checkDrill(i){
+  const inp = document.querySelector(`[data-drill="${i}"]`), out = document.getElementById('dv'+i);
+  const v = parseNum(inp.value);
+  if(inp.value.trim()===''){ out.textContent=''; out.className='dv'; inp.className=''; return; }
+  const ok = Math.abs(v - DRILL[i].a) < 1e-9;
+  out.textContent = ok ? '✓' : '✗ try again';
+  out.className = 'dv ' + (ok?'ok':'no');
+  inp.className = ok ? 'ok' : 'no';
+}
+
+/* ---------------- videos ---------------- */
+const VIDEOS = [
+ {t:"Translations", ch:"Corbettmaths", url:"https://www.youtube.com/watch?v=qb4ElyditqY",
+  why:"Short and exact: how a column vector moves every corner of a shape, and why you count from a corner, not from the middle of the shape. The foundation for Lesson 2.",
+  task:`Translate the triangle with corners (−2, 1), (0, 1), (0, 3) by ${cv(4,-2)}. You should get (2, −1), (4, −1), (4, 1). Then write the vector that brings it back. (${cv(-4,2)}.)`},
+
+ {t:"Reflections", ch:"Corbettmaths", url:"https://www.youtube.com/watch?v=AE0w7QRjGqQ",
+  why:"Reflecting in vertical, horizontal and diagonal lines on a grid, including lines that are not the axes. Watch how he counts squares from the mirror line, never from the axis.",
+  task:"Reflect the single point (4, 3) three times, starting fresh each time: in x = 1, in y = −1, and in y = x. Answers (−2, 3), (4, −5), (3, 4). If you got (4, −1) for the first, you drew x = 1 sideways — read trap 1."},
+
+ {t:"Finding the mirror line when reflecting", ch:"Corbettmaths", url:"https://www.youtube.com/watch?v=AaYwdXexvyo",
+  why:"Going backwards: given an object and its image, find the equation of the mirror line. This is the version that turns up in the describe-fully questions.",
+  task:"A(−3, 2) reflects to A′(5, 2). Find the mirror line (x = 1). B(2, 4) reflects to B′(2, −3). Find that mirror line (y = 0.5). The second one is between grid lines — that is allowed."},
+
+ {t:"Rotations (Transformations of Shapes)", ch:"Maths Genie", url:"https://www.youtube.com/watch?v=bS9naYK7Nw0",
+  why:"The tracing-paper method, done properly, plus how to describe a rotation. Tracing paper is allowed in the exam and most students who lose rotation marks didn't use it.",
+  task:"With tracing paper (or greaseproof paper), rotate the triangle (1, 1), (3, 1), (1, 2) through 90° clockwise about (0, −1). You should get (2, −2), (2, −4), (3, −2). Then check one corner with the rule in Lesson 5."},
+
+ {t:"Describing Rotations", ch:"Corbettmaths", url:"https://www.youtube.com/watch?v=u-_4_n96eNk",
+  why:"Exam-style “describe fully” questions where the centre is not given. Exactly the skill Q14 tests.",
+  task:"Pause before each answer is shown and write your own full description: the word rotation, the angle, the direction, the centre. Give yourself 3 only if all four parts are there. Write your total out of the number of examples."},
+
+ {t:"Negative Enlargement and Combined Transformations", ch:"Maths Genie", url:"https://www.youtube.com/watch?v=jEb4ajXFlIk",
+  why:"Two transformations in a row, replaced by one. Part of the video is negative enlargement, which is not in this unit — skip that part. The combined-transformations part is the cliffhanger at the end of Lesson 6.",
+  task:"Reflect the triangle (2, 1), (3, 1), (2, 3) in x = −1, then reflect the image in y = 1. You should end on (−4, 1), (−5, 1), (−4, −1). Name the single transformation from the first triangle to the last. (Rotation 180° about (−1, 1) — where the two mirrors cross.)"}
+];
+
+/* ---------------- lessons ---------------- */
+const LESSONS = [
+ {t:"Where things are: coordinates, object and image", len:"10 min",
+  body:`<p>Every point on the grid is <strong>(x, y)</strong>: x across, then y up. Left of the y-axis, x is negative; below the x-axis, y is negative. The two axes cut the grid into four <strong>quadrants</strong>, and exam grids use all four.</p>
+        <table class="data"><tr><th>Quadrant</th><th>x</th><th>y</th><th>Example</th></tr>
+        <tr><td>top right</td><td>+</td><td>+</td><td>(3, 2)</td></tr><tr><td>top left</td><td>−</td><td>+</td><td>(−3, 2)</td></tr>
+        <tr><td>bottom left</td><td>−</td><td>−</td><td>(−3, −2)</td></tr><tr><td>bottom right</td><td>+</td><td>−</td><td>(3, −2)</td></tr></table>
+        <p>A shape is named by its corners — its <strong>vertices</strong> — in order round the edge: triangle ABC. After a transformation, the original is the <strong>object</strong> and the new one is the <strong>image</strong>. Image corners get a dash: A goes to A′, read “A dash”.</p>
+        ${fig('l1')}
+        <p>All three transformations on this page are <strong>congruent</strong> moves: the image has exactly the same side lengths and angles as the object. If a side of your image is a different length from the side it came from, you have made an error — that is a free check on every question.</p>
+        <p>The one thing that <em>can</em> change is <strong>orientation</strong> — which way round the shape faces. Go round ABC above in letter order: A → B → C is anticlockwise. Go round A′ → B′ → C′: also anticlockwise. Hold on to that test; Lesson 6 uses it to tell a reflection from a rotation in two seconds.</p>
+        <div class="worked"><div class="wq"><strong>Worked example.</strong> Triangle ABC has A(−3, 1), B(−1, 1), C(−1, 4). Its image has A′(3, −1), B′(1, −1), C′(1, −4). (a) Which quadrant is each triangle in? (b) Show they are congruent.</div>
+        <details><summary>Show the working</summary><ol>
+        <li>(a) ABC: x negative, y positive — <strong>top left</strong>. A′B′C′: x positive, y negative — <strong>bottom right</strong>.</li>
+        <li>(b) AB runs from x = −3 to x = −1: length 2. A′B′ runs from 3 to 1: length 2. BC runs from y = 1 to 4: length 3. B′C′ runs from −1 to −4: length 3.</li>
+        <li>Both have a right angle at B, between a side of 2 and a side of 3. Same two sides, same angle between them: <strong>congruent</strong>. (The move is a half turn about the origin — Lesson 5.)</li></ol></details></div>`,
+  demo:`<strong>Do this:</strong> cut a right-angled triangle out of paper and write A, B, C at its corners on <em>both</em> sides. Slide it across the table. Turn it. Flip it over. Only the flip makes the letters run the other way round.`,
+  cliff:`Slide the triangle 5 squares right and 3 down without turning it. Every corner moves the same way. How do you write “5 right, 3 down” as one mathematical object?`},
+
+ {t:"Translation: the column vector", len:"10 min",
+  body:`<p>A <strong>translation</strong> slides every point the same distance in the same direction. Nothing turns, nothing flips. It is described by a <strong>column vector</strong>: ${cv(5,-3)} means 5 across and 3 down.</p>
+        <ul><li><strong>Top number: across.</strong> Positive is right, negative is left.</li>
+        <li><strong>Bottom number: up.</strong> Positive is up, negative is down.</li></ul>
+        <div class="eqline">translation by ${cv('a','b')}: &nbsp; (x, y) → (x + a, y + b)</div>
+        ${fig('l2')}
+        <p><strong>Finding the vector</strong> from a picture or from coordinates: take one corner and subtract, <em>image minus object</em>. A(2, −1) → A′(−3, 4) is ${cv(-5,5)}. Object minus image gives ${cv(5,-5)}, which is the journey <em>back</em> — the most common way to lose this mark.</p>
+        <p><strong>Undoing a translation</strong> (its <em>inverse</em>): change both signs. <strong>Two translations in a row</strong> add, top with top and bottom with bottom: ${cv(2,1)} then ${cv(3,-4)} is the single translation ${cv(5,-3)}.</p>
+        <div class="worked"><div class="wq"><strong>Worked example.</strong> Translate triangle PQR, with P(−4, 1), Q(−2, 1), R(−4, 4), by ${cv(5,-3)}. Then write the vector that takes it back.</div>
+        <details><summary>Show the working</summary><ol>
+        <li>Add 5 to every x and subtract 3 from every y: <strong>P′(1, −2), Q′(3, −2), R′(1, 1)</strong>.</li>
+        <li>Check the shape survived: PQ was horizontal and 2 long; P′Q′ runs from (1, −2) to (3, −2) — horizontal, 2 long ✓.</li>
+        <li>The way back reverses both parts: <strong>${cv(-5,3)}</strong>. Check: (1 − 5, −2 + 3) = (−4, 1) = P ✓.</li></ol></details></div>`,
+  demo:`<strong>Do this:</strong> on squared paper draw any small shape. Translate it by ${cv(4,1)}, then translate the image by ${cv(-4,-1)}. Where are you? Now translate by ${cv(3,0)} and then ${cv(0,3)} — and check that one move of ${cv(3,3)} gets there directly.`,
+  cliff:`A translation can never turn a left-facing flag into a right-facing one. Which move can — and how do you decide exactly where the flipped flag lands?`},
+
+ {t:"Reflection in vertical and horizontal lines", len:"12 min",
+  body:`<p>A <strong>reflection</strong> flips the shape over a <strong>mirror line</strong>. Every point travels straight across the line — at right angles to it — and lands the <em>same distance</em> on the other side. Points on the mirror line don't move at all.</p>
+        <ul><li><strong>x = k</strong> is a <strong>vertical</strong> line: every point on it has x = k. Only x-coordinates change.</li>
+        <li><strong>y = k</strong> is a <strong>horizontal</strong> line. Only y-coordinates change.</li>
+        <li>The y-axis is the line x = 0 and the x-axis is the line y = 0 — the names are the opposite of what most people guess.</li></ul>
+        ${fig('l3')}
+        <div class="eqline">reflect in x = k: (x, y) → (2k − x, y) &nbsp;·&nbsp; reflect in y = k: (x, y) → (x, 2k − y)</div>
+        <div class="worked"><div class="wq"><strong>Worked example.</strong> Triangle ABC has A(1, 2), B(4, 2), C(1, 4). (a) Reflect it in the line x = −1. (b) Reflect the original triangle in the line y = 1.</div>
+        <details><summary>Show the working</summary><ol>
+        <li>(a) x = −1 is vertical, so only x changes. A is 1 − (−1) = 2 squares right of the line, so A′ is 2 squares left of it: x = −3. <strong>A′(−3, 2)</strong>.</li>
+        <li>B is 5 right of the line, so <strong>B′(−6, 2)</strong>; C is 2 right, so <strong>C′(−3, 4)</strong>. Formula check for B: 2(−1) − 4 = −6 ✓.</li>
+        <li>(b) y = 1 is horizontal, so only y changes. A is 1 above, so (1, 0); B is 1 above, so (4, 0); C is 3 above, so (1, −2). Image: <strong>(1, 0), (4, 0), (1, −2)</strong>.</li></ol></details></div>`,
+  demo:`<strong>Do this:</strong> on squared paper draw the line x = 2 — say aloud “x equals means up-and-down” before you draw it. Draw a triangle to its right, then fold the paper exactly along the line and press hard so the pencil prints through. Unfold. The print is the reflection.`,
+  cliff:`Not every mirror is upright or flat. What does the diagonal line y = x do to a point — and why does it turn out to simply swap the two coordinates?`},
+
+ {t:"Diagonal mirrors, and finding the mirror line", len:"12 min",
+  body:`<p>The line <strong>y = x</strong> runs diagonally through (0, 0), (1, 1), (2, 2)… Reflecting in it <strong>swaps the coordinates</strong>: (x, y) → (y, x). The point (5, 2) lands on (2, 5); halfway between them is (3.5, 3.5), which is on y = x, exactly as a mirror requires.</p>
+        <p>The other diagonal, <strong>y = −x</strong>, swaps them <em>and</em> changes both signs: (x, y) → (−y, −x). So (5, 2) lands on (−2, −5).</p>
+        ${fig('l4')}
+        <p>Do not try to count squares diagonally — it is slow and it is where the errors come from. Use the swap rule, then look at the picture to check it is sensible.</p>
+        <div class="worked"><div class="wq"><strong>Worked example 1.</strong> Reflect triangle PQR, with P(1, 3), Q(1, 5), R(4, 5), in the line y = x.</div>
+        <details><summary>Show the working</summary><ol>
+        <li>Swap every pair: <strong>P′(3, 1), Q′(5, 1), R′(5, 4)</strong>.</li>
+        <li>Check: PQ was vertical, length 2; P′Q′ is horizontal, length 2 ✓. The vertical side has become horizontal, which is what a 45° mirror does.</li></ol></details></div>
+        <p><strong>Finding a mirror line.</strong> The mirror passes through the midpoint of every corner and its image. Find two midpoints and you have the line.</p>
+        <div class="worked"><div class="wq"><strong>Worked example 2.</strong> Under a reflection, A(−2, 3) maps to A′(4, 3) and B(−1, 5) maps to B′(3, 5). Find the mirror line.</div>
+        <details><summary>Show the working</summary><ol>
+        <li>Midpoint of A and A′: x = (−2 + 4) ÷ 2 = 1. Midpoint of B and B′: x = (−1 + 3) ÷ 2 = 1.</li>
+        <li>Both midpoints have x = 1, and the y-coordinates didn't change, so the mirror is vertical: <strong>x = 1</strong>.</li>
+        <li>Check with the formula: 2(1) − (−1) = 3 ✓. If a midpoint lands between grid lines, so does the mirror: x = 1.5 is a perfectly good answer.</li></ol></details></div>`,
+  demo:`<strong>Do this:</strong> take a square of squared paper, draw the diagonal from bottom-left to top-right, and plot (4, 1). Fold along the diagonal and press. The print lands on (1, 4). Now try a point you choose, and predict before you fold.`,
+  cliff:`A translation slides, a reflection flips. A turn needs more information than either of them to pin down. How many facts — and which ones?`},
+
+ {t:"Rotation: centre, angle, direction", len:"12 min",
+  body:`<p>A <strong>rotation</strong> turns the shape about a fixed point, the <strong>centre of rotation</strong>. Three facts pin it down: the <strong>centre</strong>, the <strong>angle</strong> (90°, 180° or 270° at this level), and the <strong>direction</strong> (clockwise or anticlockwise). 90° clockwise lands in the same place as 270° anticlockwise. 180° is the same either way, so it needs no direction.</p>
+        <p><strong>The tracing-paper method</strong> (allowed in the exam): trace the shape <em>and the centre</em>. Put your pencil point on the centre to pin it. Turn the paper a quarter turn — a side that was horizontal must now be vertical. Press through or read off the new corners.</p>
+        <p><strong>The rules about the origin</strong> — test any rule you half-remember on (1, 0), which points right:</p>
+        <div class="eqline">90° clockwise: (x, y) → (y, −x) &nbsp;·&nbsp; 90° anticlockwise: (x, y) → (−y, x) &nbsp;·&nbsp; 180°: (x, y) → (−x, −y)</div>
+        <p><strong>About any other centre:</strong> subtract the centre, apply the rule, add the centre back. You are just pretending, for a moment, that the centre is the origin.</p>
+        ${fig('l5')}
+        <div class="worked"><div class="wq"><strong>Worked example.</strong> Rotate triangle ABC, with A(2, 1), B(4, 1), C(2, 2), through 90° anticlockwise about (1, −1).</div>
+        <details><summary>Show the working</summary><ol>
+        <li>A relative to the centre: (2 − 1, 1 − (−1)) = (1, 2). Anticlockwise rule (−y, x): (−2, 1). Add the centre back: (−2 + 1, 1 − 1) = <strong>A′(−1, 0)</strong>.</li>
+        <li>B: (3, 2) → (−2, 3) → <strong>B′(−1, 2)</strong>. C: (1, 3) → (−3, 1) → <strong>C′(−2, 0)</strong>.</li>
+        <li>Check: AB was horizontal, pointing right, length 2. A′B′ runs from (−1, 0) up to (−1, 2): vertical, pointing up, length 2. Right turned to up is a quarter turn anticlockwise ✓.</li></ol></details></div>`,
+  demo:`<strong>Do this:</strong> put a book flat on a table and press one corner down with your finger. Turn the book a quarter turn clockwise without lifting the finger. The finger is the centre. Now press a <em>different</em> corner and do the same turn — the book ends up somewhere else entirely. That is why the centre is worth a mark.`,
+  cliff:`If someone hands you a shape and its turned image, with no centre marked, how do you find the one point it turned about?`},
+
+ {t:"Describing fully, finding the centre, two moves as one", len:"14 min",
+  body:`<p>“Describe fully the single transformation” is the commonest transformation question there is. The marks are for specific words, and nothing else earns them:</p>
+        <table class="data"><tr><th>Type</th><th>You must give</th><th>Typical marks</th></tr>
+        <tr><td>Translation</td><td>the word + the column vector</td><td>2</td></tr>
+        <tr><td>Reflection</td><td>the word + the equation of the mirror line</td><td>2</td></tr>
+        <tr><td>Rotation</td><td>the word + angle and direction + centre</td><td>3</td></tr></table>
+        <p><strong>Step 1: which type?</strong> Go round the corners of the object in order, then the image. Order reversed → <strong>reflection</strong>. Same order and every side still points the same way → <strong>translation</strong>. Same order, but turned → <strong>rotation</strong>.</p>
+        <p><strong>Step 2: the numbers.</strong> Vector: image minus object. Mirror line: midpoints. Centre of a 180° turn: the midpoint of any corner and its image. Centre of a 90° turn: guess with tracing paper, then <em>prove</em> it with the arrow test — the arrow from the centre to A, turned through 90°, must be exactly the arrow from the centre to A′.</p>
+        ${fig('l6')}
+        <div class="worked"><div class="wq"><strong>Worked example.</strong> Describe fully the single transformation that maps ABC, with A(1, 1), B(3, 1), C(1, 2), onto A′(−2, 0), B′(−2, −2), C′(−1, 0).</div>
+        <details><summary>Show the working</summary><ol>
+        <li>Type: A → B → C goes anticlockwise, and so does A′ → B′ → C′. Not a reflection. AB points right; A′B′ points down. Not a translation either: it has turned. <strong>Rotation</strong>.</li>
+        <li>Right turned to down is a quarter turn <strong>clockwise</strong>: 90° clockwise.</li>
+        <li>Centre: try (−1, 2). The arrow from it to A(1, 1) is ${cv(2,-1)}. Turn it 90° clockwise with (x, y) → (y, −x): ${cv(-1,-2)}. From (−1, 2) that lands on (−2, 0), which is A′ ✓. Check B: ${cv(4,-1)} → ${cv(-1,-4)} → (−2, −2) = B′ ✓.</li>
+        <li><strong>Rotation, 90° clockwise, about (−1, 2).</strong> Three facts, three marks.</li></ol></details></div>
+        <p><strong>Two moves as one.</strong> Reflect a shape in y = 1, then reflect the image in y = 3: every point ends up 4 higher — a translation by ${cv(0,4)}, twice the gap between the mirrors. Reflect in x = 2 and then in y = 0 instead, and you get a rotation of 180° about (2, 0), the point where the two mirrors cross. Test both with a point of your own before you believe them.</p>`,
+  demo:`<strong>Do this:</strong> stand facing a wall and step one pace to your left — that's a translation. Now turn round to face the other way — a rotation of 180° about where you stand. Which single move did the two together make? (Answer by trying it, not by thinking.)`,
+  cliff:`Q15 asks what two reflections in x = 1 and x = 4 add up to — and then x = 1 followed by y = 2. You have everything you need. Go and lose to Q14 and Q15, then come back tomorrow and take them apart. After that, the practice ladder.`}
+];
+
+/* ---------------- questions ---------------- */
+const MCQS = [
+ {n:1, lvl:"warm-up", q:"Which column vector moves a shape <strong>3 squares left and 2 squares up</strong>?",
+  o:[cv(-3,2), cv(3,-2), cv(2,-3), cv(-2,3)], a:0,
+  why:"Top number across, bottom number up; left is negative, so −3 on top and 2 underneath. Option B is the trip back (3 right, 2 down). Options C and D have the two parts the wrong way round — the bottom number is always the up-and-down one."},
+ {n:2, lvl:"standard", q:"The point <span class='num'>(5, −2)</span> is reflected in the line <span class='num'>y = x</span>. Where does it land?",
+  o:["(−2, 5)","(2, −5)","(−5, 2)","(5, 2)"], a:0,
+  why:"Reflecting in y = x swaps the coordinates, signs and all: (5, −2) → (−2, 5). Option B is a reflection in y = −x (swap <em>and</em> change both signs). Option C is a half turn about the origin. Option D is a reflection in the x-axis. Check: the midpoint of (5, −2) and (−2, 5) is (1.5, 1.5), which is on y = x ✓"},
+ {n:3, lvl:"standard", q:"The point <span class='num'>(3, 1)</span> is rotated <strong>90° clockwise</strong> about the origin. Where does it land?",
+  o:["(1, −3)","(−1, 3)","(−3, −1)","(3, −1)"], a:0,
+  why:"Clockwise about the origin is (x, y) → (y, −x): (3, 1) → (1, −3). Picture it: (3, 1) is to the right of the origin, just above the axis; a quarter turn clockwise swings it below the origin, just right of the y-axis. Option B is the anticlockwise turn. Option C is a half turn. Option D is a reflection in the x-axis — a flip, not a turn."},
+ {n:4, lvl:"trap", q:"The point <span class='num'>(4, 1)</span> is reflected in the line <span class='num'>x = 2</span>. Where does it land?",
+  o:["(0, 1)","(4, 3)","(−4, 1)","(2, 1)"], a:0,
+  why:"x = 2 is the <strong>vertical</strong> line through (2, 0). (4, 1) is 2 squares to its right, so the image is 2 squares to its left: (0, 1). Option B reflected in y = 2 — the horizontal line — which is the most common error on the whole topic. Option C reflected in the y-axis. Option D stopped on the mirror."},
+ {n:5, lvl:"trap", q:`Shape A is mapped onto shape B by a single transformation. Which one?<br>${fig('q5')}`,
+  o:["Rotation 90° clockwise about (1, 1)","Reflection in the line y = x","Rotation 90° anticlockwise about (0, 0)","Reflection in the line x = 1"], a:1,
+  why:"B looks turned, so check it. A's long arm points up and its short arm points right. Turn A a quarter clockwise and the long arm would point right — as in B — but the short arm would point <em>down</em>. In B it points up. One arm matches and the other is reversed: that is a flip, and no rotation can produce it. The corner (1, 1) did not move, which is what a point on the mirror y = x does. Option A would send the corner (4, 1) to (1, −2), right off the bottom of B. Option C puts the image in the top-left quadrant. Option D flips it to the left."}
+];
+
+const SHORTS = [
+ {n:6, m:2, lvl:"standard", q:`Triangle ABC has <span class='num'>A(−5, 2), B(−2, 2), C(−2, 4)</span>. It is translated by ${cv(6,-3)}.<br><strong>(a)</strong> Write down the coordinates of A′, B′ and C′. <span class='num'>[1]</span><br><strong>(b)</strong> Write down the column vector that maps A′B′C′ back onto ABC. <span class='num'>[1]</span>`,
+  scheme:["(a) <strong>A′(1, −1), B′(4, −1), C′(4, 1)</strong> — all three for the mark <span class='num'>[1]</span>",
+          `(b) <strong>${cv(-6,3)}</strong> <span class='num'>[1]</span>. ${cv(6,-3)} again scores 0.`],
+  tip:"Each image corner must be exactly 6 right and 3 down of its object corner. The usual slip is −5 + 6 = −1 instead of 1: adding a bigger positive to a negative crosses zero."},
+ {n:7, m:2, lvl:"standard", q:`Triangle ABC has <span class='num'>A(2, 3), B(5, 3), C(5, 1)</span>. Reflect it in the line <span class='num'>y = −1</span> and write down the coordinates of A′, B′ and C′.<br>${fig('q7')}`,
+  scheme:["<strong>A′(2, −5), B′(5, −5), C′(5, −3)</strong>",
+          "All three correct <span class='num'>[2]</span>; two correct, or the whole triangle reflected in the x-axis instead, giving (2, −3), (5, −3), (5, −1) <span class='num'>[1]</span>"],
+  tip:"C is 2 above the line, so C′ is 2 below it: y = −3. Count from the mirror line, never from the x-axis. The x-coordinates cannot change in a horizontal mirror — if yours did, start again."},
+ {n:8, m:2, lvl:"standard", q:"Rotate triangle PQR, with <span class='num'>P(2, 1), Q(4, 1), R(4, 3)</span>, through <strong>180°</strong> about the point <span class='num'>(1, 0)</span>. Write down the coordinates of P′, Q′ and R′.",
+  scheme:["<strong>P′(0, −1), Q′(−2, −1), R′(−2, −3)</strong>",
+          "All three correct <span class='num'>[2]</span>; two correct, or the triangle rotated 180° about (0, 0) instead, giving (−2, −1), (−4, −1), (−4, −3) <span class='num'>[1]</span>"],
+  tip:"For a half turn, the centre is the midpoint of every corner and its image: (2, 1) and (0, −1) average to (1, 0) ✓. That is a free check, and it takes ten seconds."},
+ {n:9, m:2, lvl:"trap", q:`Shape A is reflected to give shape B. Find the equation of the mirror line.<br>${fig('q9')}`,
+  scheme:["Midpoint of a corner and its image, e.g. (0, 1) and (3, 1): x = 1.5 <span class='num'>[1]</span>",
+          "<strong>x = 1.5</strong> <span class='num'>[1]</span>. “x = 1” or “x = 2” scores 0; “y = 1.5” scores 0."],
+  tip:"When the gap between a corner and its image is an odd number of squares, the mirror runs between grid lines. 1.5 is not a sign you went wrong — rounding it is."},
+ {n:10, m:2, lvl:"standard", q:"A translation maps <span class='num'>A(−1, 2)</span> onto <span class='num'>A′(3, −1)</span>.<br><strong>(a)</strong> Write down the column vector of the translation. <span class='num'>[1]</span><br><strong>(b)</strong> The same translation maps B onto <span class='num'>B′(0, 4)</span>. Find the coordinates of B. <span class='num'>[1]</span>",
+  scheme:[`(a) Image minus object: <strong>${cv(4,-3)}</strong> <span class='num'>[1]</span>`,
+          "(b) Run it backwards: (0 − 4, 4 + 3) = <strong>B(−4, 7)</strong> <span class='num'>[1]</span>"],
+  tip:"(b) asks for the object, not the image. (4, 1) — adding the vector instead of subtracting it — is the error the question was built for. Check: −4 + 4 = 0 and 7 − 3 = 4 ✓."}
+];
+
+const WORDS = [
+ {n:11, m:3, lvl:"standard", q:`The grid shows triangle A and three of its images, B, C and D.<br>${fig('q11')}<strong>(a)</strong> Describe fully the single transformation that maps A onto B. <span class='num'>[1]</span><br><strong>(b)</strong> Describe fully the single transformation that maps A onto C. <span class='num'>[1]</span><br><strong>(c)</strong> Describe fully the single transformation that maps A onto D. <span class='num'>[1]</span>`,
+  hints:["Compare which way each image faces. Only one of B, C and D is a mirror image of A.",
+         "For B: take the right-angle corner of A and its partner in B. Count across, then up.",
+         "For C: find the line exactly halfway between A and C. For D: A has been turned upside down — a half turn. About which point?"],
+  sol:[`(a) <strong>Translation by ${cv(-6,2)}</strong>: the right-angle corner (1, 1) goes to (−5, 3).`,
+       "(b) <strong>Reflection in the line y = −1</strong>: (1, 1) and its image (1, −3) are each 2 squares from y = −1.",
+       "(c) <strong>Rotation 180° about (0, 0)</strong>: (1, 1) → (−1, −1), and the origin is the midpoint of every corner and its image.",
+       "C looks like a reflection in the x-axis at a glance. The x-axis is y = 0, and that would send (1, 1) to (1, −1), not (1, −3). Check one corner before you name the line."]},
+
+ {n:12, m:3, lvl:"standard", q:"Triangle T has corners <span class='num'>(1, 1), (4, 1), (4, 3)</span>.<br><br><strong>(a)</strong> Reflect T in the line y = x. Call the image U and write down its corners. <span class='num'>[1]</span><br><strong>(b)</strong> Reflect T in the line y = −x. Call the image V and write down its corners. <span class='num'>[1]</span><br><strong>(c)</strong> Describe fully the single transformation that maps U onto V. <span class='num'>[1]</span>",
+  hints:["y = x swaps the coordinates. No counting needed.",
+         "y = −x swaps them and changes both signs.",
+         "Compare U and V corner by corner. A point (a, b) going to (−a, −b) is one of the rules in the toolkit."],
+  sol:["(a) U: <strong>(1, 1), (1, 4), (3, 4)</strong>.",
+       "(b) V: <strong>(−1, −1), (−1, −4), (−3, −4)</strong>.",
+       "(c) Every corner (a, b) of U goes to (−a, −b) in V: <strong>rotation 180° about (0, 0)</strong>.",
+       "(1, 1) sits on y = x, so it does not move in (a) — an invariant point. If your U moved it, the swap went wrong."]},
+
+ {n:13, m:3, lvl:"trap", q:`Triangle ABC has <span class='num'>A(3, 1), B(5, 1), C(5, 2)</span>. The point X(2, −1) is marked.<br>${fig('q13')}<strong>(a)</strong> Rotate ABC through <strong>270° anticlockwise</strong> about X. Write down the coordinates of A′, B′ and C′. <span class='num'>[1]</span><br><strong>(b)</strong> Describe fully the rotation that maps A′B′C′ back onto ABC. <span class='num'>[1]</span><br><strong>(c)</strong> Dev rotated ABC 90° clockwise about the <em>origin</em> by mistake. Where did his A′ land, and how could he have caught the mistake without redoing the question? <span class='num'>[1]</span>`,
+  hints:["270° anticlockwise ends exactly where a much shorter turn the other way does. Which?",
+         "Work relative to X: subtract (2, −1) from each corner, apply the rule, add it back.",
+         "For (c): in a rotation, every corner stays the same distance from the centre — and the centre is X."],
+  sol:["(a) 270° anticlockwise = 90° clockwise. A relative to X is (1, 2); (x, y) → (y, −x) gives (2, −1); add X back: <strong>A′(4, −2)</strong>. Likewise <strong>B′(4, −4)</strong> and <strong>C′(5, −4)</strong>.",
+       "(b) <strong>Rotation 90° anticlockwise about (2, −1)</strong> — or 270° clockwise about (2, −1). Same centre, opposite direction.",
+       "(c) About the origin, A(3, 1) goes to <strong>(1, −3)</strong>. From X, A is 1 right and 2 up; a quarter turn about X must leave A′ 2 right and 1 down from X. Dev's point is 1 left and 2 down from X — the right distance from the origin, the wrong distance-and-direction from X. Testing one corner against the centre catches it.",
+       "The 270° is there to tempt you into three quarter-turns, one corner at a time. One quarter-turn the other way is the same answer and a third of the work."]},
+
+ {n:14, m:3, lvl:"hard", q:`Describe fully the single transformation that maps triangle P onto triangle Q.<br>${fig('q14')}`,
+  hints:["Is Q a mirror image of P or not? Go round the corners in order. Then: P's long side is horizontal — which way does Q's point?",
+         "It is a quarter turn. Right turned to down is which direction? Now you need the centre.",
+         "Pair up the right-angle corners: (1, 2) goes to (0, −1). Guess a centre, then test it: the arrow from your centre to (1, 2), turned 90° clockwise, must be the arrow from your centre to (0, −1)."],
+  sol:["The corners go round in the same order, so not a reflection. P's long side points right from (1, 2) to (4, 2); Q's points down from (0, −1) to (0, −4). Right → down is <strong>90° clockwise</strong>.",
+       `Centre: try (−1, 1). The arrow to (1, 2) is ${cv(2,1)}; turned 90° clockwise with (x, y) → (y, −x) it is ${cv(1,-2)}, which from (−1, 1) lands on (0, −1) ✓. Check (4, 2): ${cv(5,1)} → ${cv(1,-5)} → (0, −4) ✓.`,
+       "<strong>Rotation, 90° clockwise, about (−1, 1)</strong>. One mark each for: rotation; 90° clockwise; (−1, 1).",
+       "If you tried (0, 0) first, the test kills it at once: (1, 2) would go to (2, −1), not (0, −1). A centre that fails on one corner is wrong — no need to try the rest."]},
+
+ {n:15, m:3, lvl:"hard", q:`Flag F has corners <span class='num'>(2, 1), (3, 1), (2, 3)</span>. F is reflected in the line x = 1 to give G. Then G is reflected in the line x = 4 to give H.<br>${fig('q15')}<strong>(a)</strong> Write down the corners of G and of H. <span class='num'>[1]</span><br><strong>(b)</strong> Describe fully the single transformation that maps F onto H. <span class='num'>[1]</span><br><strong>(c)</strong> Suppose instead G is reflected in the line y = 2. Describe fully the single transformation that maps F onto this new image. <span class='num'>[1]</span>`,
+  hints:["Reflecting in x = 1 keeps y and sends x to 2 − x. Reflecting in x = 4 sends x to 8 − x.",
+         "Compare H with F corner by corner. It has been flipped twice — so is it flipped at all? What one move takes (2, 1) to its partner in H?",
+         "For (c): one vertical mirror, then one horizontal. Flipping left-to-right and then top-to-bottom is the same as half a turn. About which point?"],
+  sol:["(a) G: <strong>(0, 1), (−1, 1), (0, 3)</strong>. H: <strong>(8, 1), (9, 1), (8, 3)</strong>.",
+       `(b) Every corner moved 6 right: <strong>translation by ${cv(6,0)}</strong>. Six is twice the gap between the mirrors (4 − 1 = 3).`,
+       "(c) G reflected in y = 2 is (0, 3), (−1, 3), (0, 1). Each corner (x, y) of F has gone to (2 − x, 4 − y): <strong>rotation 180° about (1, 2)</strong> — the point where x = 1 and y = 2 cross.",
+       "Two reflections never make a reflection: the second flip undoes the first's reversal. Parallel mirrors give a translation of twice the gap; perpendicular mirrors give a half turn about where they cross. Ladder problems X2 and X3 push this further."]}
+];
+
+/* ---------------- the practice ladder: 40 problems, four tiers, easy to hard ---------------- */
+const TIERS = [
+ ['warm-up', 'W', 'Warm-up', 'One step each. If any of these takes you more than a minute, go back to the lesson it comes from.'],
+ ['standard','S', 'Standard', 'The textbook exercise: a whole shape, one move, every corner.'],
+ ['exam',    'E', 'Exam', 'Two or three steps, like the last third of a school paper.'],
+ ['stretch', 'X', 'Stretch', 'Final-question level: find the centre, undo it, combine two moves, prove it.']
+];
+const LAB = [
+ /* ---- warm-up ---- */
+ {tier:'warm-up', t:"Write it as a vector", q:"Write the column vector for a move of 4 squares right and 1 square down.",
+  hints:["Top number: across. Right is positive.","Bottom number: up. Down is negative."],
+  sol:[`<strong>${cv(4,-1)}</strong>.`, "Writing (4, −1) in a row gives a coordinate, not a vector."]},
+ {tier:'warm-up', t:"Slide one point", q:`Translate the point (−2, 5) by ${cv(3,-4)}.`,
+  hints:["Add the top number to x and the bottom number to y.","−2 + 3, and 5 + (−4)."],
+  sol:["(−2 + 3, 5 − 4) = <strong>(1, 1)</strong>."]},
+ {tier:'warm-up', t:"The x-axis as a mirror", q:"Reflect the point (3, −2) in the x-axis.",
+  hints:["The x-axis is the line y = 0. It is horizontal.","x stays the same; y changes sign."],
+  sol:["<strong>(3, 2)</strong>. The point was 2 below the axis, so its image is 2 above."]},
+ {tier:'warm-up', t:"The y-axis as a mirror", q:"Reflect the point (−4, 1) in the y-axis.",
+  hints:["The y-axis is the line x = 0. It is vertical.","y stays the same; x changes sign."],
+  sol:["<strong>(4, 1)</strong>."]},
+ {tier:'warm-up', t:"Which way does it run?", q:"Is the line y = −3 horizontal or vertical? Write down two points that lie on it.",
+  hints:["Every point on it has y = −3.","Pick any two x values you like."],
+  sol:["<strong>Horizontal</strong>, 3 squares below the x-axis.","Any two points with y = −3, for example (0, −3) and (5, −3)."]},
+ {tier:'warm-up', t:"The diagonal mirror", q:"Reflect the point (5, 2) in the line y = x.",
+  hints:["y = x is the diagonal through (0, 0), (1, 1), (2, 2)…","Reflecting in it swaps x and y."],
+  sol:["<strong>(2, 5)</strong>. Check: the midpoint (3.5, 3.5) is on y = x."]},
+ {tier:'warm-up', t:"Half a turn", q:"Rotate the point (2, 3) through 180° about the origin.",
+  hints:["A half turn sends a point to the opposite side of the centre, the same distance away.","Both signs change."],
+  sol:["<strong>(−2, −3)</strong>. The origin is exactly halfway between the two points."]},
+ {tier:'warm-up', t:"Quarter turn, anticlockwise", q:"Rotate the point (4, 1) through 90° anticlockwise about the origin.",
+  hints:["The rule is (x, y) → (−y, x).","Test the rule on (1, 0) first: anticlockwise should send it up to (0, 1)."],
+  sol:["(4, 1) → (−1, 4): <strong>(−1, 4)</strong>."]},
+ {tier:'warm-up', t:"Same turn, other way", q:"A rotation of 90° clockwise ends in the same place as a rotation of how many degrees anticlockwise, about the same centre?",
+  hints:["A full turn is 360°.","Going the other way round, you travel the rest of the circle."],
+  sol:["360 − 90 = <strong>270° anticlockwise</strong>."]},
+ {tier:'warm-up', t:"Find the vector", q:"A translation maps A(1, 6) onto A′(4, 2). Write down its column vector.",
+  hints:["Image minus object.","4 − 1 across, 2 − 6 up."],
+  sol:[`<strong>${cv(3,-4)}</strong>.`, `${cv(-3,4)} is the vector for the journey back, from A′ to A.`]},
+
+ /* ---- standard ---- */
+ {tier:'standard', t:"A whole triangle", q:`Translate the triangle with corners (1, 2), (3, 2), (1, 5) by ${cv(-4,-3)}. List the new corners.`,
+  hints:["Every corner gets the same treatment: 4 left, 3 down.","Check the shape: two of the new corners should still share a y-coordinate."],
+  sol:["<strong>(−3, −1), (−1, −1), (−3, 2)</strong>.","The side from (−3, −1) to (−1, −1) is still horizontal and 2 long. A translation never turns anything."]},
+ {tier:'standard', t:"A vertical mirror off the axis", q:"Reflect the triangle (2, 1), (5, 1), (5, 3) in the line x = 1.",
+  hints:["x = 1 is vertical, so only x changes.","(5, 1) is 4 squares right of the line, so its image is 4 squares left of it."],
+  sol:["<strong>(0, 1), (−3, 1), (−3, 3)</strong>.","Formula check: 2 × 1 − 5 = −3 ✓."]},
+ {tier:'standard', t:"A horizontal mirror off the axis", q:"Reflect the triangle (−3, 4), (−1, 4), (−1, 1) in the line y = 2.",
+  hints:["y = 2 is horizontal, so only y changes.","(−1, 1) is 1 below the line, so its image is 1 above it."],
+  sol:["<strong>(−3, 0), (−1, 0), (−1, 3)</strong>."]},
+ {tier:'standard', t:"The other diagonal", q:"Reflect the triangle (1, 4), (3, 4), (3, 5) in the line y = −x.",
+  hints:["y = −x runs from top left to bottom right, through the origin.","The rule: (x, y) → (−y, −x). Swap, then change both signs."],
+  sol:["<strong>(−4, −1), (−4, −3), (−5, −3)</strong>.","Check: the midpoint of (1, 4) and (−4, −1) is (−1.5, 1.5), which is on y = −x ✓."]},
+ {tier:'standard', t:"Quarter turn, clockwise", q:"Rotate the triangle (1, 1), (4, 1), (4, 2) through 90° clockwise about the origin.",
+  hints:["(x, y) → (y, −x).","The side from (1, 1) to (4, 1) points right. After a clockwise quarter turn it should point down."],
+  sol:["<strong>(1, −1), (1, −4), (2, −4)</strong>.","The image side from (1, −1) to (1, −4) points down ✓."]},
+ {tier:'standard', t:"Half turn about a point", q:"Rotate the triangle (−3, 1), (−1, 1), (−1, 3) through 180° about (0, 2).",
+  hints:["For a half turn, the centre is the midpoint of each corner and its image.","(−3, 1) is 3 left and 1 down from (0, 2), so its image is 3 right and 1 up."],
+  sol:["<strong>(3, 3), (1, 3), (1, 1)</strong>.","Check (−1, 3) and (1, 1): midpoint (0, 2) ✓."]},
+ {tier:'standard', t:"Two slides", q:`A shape is translated by ${cv(-2,7)} and then by ${cv(5,-1)}. (a) What single translation does both? (b) What translation brings it back to the start?`,
+  hints:["Translations add: top with top, bottom with bottom.","The way back reverses both signs."],
+  sol:[`(a) <strong>${cv(3,6)}</strong>.`, `(b) <strong>${cv(-3,-6)}</strong>.`]},
+ {tier:'standard', t:"Find the mirror", q:"Under a reflection, A(−1, 3) maps to A′(5, 3) and B(0, 1) maps to B′(4, 1). Find the mirror line.",
+  hints:["The mirror passes through the midpoint of each corner and its image.","Halfway between −1 and 5? Between 0 and 4?"],
+  sol:["Both midpoints have x = 2, and y did not change: <strong>x = 2</strong>."]},
+ {tier:'standard', t:"Name the turn", fig:'s9', q:"Describe fully the single transformation that maps A onto B.",
+  hints:["The corners go round in the same order, so it is a rotation. A's long side is horizontal; which way does B's point?","Test the origin as the centre: what does a quarter turn do to (2, 1)?"],
+  sol:["(2, 1) → (−1, 2) and (4, 1) → (−1, 4): that is the rule (x, y) → (−y, x).","<strong>Rotation, 90° anticlockwise, about (0, 0)</strong>."]},
+ {tier:'standard', t:"A mirror between the lines", q:"A(3, 4) is reflected to A′(3, −1). (a) Find the mirror line. (b) Which of the points (0, 1.5) and (1.5, 0) lies on it?",
+  hints:["Same x, so the mirror is horizontal: y = something.","Halfway between 4 and −1."],
+  sol:["(a) (4 + (−1)) ÷ 2 = 1.5: <strong>y = 1.5</strong>.","(b) <strong>(0, 1.5)</strong>, because its y-coordinate is 1.5. (1.5, 0) is on x = 1.5, which is a different line."]},
+
+ /* ---- exam ---- */
+ {tier:'exam', t:"Slide, then flip", q:`Translate the triangle (2, 1), (4, 1), (4, 2) by ${cv(-5,0)}, then reflect the result in the x-axis. Give the final corners. Is the final triangle congruent to the first?`,
+  hints:["Do it in two stages and write down the triangle in the middle.","The x-axis is y = 0: y changes sign."],
+  sol:["After the translation: (−3, 1), (−1, 1), (−1, 2).","After the reflection: <strong>(−3, −1), (−1, −1), (−1, −2)</strong>.","<strong>Yes</strong>, congruent: neither move changes a length or an angle."]},
+ {tier:'exam', t:"Turn about a point that isn't the origin", q:"Rotate the triangle (2, 2), (4, 2), (4, 3) through 90° clockwise about (1, 2).",
+  hints:["Work relative to the centre: subtract (1, 2) from each corner.","Apply (x, y) → (y, −x), then add (1, 2) back."],
+  sol:["Relative to (1, 2): (1, 0), (3, 0), (3, 1).","Turned: (0, −1), (0, −3), (1, −3).","Added back: <strong>(1, 1), (1, −1), (2, −1)</strong>."]},
+ {tier:'exam', t:"Turn about a point below the axis", q:"Rotate the triangle (0, 1), (2, 1), (0, 4) through 90° anticlockwise about (−1, −1).",
+  hints:["Subtracting (−1, −1) means adding 1 to each coordinate.","Anticlockwise: (x, y) → (−y, x). Then subtract 1 from each coordinate."],
+  sol:["Relative: (1, 2), (3, 2), (1, 5).","Turned: (−2, 1), (−2, 3), (−5, 1).","Back: <strong>(−3, 0), (−3, 2), (−6, 0)</strong>."]},
+ {tier:'exam', t:"What stays put", q:"Reflect the triangle (1, 1), (3, 1), (3, 2) in the line y = x. Which corner does not move, and why?",
+  hints:["Swap the coordinates of every corner.","Which corner has its two coordinates equal?"],
+  sol:["Image: <strong>(1, 1), (1, 3), (2, 3)</strong>.","<strong>(1, 1)</strong> stays put, because it lies on the mirror line, and points on a mirror line are invariant."]},
+ {tier:'exam', t:"The mirror between the lines", fig:'e5', q:"Describe fully the single transformation that maps A onto B.",
+  hints:["B is a mirror image of A with the same x-coordinates, so the mirror is horizontal.","Pair a corner with its image and find the number halfway between their y-coordinates."],
+  sol:["(−4, 2) pairs with (−4, −5): halfway between 2 and −5 is −1.5.","<strong>Reflection in the line y = −1.5</strong>.","A mirror line between grid lines is common on harder papers, and exactly as good an answer as a whole number."]},
+ {tier:'exam', t:"Half turn: find the centre", fig:'e6', q:"Describe fully the single transformation that maps A onto B.",
+  hints:["B is A upside down and back to front, corners in the same order: a half turn.","For 180°, the centre is the midpoint of a corner and its image."],
+  sol:["(1, 2) pairs with (3, 0): midpoint (2, 1). Check (4, 3) with (0, −1): midpoint (2, 1) ✓.","<strong>Rotation 180° about (2, 1)</strong>. No direction needed for 180°."]},
+ {tier:'exam', t:"Work backwards", q:"After a rotation of 90° clockwise about the origin, the point B lands at B′(3, −5). Find B.",
+  hints:["Undo the rotation: turn B′ back the other way.","90° anticlockwise: (x, y) → (−y, x)."],
+  sol:["B = (−(−5), 3) = <strong>(5, 3)</strong>.","Check forwards: (5, 3) → (3, −5) ✓."]},
+ {tier:'exam', t:"Find the mirror, then use it", q:"The point (7, 4) is reflected in the line x = k and lands on (−3, 4). (a) Find k. (b) Reflect (6, −1) in the same line.",
+  hints:["k is halfway between 7 and −3.","Then (6, −1) goes to (2k − 6, −1)."],
+  sol:["(a) (7 + (−3)) ÷ 2 = <strong>2</strong>, so the line is x = 2.","(b) 2 × 2 − 6 = −2: <strong>(−2, −1)</strong>."]},
+ {tier:'exam', t:"Undo a double slide", q:`P(4, −1) is translated by ${cv(3,-2)} and then by ${cv(-5,4)}. (a) Where does it end? (b) Write the single vector that returns it to P.`,
+  hints:["Add the two vectors first: one move instead of two.","The way back reverses both signs."],
+  sol:[`Combined vector ${cv(-2,2)}. (a) (4 − 2, −1 + 2) = <strong>(2, 1)</strong>.`, `(b) <strong>${cv(2,-2)}</strong>.`]},
+ {tier:'exam', t:"270° the short way", q:"Rotate the triangle (1, −1), (3, −1), (3, 0) through 270° clockwise about (0, −2).",
+  hints:["270° clockwise is the same as 90° anticlockwise.","Relative to (0, −2), then (x, y) → (−y, x), then add (0, −2) back."],
+  sol:["Relative: (1, 1), (3, 1), (3, 2).","Turned anticlockwise: (−1, 1), (−1, 3), (−2, 3).","Back: <strong>(−1, −1), (−1, 1), (−2, 1)</strong>."]},
+
+ /* ---- stretch ---- */
+ {tier:'stretch', t:"Find the centre", fig:'x1', q:"Triangle ABC has A(1, 1), B(4, 1), C(1, 3). It is rotated onto A′(−2, −2), B′(−2, 1), C′(−4, −2). Describe the rotation fully.",
+  hints:["AB points right. Which way does A′B′ point? That gives the angle and the direction.","The centre is the same distance from A as from A′, and the same distance from B as from B′.","Try candidate points near both triangles. For each, turn the arrow to A through 90° and see whether it reaches A′."],
+  sol:["A → B points right; A′ → B′ points up: <strong>90° anticlockwise</strong>.",
+       `Centre (1, −2): the arrow to A is ${cv(0,3)}; turned anticlockwise with (x, y) → (−y, x) it is ${cv(-3,0)}, landing on (−2, −2) = A′ ✓. B: ${cv(3,3)} → ${cv(-3,3)} → (−2, 1) = B′ ✓.`,
+       "<strong>Rotation, 90° anticlockwise, about (1, −2)</strong>."]},
+ {tier:'stretch', t:"Two parallel mirrors", q:"Reflect any shape in x = −2, then reflect the image in x = 1. (a) What single transformation has the same effect? (b) Does the order matter? Test both with the point (0, 3).",
+  hints:["Follow (0, 3) through both reflections.","Now do it the other way round: x = 1 first, then x = −2."],
+  sol:[`(a) (0, 3) → (−4, 3) → (6, 3): 6 to the right. Every point does the same, so it is a <strong>translation by ${cv(6,0)}</strong>.`,
+       `(b) The other way: (0, 3) → (2, 3) → (−6, 3), a <strong>translation by ${cv(-6,0)}</strong>. So <strong>order matters</strong>: the shape moves from the first mirror towards the second, by twice the gap.`]},
+ {tier:'stretch', t:"Two perpendicular mirrors", q:"Reflect a shape in x = 3, then reflect the image in y = −1. Find the single transformation, and check it with the point (5, 2).",
+  hints:["Two flips cancel each other's reversal, so the answer is not a reflection.","Where do the two mirror lines cross?"],
+  sol:["(5, 2) → (1, 2) → (1, −4).","A half turn about (3, −1), where the mirrors cross, sends (5, 2) to (2 × 3 − 5, 2 × (−1) − 2) = (1, −4) ✓.","<strong>Rotation 180° about (3, −1)</strong>."]},
+ {tier:'stretch', t:"Flip, then turn", q:"A shape is reflected in y = x and then rotated 90° clockwise about the origin. What single transformation does the same? Test it with (2, 5).",
+  hints:["Write the two rules one after the other: (x, y) → (y, x), then (x, y) → (y, −x).","Apply both to a general point (a, b)."],
+  sol:["(a, b) → (b, a) → (a, −b).","(2, 5) → (5, 2) → (2, −5) ✓.","(a, b) → (a, −b) is <strong>reflection in the x-axis</strong> (the line y = 0). A flip followed by a turn is still a flip."]},
+ {tier:'stretch', t:"Two quarter turns, two centres", q:"Rotate a shape 90° clockwise about (0, 0), then 90° clockwise about (2, 0). Find the single transformation. Test it with (3, 1).",
+  hints:["Two quarter turns the same way make a half turn — but about which point?","Follow (3, 1) through both turns, then find the point halfway between (3, 1) and where it ends."],
+  sol:["(3, 1) → (1, −3). Relative to (2, 0) that is (−1, −3); turned clockwise, (−3, 1); added back, (−1, 1).","The midpoint of (3, 1) and (−1, 1) is (1, 1). Check another point: (0, 0) → (0, 0) → (2, 2), midpoint (1, 1) ✓.","<strong>Rotation 180° about (1, 1)</strong>."]},
+ {tier:'stretch', t:"Moves that undo themselves", q:`Which of these are undone by doing them a second time? (a) reflection in y = 3; (b) translation by ${cv(2,0)}; (c) rotation 180° about (1, 4); (d) rotation 90° clockwise about (0, 0). For each one that is not, give the move that does undo it.`,
+  hints:["Do each one twice to the point (1, 0) and see whether you get back to (1, 0).","A move that undoes itself is its own inverse."],
+  sol:["(a) <strong>Yes</strong> — reflect twice and you are back. (c) <strong>Yes</strong> — two half turns make a full turn.",
+       `(b) No: it is undone by <strong>translation by ${cv(-2,0)}</strong>. (d) No: (1, 0) → (0, −1) → (−1, 0). It is undone by <strong>rotation 90° anticlockwise about (0, 0)</strong>.`,
+       "Every reflection and every half turn is its own inverse. No quarter turn is, and no translation except the one that moves nothing."]},
+ {tier:'stretch', t:"Prove it with letters", q:"The point P(a, b) is reflected in y = x, and the image is reflected in y = −x. Prove that the result is the same as a rotation of 180° about the origin.",
+  hints:["Write the image after the first reflection in terms of a and b.","Apply (x, y) → (−y, −x) to that."],
+  sol:["After y = x: (a, b) → (b, a).","After y = −x: (b, a) → (−a, −b).","(a, b) → (−a, −b) for <em>every</em> point is the rule for <strong>rotation 180° about (0, 0)</strong>. Checking a few points is evidence; doing it with letters is proof."]},
+ {tier:'stretch', t:"Reflection or rotation?", fig:'x8', q:"Describe fully the single transformation that maps A onto B.",
+  hints:["One corner did not move. What kind of point is that?","Find the midpoint of a corner and its image. Which line contains it and the corner that didn't move?"],
+  sol:["(−1, 1) is fixed. (−3, 1) pairs with (−1, 3): midpoint (−2, 2). (−1, 2) pairs with (−2, 1): midpoint (−1.5, 1.5).","(−1, 1), (−2, 2) and (−1.5, 1.5) all lie on y = −x.","<strong>Reflection in the line y = −x</strong>. It looks like a quarter turn about (−1, 1), but a turn keeps the order of the corners and this reverses it."]},
+ {tier:'stretch', t:"Half turn on half squares", fig:'x9', q:"Describe fully the single transformation that maps A onto B.",
+  hints:["Upside down, corners in the same order: half a turn.","The centre is the midpoint of any corner and its image. It does not have to be on a grid point."],
+  sol:["(1, 1) pairs with (4, 0): midpoint (2.5, 0.5). (1, 3) pairs with (4, −2): midpoint (2.5, 0.5) ✓.","<strong>Rotation 180° about (2.5, 0.5)</strong>."]},
+ {tier:'stretch', t:"Turn, turn back, and slide", q:"Rotate a shape 90° clockwise about (0, 0), then 90° anticlockwise about (2, 0). Show that the result is a translation, find its vector, and explain why turning one way and then back gives a slide.",
+  hints:["Follow a general point (a, b) through both rules.","Clockwise about the origin: (a, b) → (b, −a). Then subtract (2, 0), turn anticlockwise, add (2, 0) back."],
+  sol:["(a, b) → (b, −a). Relative to (2, 0): (b − 2, −a). Anticlockwise: (a, b − 2). Added back: (a + 2, b − 2).",
+       `Every point moves by <strong>${cv(2,-2)}</strong>: a translation.`,
+       "Why: the two turns cancel, so the shape ends up facing exactly the way it started. A move that keeps the shape facing the same way, but does move it, is a slide."]}
+];
+
+/* ---------------- render videos ---------------- */
+const videoList = document.getElementById('videoList');
+VIDEOS.forEach((V,i)=>{
+  const c = document.createElement('div');
+  c.className = 'vid';
+  c.innerHTML = `
+    <div class="play">${i+1}</div>
+    <div>
+      <h3><a href="${V.url}" target="_blank" rel="noopener">${V.t}</a></h3>
+      <div class="chan">${V.ch}</div>
+      <p>${V.why}</p>
+      <div class="task"><strong>Your job:</strong> ${V.task}</div>
+    </div>`;
+  videoList.appendChild(c);
+});
+
+/* ---------------- render lessons ---------------- */
+const lessonList = document.getElementById('lessonList');
+LESSONS.forEach((L,i)=>{
+  const d = document.createElement('details');
+  d.className = 'lesson';
+  d.innerHTML = `
+    <summary><span class="no">${i+1}</span><span class="ttl">${L.t}</span><span class="len">${L.len}</span></summary>
+    <div class="lbody">
+      ${L.body}
+      <div class="kicker">Do this away from the screen</div>
+      <div class="demo">${L.demo}</div>
+      <div class="kicker">Before you move on</div>
+      <div class="cliff">${L.cliff}</div>
+      <label class="done"><input type="checkbox" data-lesson="${i}"> I've worked through this lesson</label>
+    </div>`;
+  lessonList.appendChild(d);
+});
+
+/* ---------------- render MCQs ---------------- */
+const mcqList = document.getElementById('mcqList');
+MCQS.forEach(Q=>{
+  const c = document.createElement('div');
+  c.className='qcard';
+  c.innerHTML = `
+    <div class="qhead"><span class="qn">Q${Q.n}</span><span class="lvl">${Q.lvl}</span><span class="mk">1 mark</span></div>
+    <p class="qtext">${Q.q}</p>
+    <div class="opts" data-mcq="${Q.n}">
+      ${Q.o.map((o,j)=>`<button type="button" class="opt" data-i="${j}"><span class="k">${'ABCD'[j]}</span><span>${o}</span></button>`).join('')}
+    </div>
+    <div class="fb" id="fb${Q.n}"></div>`;
+  mcqList.appendChild(c);
+});
+
+/* ---------------- render short answers ---------------- */
+const shortList = document.getElementById('shortList');
+SHORTS.forEach(Q=>{
+  const c = document.createElement('div');
+  c.className='qcard';
+  c.innerHTML = `
+    <div class="qhead"><span class="qn">Q${Q.n}</span><span class="lvl">${Q.lvl}</span><span class="mk">${Q.m} marks</span></div>
+    <p class="qtext">${Q.q}</p>
+    <textarea data-note="${Q.n}" placeholder="Your answer…" aria-label="Your answer to question ${Q.n}"></textarea>
+    <div class="row"><button class="btn ghost" type="button" data-reveal="s${Q.n}">Show mark scheme</button></div>
+    <div class="solbox" id="s${Q.n}" style="display:none">
+      <ol>${Q.scheme.map(s=>`<li>${s}</li>`).join('')}</ol>
+      <p class="tipline">${Q.tip}</p>
+    </div>
+    ${markRow(Q.n,Q.m)}`;
+  shortList.appendChild(c);
+});
+
+/* ---------------- render word problems ---------------- */
+const wordList = document.getElementById('wordList');
+WORDS.forEach(Q=>{
+  const c = document.createElement('div');
+  c.className='qcard';
+  c.innerHTML = `
+    <div class="qhead"><span class="qn">Q${Q.n}</span><span class="lvl${Q.lvl==='hard'?' hard':''}">${Q.lvl}</span><span class="mk">${Q.m} marks</span></div>
+    <p class="qtext">${Q.q}</p>
+    <textarea data-note="${Q.n}" placeholder="Your working…" aria-label="Your working for question ${Q.n}"></textarea>
+    <div class="row">
+      <button class="btn ghost" type="button" data-hint="${Q.n}">Give me a hint</button>
+      <button class="btn ghost" type="button" data-reveal="w${Q.n}">Show full solution</button>
+    </div>
+    <div id="h${Q.n}"></div>
+    <div class="solbox" id="w${Q.n}" style="display:none">
+      <ol>${Q.sol.map(s=>`<li>${s}</li>`).join('')}</ol>
+    </div>
+    ${markRow(Q.n,Q.m)}`;
+  wordList.appendChild(c);
+});
+
+/* ---------------- render the practice ladder ---------------- */
+const labList = document.getElementById('labList');
+TIERS.forEach(([tier, code, name, blurb])=>{
+  const h = document.createElement('div');
+  h.className = 'tierhead';
+  h.innerHTML = `<h3>${name}</h3><span class="tiercount" id="tc-${tier}">0 of 10 solved</span><p>${blurb}</p>`;
+  labList.appendChild(h);
+  let k = 0;
+  LAB.forEach((L,i)=>{
+    if(L.tier !== tier) return;
+    k++;
+    const c = document.createElement('div');
+    c.className = 'labcard tier-' + tier;
+    c.innerHTML = `
+      <div class="qhead"><span class="qn">${code}${k}</span><span class="lvl${tier==='stretch'?' hard':tier==='exam'?' exam':''}">${tier}</span><span class="mk">${L.t}</span></div>
+      <p class="qtext">${L.q}</p>
+      ${L.fig ? fig(L.fig) : ''}
+      <textarea data-note="L${i}" placeholder="Your working…" aria-label="Your working for ladder problem ${code}${k}"></textarea>
+      <div class="row">
+        <button class="btn ghost" type="button" data-labhint="${i}">Give me a hint</button>
+        <button class="btn ghost" type="button" data-reveal="ls${i}">Show solution</button>
+      </div>
+      <div id="lh${i}"></div>
+      <div class="solbox" id="ls${i}" style="display:none"><ol>${L.sol.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+      <label class="done"><input type="checkbox" data-lab="${i}"> Solved it without opening the solution</label>`;
+    labList.appendChild(c);
+  });
+});
+function labScore(){
+  const n = LAB.filter((L,i)=>S.lab[i]).length;
+  document.getElementById('labScore').textContent = n + ' of ' + LAB.length + ' solved without the solution';
+  TIERS.forEach(([tier])=>{
+    const all = LAB.map((L,i)=>[L,i]).filter(([L])=>L.tier===tier);
+    const got = all.filter(([L,i])=>S.lab[i]).length;
+    document.getElementById('tc-'+tier).textContent = got + ' of ' + all.length + ' solved';
+  });
+}
+
+function markRow(n,m){
+  let b='';
+  for(let i=0;i<=m;i++) b += `<button class="mbtn" type="button" data-mark="${n}" data-v="${i}">${i}</button>`;
+  return `<div class="selfmark"><span class="q">I scored</span>${b}<span class="q">out of ${m}</span></div>`;
+}
+
+/* ---------------- interactions ---------------- */
+document.addEventListener('click', e=>{
+  const opt = e.target.closest('.opt');
+  if(opt && !opt.disabled){
+    const n = +opt.closest('.opts').dataset.mcq;
+    answerMcq(n, +opt.dataset.i);
+    save(); refresh(); return;
+  }
+  const rev = e.target.closest('[data-reveal]');
+  if(rev){ document.getElementById(rev.dataset.reveal).style.display='block'; rev.remove(); return; }
+
+  const hb = e.target.closest('[data-hint]');
+  if(hb){
+    const n = +hb.dataset.hint;
+    const Q = WORDS.find(x=>x.n===n);
+    const host = document.getElementById('h'+n);
+    const shown = host.children.length;
+    if(shown < Q.hints.length){
+      const d=document.createElement('div');
+      d.className='hintbox';
+      d.innerHTML = `<strong>Hint ${shown+1}.</strong> ${Q.hints[shown]}`;
+      host.appendChild(d);
+      if(host.children.length===Q.hints.length) hb.textContent='No hints left';
+    }
+    return;
+  }
+  const mb = e.target.closest('[data-mark]');
+  if(mb){
+    const n = mb.dataset.mark, v = +mb.dataset.v;
+    S.marks[n] = v;
+    mb.parentElement.querySelectorAll('.mbtn').forEach(b=>b.classList.toggle('sel', +b.dataset.v===v));
+    save(); refresh(); return;
+  }
+  const tm = e.target.closest('[data-tgmode]');
+  if(tm){ tg.mode = tm.dataset.tgmode; tgChanged(); return; }
+  const lh = e.target.closest('[data-labhint]');
+  if(lh){
+    const i = +lh.dataset.labhint, host = document.getElementById('lh'+i), shown = host.children.length;
+    if(shown < LAB[i].hints.length){
+      const d=document.createElement('div'); d.className='hintbox';
+      d.innerHTML = `<strong>Hint ${shown+1}.</strong> ${LAB[i].hints[shown]}`; host.appendChild(d);
+      if(host.children.length===LAB[i].hints.length) lh.textContent='No hints left';
+    }
+    return;
+  }
+});
+
+function answerMcq(n, choice){
+  const Q = MCQS.find(x=>x.n===n);
+  S.mcq[n] = choice;
+  const box = document.querySelector(`.opts[data-mcq="${n}"]`);
+  const fb  = document.getElementById('fb'+n);
+  box.querySelectorAll('.opt').forEach((b,j)=>{
+    b.disabled = true;
+    if(j===Q.a) b.classList.add('right');
+    else if(j===choice) b.classList.add('wrong');
+  });
+  const ok = choice===Q.a;
+  fb.className = 'fb on ' + (ok?'good':'bad');
+  fb.innerHTML = `<strong>${ok?'Correct.':'Not this time.'}</strong> ${Q.why}`;
+}
+
+document.addEventListener('change', e=>{
+  if(e.target.dataset.lesson!==undefined){
+    S.lessons[e.target.dataset.lesson] = e.target.checked;
+    save(); refresh();
+  }
+  if(e.target.dataset.lab!==undefined){
+    S.lab[e.target.dataset.lab] = e.target.checked;
+    save(); labScore();
+  }
+  if(e.target.dataset.drill!==undefined){ S.drill[e.target.dataset.drill] = e.target.value; checkDrill(+e.target.dataset.drill); save(); }
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Enter' && e.target.dataset.drill!==undefined){ S.drill[e.target.dataset.drill] = e.target.value; checkDrill(+e.target.dataset.drill); save(); }
+});
+document.addEventListener('input', e=>{
+  if(e.target.dataset.note!==undefined){ S.notes[e.target.dataset.note] = e.target.value; save(); }
+});
+
+document.getElementById('resetBtn').addEventListener('click', async ()=>{
+  if(!confirm('Clear every answer, mark, finished lesson and ladder tick on this page?')) return;
+  S = { lessons:{}, mcq:{}, marks:{}, notes:{}, puzzles:0, drill:{}, lab:{} };
+  try{ await window.storage.delete(KEY); }catch(e){}
+  location.reload();
+});
+
+/* ---------------- progress ---------------- */
+function refresh(){
+  let marks = 0;
+  MCQS.forEach(Q=>{ if(S.mcq[Q.n]===Q.a) marks += 1; });
+  [...SHORTS,...WORDS].forEach(Q=>{ if(typeof S.marks[Q.n]==='number') marks += S.marks[Q.n]; });
+  const lessons = Object.values(S.lessons).filter(Boolean).length;
+  const small = 'font-size:15px;color:var(--ink-soft)';
+
+  document.getElementById('s-marks').innerHTML = marks + `<span style="${small}">/30</span>`;
+  document.getElementById('s-lessons').innerHTML = lessons + `<span style="${small}">/6</span>`;
+  document.getElementById('s-puzzles').textContent = S.puzzles||0;
+  document.getElementById('bar-marks').style.width = (marks/30*100)+'%';
+  document.getElementById('bar-lessons').style.width = (lessons/6*100)+'%';
+  document.getElementById('bar-puzzles').style.width = Math.min(100,(S.puzzles||0)*10)+'%';
+}
+
+function restore(){
+  Object.keys(S.lessons).forEach(i=>{
+    const cb = document.querySelector(`[data-lesson="${i}"]`);
+    if(cb) cb.checked = !!S.lessons[i];
+  });
+  Object.keys(S.mcq).forEach(n=>{ if(MCQS.find(x=>x.n==n)) answerMcq(+n, S.mcq[n]); });
+  Object.keys(S.marks).forEach(n=>{
+    const btn = document.querySelector(`[data-mark="${n}"][data-v="${S.marks[n]}"]`);
+    if(btn) btn.classList.add('sel');
+  });
+  Object.keys(S.notes).forEach(n=>{
+    const ta = document.querySelector(`[data-note="${n}"]`);
+    if(ta) ta.value = S.notes[n];
+  });
+  Object.keys(S.lab).forEach(i=>{
+    const cb = document.querySelector(`[data-lab="${i}"]`);
+    if(cb) cb.checked = !!S.lab[i];
+  });
+  Object.keys(S.drill).forEach(i=>{
+    const inp = document.querySelector(`[data-drill="${i}"]`);
+    if(inp){ inp.value = S.drill[i]; checkDrill(+i); }
+  });
+  labScore();
+  refresh();
+}
+
+const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const GRID = [-6, 6, -6, 6];
+function stageSvg(id, o){
+  const el = document.getElementById(id);
+  el.outerHTML = gsvg(Object.assign({id, x0:GRID[0], x1:GRID[1], xs:1, y0:GRID[2], y1:GRID[3], ys:1, sq:32, xt:'x', yt:'y'}, o))
+                   .replace('class="qfig"', `class="stage" id="${id}"`);
+}
+
+/* ---------------- tool 1: the transformation grid ---------------- */
+const FLAG = GEO.flag;
+const TG_START = {mode:'T', a:0, b:0, line:'x', k:0, cx:0, cy:0, ang:90, dir:'cw'};
+/* When a puzzle is posed, every mode is parked somewhere that solves no puzzle — otherwise just clicking
+   "Reflect" (x = 0) or "Rotate" (90° clockwise about the origin) would land some targets for free. */
+const TG_PARK = {mode:'T', a:0, b:0, line:'y', k:6, cx:6, cy:6, ang:90, dir:'acw'};
+let tg = Object.assign({}, TG_START);
+let tgTarget = null, tgLast = -1, tgRaf = null;
+function tgTf(){
+  if(tg.mode==='T') return `T(${tg.a},${tg.b})`;
+  if(tg.mode==='M') return tg.line==='x' ? `X(${tg.k})` : tg.line==='y' ? `Y(${tg.k})` : tg.line==='yx' ? 'D' : 'E';
+  return `R(${tg.cx},${tg.cy},${tg.ang},${tg.dir})`;
+}
+function tgSync(){
+  ['T','M','R'].forEach(m=>{
+    document.getElementById('tg-row'+m).classList.toggle('on', tg.mode===m);
+    document.getElementById('tg-m'+m).classList.toggle('on', tg.mode===m);
+  });
+  document.getElementById('tg-a').value = tg.a; document.getElementById('tg-b').value = tg.b;
+  document.getElementById('tg-line').value = tg.line; document.getElementById('tg-k').value = tg.k;
+  document.getElementById('tg-k').disabled = (tg.line==='yx' || tg.line==='ynx');
+  document.getElementById('tg-cx').value = tg.cx; document.getElementById('tg-cy').value = tg.cy;
+  document.getElementById('tg-ang').value = String(tg.ang); document.getElementById('tg-dir').value = tg.dir;
+  document.getElementById('tg-dir').disabled = (tg.ang===180);
+}
+/* where the flag is part-way through the move, f from 0 to 1 */
+function tgFrame(f){
+  const t = parseTf(tgTf());
+  if(t.k==='T') return FLAG.map(p=>[p[0]+f*t.a, p[1]+f*t.b]);
+  if(t.k==='R'){
+    const th = (t.dir==='cw' ? -1 : 1) * t.ang * f * Math.PI/180;
+    return FLAG.map(p=>{ const u=p[0]-t.cx, v=p[1]-t.cy;
+      return [t.cx + u*Math.cos(th) - v*Math.sin(th), t.cy + u*Math.sin(th) + v*Math.cos(th)]; });
+  }
+  const im = imgOf(t, FLAG);
+  return FLAG.map((p,i)=>[p[0]+f*(im[i][0]-p[0]), p[1]+f*(im[i][1]-p[1])]);
+}
+function tgDraw(f){
+  const tf = tgTf(), t = parseTf(tf), cur = tgFrame(f), im = imgOf(tf, FLAG);
+  const o = {polys:[], mirrors:[], centres:[], segs:[], arrows:[], alt:'The flag and its image on a grid'};
+  if(tgTarget) o.polys.push({pts:tgTarget.pts, style:'target', lab:'target'});
+  o.polys.push({pts:FLAG, style:'obj'});
+  o.polys.push({pts:cur, style:'img'});
+  if(tg.mode==='M') o.mirrors.push(mirrorSeg(tf, GRID));
+  if(tg.mode==='R'){
+    o.centres.push([t.cx, t.cy]);
+    o.segs.push({a:[t.cx,t.cy], b:FLAG[2], col:'var(--steel-dark)', dash:true, wd:1.6});
+    o.segs.push({a:[t.cx,t.cy], b:cur[2], col:'var(--pc)', dash:true, wd:1.6});
+  }
+  if(tg.mode==='T' && (t.a||t.b)) o.arrows.push({a:FLAG[2], b:[FLAG[2][0]+f*t.a, FLAG[2][1]+f*t.b]});
+  stageSvg('tg-svg', o);
+}
+function tgReadout(){
+  const tf = tgTf(), im = imgOf(tf, FLAG);
+  document.getElementById('tg-desc').innerHTML = tfText(tf);
+  const t = parseTf(tf);
+  document.getElementById('tg-descs').textContent = t.k==='T' ? 'the word, and the vector' : t.k==='R' ? 'the word, the angle and direction, the centre' : 'the word, and the equation of the mirror line';
+  document.getElementById('tg-img').textContent = im.map(fmtP).join(' ');
+  const fixed = FLAG.filter((p,i)=>Math.abs(p[0]-im[i][0])<1e-9 && Math.abs(p[1]-im[i][1])<1e-9);
+  document.getElementById('tg-inv').textContent = fixed.length ? fixed.map(fmtP).join(' ') : 'no corners';
+  document.getElementById('tg-invs').textContent = t.k==='T' ? 'a translation moves every point (unless the vector is zero)'
+    : t.k==='R' ? 'only the centre itself never moves' : 'every point on the mirror line stays put';
+}
+function tgAnimate(){
+  if(tgRaf) cancelAnimationFrame(tgRaf);
+  if(REDUCED || typeof requestAnimationFrame!=='function'){ tgDraw(1); return; }
+  const t0 = performance.now(), dur = 420;
+  const step = now=>{ const f = Math.min(1, (now - t0)/dur); tgDraw(f*(2-f)); if(f<1) tgRaf = requestAnimationFrame(step); else tgRaf = null; };
+  tgDraw(0); tgRaf = requestAnimationFrame(step);
+}
+function tgChanged(){
+  tgSync(); tgReadout(); tgAnimate();
+  const pill = document.getElementById('tg-pill'), note = document.getElementById('tg-note');
+  const im = imgOf(tgTf(), FLAG);
+  if(tgTarget){
+    const P = GEO.tg[tgTarget.i];
+    if(same(im, tgTarget.pts)){
+      if(P.need && P.need !== tg.mode){
+        pill.className='pill up'; pill.textContent='Right place, wrong move';
+        note.textContent = 'It lands on the target, but this puzzle asked for a ' + ({T:'translation',M:'reflection',R:'rotation'})[P.need] + '. Find that one.';
+        return;
+      }
+      tgTarget = null;
+      S.puzzles = (S.puzzles||0)+1; save(); refresh();
+      const box = document.getElementById('tgQuiz');
+      box.innerHTML = `<strong>Landed.</strong> ${tfText(tgTf())}. The grid checked every corner of the flag against the target, not your guess. Puzzles solved: ${S.puzzles}.
+        <div class="qrow"><button class="btn ghost small" type="button" id="tgAgain">Another one</button></div>`;
+      document.getElementById('tgAgain').addEventListener('click', ()=>document.getElementById('tgPuzzle').click());
+      pill.className='pill bal'; pill.textContent='Solved';
+      note.textContent = 'Now say the move aloud as a full description — that sentence is the exam answer.';
+      tgDraw(1);
+      return;
+    }
+    const hit = im.filter(p=>tgTarget.pts.some(q=>Math.abs(p[0]-q[0])<1e-9 && Math.abs(p[1]-q[1])<1e-9)).length;
+    pill.className='pill up'; pill.textContent = hit + ' of 5 corners on target';
+    note.textContent = 'Work it out on paper first: pick one corner of the flag and find its partner on the target.';
+    return;
+  }
+  pill.className='pill go'; pill.textContent='Explore';
+  note.textContent = tg.mode==='M' ? 'Watch the corners on the mirror line: they never move. And the flag now points the other way.'
+    : tg.mode==='R' ? 'Move the centre and keep the angle the same. Same turn, different landing place — that is why the centre earns a mark.'
+    : 'Every corner moves by exactly the same vector. Nothing turns, nothing flips.';
+}
+['tg-a','tg-b','tg-k','tg-cx','tg-cy'].forEach(id=>document.getElementById(id).addEventListener('input', e=>{
+  const v = parseFloat(e.target.value);
+  ({'tg-a':()=>tg.a=v, 'tg-b':()=>tg.b=v, 'tg-k':()=>tg.k=v, 'tg-cx':()=>tg.cx=v, 'tg-cy':()=>tg.cy=v})[id]();
+  tgChanged();
+}));
+document.getElementById('tg-line').addEventListener('change', e=>{ tg.line = e.target.value; tgChanged(); });
+document.getElementById('tg-ang').addEventListener('change', e=>{ tg.ang = +e.target.value; tgChanged(); });
+document.getElementById('tg-dir').addEventListener('change', e=>{ tg.dir = e.target.value; tgChanged(); });
+document.getElementById('tgPuzzle').addEventListener('click', ()=>{
+  let i = Math.floor(Math.random()*GEO.tg.length);
+  if(i===tgLast) i = (i+1) % GEO.tg.length;
+  tgLast = i;
+  tgTarget = {i, pts: imgOf(GEO.tg[i].tf, FLAG)};
+  tg = Object.assign({}, TG_PARK);               // the zero vector: the image sits on the object, never on a target
+  const box = document.getElementById('tgQuiz');
+  box.classList.add('on');
+  box.innerHTML = `<strong>Puzzle.</strong> ${GEO.tg[i].txt} The purple dashed outline is the target. The controls have been parked: translate is set to zero, reflect to y = 6, rotate to a centre of (6, 6) — none of them lands on a target.`;
+  tgChanged();
+});
+
+/* ---------------- tool 2: the describe-it bench ---------------- */
+let dbTarget = null, dbLast = -1, dbTry = null, dbTryTf = null;
+const DB_EXPLORE = 0;
+function dbPair(){
+  const P = GEO.db[dbTarget ? dbTarget.i : DB_EXPLORE];
+  return {obj:P.p, img:imgOf(P.tf, P.p), tf:P.tf};
+}
+function dbVal(id){ return document.getElementById(id).value.trim(); }
+function dbRows(){
+  const ty = dbVal('db-type');
+  ['T','M','R'].forEach(m=>document.getElementById('db-row'+m).classList.toggle('on', ty===m));
+  const ln = dbVal('db-line');
+  document.getElementById('db-k').disabled = (ln==='yx' || ln==='ynx');
+}
+function dbRead(){
+  const ty = dbVal('db-type'), miss = [];
+  if(!ty) return {miss:['the type of transformation']};
+  const num = id => { const s = dbVal(id); return s==='' ? null : parseNum(s); };
+  if(ty==='T'){
+    const a = num('db-a'), b = num('db-b');
+    if(a===null || b===null || isNaN(a) || isNaN(b)) miss.push('the vector (both numbers)');
+    return {miss, tf: miss.length ? null : `T(${a},${b})`};
+  }
+  if(ty==='M'){
+    const ln = dbVal('db-line'), k = num('db-k');
+    if(!ln) miss.push('the mirror line');
+    else if((ln==='x' || ln==='y') && (k===null || isNaN(k))) miss.push('the number in the equation of the mirror line');
+    if(miss.length) return {miss};
+    return {miss, tf: ln==='x' ? `X(${k})` : ln==='y' ? `Y(${k})` : ln==='yx' ? 'D' : 'E'};
+  }
+  const ang = dbVal('db-ang'), dir = dbVal('db-dir'), cx = num('db-cx'), cy = num('db-cy');
+  if(!ang) miss.push('the angle');
+  if(ang && ang!=='180' && !dir) miss.push('the direction');
+  if(cx===null || cy===null || isNaN(cx) || isNaN(cy)) miss.push('the centre');
+  if(miss.length) return {miss};
+  return {miss, tf:`R(${cx},${cy},${ang},${dir||'cw'})`};
+}
+function dbDraw(){
+  const P = dbPair();
+  const o = {polys:[{pts:P.obj, style:'obj', lab:'A'}, {pts:P.img, style:'img', lab:'B'}], mirrors:[], centres:[], alt:'Shape A and its image B'};
+  if(dbTry){
+    o.polys.push({pts:dbTry, style:'try'});
+    const t = parseTf(dbTryTf);
+    if(t.k==='R') o.centres.push([t.cx, t.cy]);
+    else if(t.k!=='T') o.mirrors.push(mirrorSeg(dbTryTf, GRID));
+  }
+  stageSvg('db-svg', o);
+}
+function dbClear(){
+  ['db-type','db-a','db-b','db-line','db-k','db-ang','db-dir','db-cx','db-cy'].forEach(id=>document.getElementById(id).value='');
+  dbTry = null; dbTryTf = null; dbRows();
+  document.getElementById('db-read').textContent = '—';
+  document.getElementById('db-land').textContent = '—';
+}
+document.getElementById('db-type').addEventListener('change', dbRows);
+document.getElementById('db-line').addEventListener('change', dbRows);
+document.getElementById('db-go').addEventListener('click', ()=>{
+  const P = dbPair(), r = dbRead();
+  const pill = document.getElementById('db-pill'), note = document.getElementById('db-note');
+  if(r.miss.length){
+    dbTry = null; dbTryTf = null; dbDraw();
+    document.getElementById('db-read').textContent = 'not a full description yet';
+    document.getElementById('db-land').textContent = '—';
+    pill.className='pill down'; pill.textContent='Incomplete';
+    note.textContent = 'Missing: ' + r.miss.join(', ') + '. A mark scheme stops reading at the first gap, and so does the bench.';
+    return;
+  }
+  dbTryTf = r.tf; dbTry = imgOf(r.tf, P.obj); dbDraw();
+  document.getElementById('db-read').innerHTML = tfText(r.tf);
+  document.getElementById('db-land').textContent = dbTry.map(fmtP).join(' ');
+  if(same(dbTry, P.img)){
+    pill.className='pill bal'; pill.textContent='Lands on B';
+    if(dbTarget){
+      dbTarget = null;
+      S.puzzles = (S.puzzles||0)+1; save(); refresh();
+      const box = document.getElementById('dbQuiz');
+      box.innerHTML = `<strong>Full marks.</strong> ${tfText(r.tf)} — the bench applied exactly that to A and it landed on B, corner for corner. Puzzles solved: ${S.puzzles}.
+        <div class="qrow"><button class="btn ghost small" type="button" id="dbAgain">Another one</button></div>`;
+      document.getElementById('dbAgain').addEventListener('click', ()=>document.getElementById('dbPuzzle').click());
+      note.textContent = 'Write that sentence down exactly as the bench read it. It is the answer an examiner wants.';
+    } else {
+      note.textContent = 'That is a full description. Now press “Set me a puzzle” — those count.';
+    }
+    return;
+  }
+  const want = kindOf(P.tf), got = kindOf(r.tf);
+  pill.className='pill up'; pill.textContent='Misses B';
+  if(want !== got){
+    note.textContent = want==='M' ? 'B is a mirror image of A: go round the corners of each and the order reverses. Only one type of move does that.'
+      : want==='T' ? 'Every side of B points the same way as the matching side of A. Nothing has turned or flipped.'
+      : 'B faces a different way from A, but its corners go round in the same order. That is a turn, not a flip.';
+  } else {
+    note.textContent = want==='T' ? 'Right type. The vector is image minus object — pick one corner of A and its partner in B.'
+      : want==='M' ? 'Right type, wrong line. Find the midpoint of a corner of A and its partner in B: the mirror goes through it.'
+      : 'Right type. Check the angle with one side of the shape, then test your centre: the arrow from it to a corner of A, turned, must reach the matching corner of B.';
+  }
+});
+document.getElementById('dbPuzzle').addEventListener('click', ()=>{
+  let i = Math.floor(Math.random()*GEO.db.length);
+  if(i===dbLast) i = (i+1) % GEO.db.length;
+  dbLast = i; dbTarget = {i};
+  dbClear(); dbDraw();
+  const box = document.getElementById('dbQuiz');
+  box.classList.add('on');
+  box.innerHTML = `<strong>Puzzle.</strong> Describe fully the single transformation that maps A onto B. Every box has been cleared. Work it out on paper first; the bench only checks what you tell it.`;
+  const pill = document.getElementById('db-pill');
+  pill.className='pill up'; pill.textContent='Puzzle running';
+  document.getElementById('db-note').textContent = 'Choose the type first. The boxes you need will appear.';
+});
+
+/* ---------------- boot ---------------- */
+(async ()=>{
+  await loadState();
+  restore();
+  tgChanged();
+  dbClear(); dbDraw();
+})();
+</script>
+
+<script>
+/* ---- hub bridge (2/2): mirror this page's progress strip into the hub ---- */
+(function(){
+  var ID='transformations', SUBJECT='maths', TITLE='Slide, Flip, Turn', HKEY='hub-progress-v1';
+  function num(id){ var el=document.getElementById(id); if(!el) return 0;
+                    var m=(el.textContent||'').match(/-?\d+/); return m?parseInt(m[0],10):0; }
+  var last='';
+  function report(){
+    var row = { marks:num('s-marks'), marksTotal:30,
+                lessons:num('s-lessons'), lessonsTotal:6,
+                puzzles:num('s-puzzles'), subject:SUBJECT, title:TITLE, seen:Date.now() };
+    var sig = row.marks+'|'+row.lessons+'|'+row.puzzles;
+    if(sig===last) return; last=sig;
+    window.storage.get(HKEY).then(function(r){
+      var all={}; try{ all = r&&r.value ? JSON.parse(r.value) : {}; }catch(e){}
+      all[ID]=row;
+      return window.storage.set(HKEY, JSON.stringify(all));
+    }).catch(function(){});
+  }
+  function start(){
+    var el=document.getElementById('s-marks');
+    if(!el){ return; }
+    try{ new MutationObserver(report).observe(document.querySelector('.strip')||el,
+          {childList:true, subtree:true, characterData:true}); }catch(e){}
+    setInterval(report, 4000);
+    window.addEventListener('pagehide', report);
+    document.addEventListener('visibilitychange', function(){ if(document.hidden) report(); });
+    setTimeout(report, 900);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+</body>
+</html>

@@ -377,10 +377,18 @@ let S = { puzzles:{}, filter:'all', pIdx:null };
    The printed papers live on each topic page, in its #papers section — set papers
    to how many that page links, and this hub signposts them.                      */
 const TOPICS = [
+ {id:'transformations', file:'transformations.html', subject:'maths', status:'ready', papers:4,
+  title:'Slide, Flip, Turn', sub:'Translation, reflection and rotation on a coordinate grid',
+  blurb:'A live transformation grid where you slide, flip and turn a flag onto a target, and a describe-it bench that applies your written description and shows you where it really lands. Pitched above textbook level, with a warm-up gate, a toolkit and a 40-problem practice ladder that climbs from one-step to final-question level.',
+  meta:['30 marks', '6 lessons', '40-problem ladder', 'transformation grid']},
+ {id:'sequences', file:'sequences.html', subject:'maths', status:'ready', papers:4,
+  title:'Find the Rule, Reach Any Term', sub:'Generating sequences, finding rules, using the nth term, simple functions',
+  blurb:'A pattern builder grows tile patterns from a first term and a difference so the zero term is something you can see, and a sequence machine plots every term as a point and solves \'is X a term?\' in front of you. Pitched above textbook level, with a warm-up gate and a 40-problem practice ladder from one-step recall to final-question stretch.',
+  meta:['30 marks', '6 lessons', '40-problem ladder', 'pattern builder']},
  {id:'graphs', file:'graphs.html', subject:'maths', status:'ready', papers:4,
   title:'Where It Starts, How Steep It Climbs', sub:'Functions, plotting, gradient and intercept, interpreting graphs',
-  blurb:'Two dials, m and c, drive a live line so y = mx + c is something you see before you read it; a two-stage function machine plots its own outputs and makes you build the machine behind a set of mappings. Pitched above textbook level, with a warm-up gate, a toolkit card and a 12-problem stretch lab.',
-  meta:['30 marks', '6 lessons', 'live line machine', '12-problem stretch lab']},
+  blurb:'Two dials, m and c, drive a live line so y = mx + c is something you see before you read it; a two-stage function machine plots its own outputs and makes you build the machine behind a set of mappings. Pitched above textbook level, with a warm-up gate, a toolkit card and a 40-problem practice ladder that climbs from one-step warm-ups to final-question stretch problems.',
+  meta:['30 marks', '6 lessons', 'live line machine', '40-problem practice ladder']},
  {id:'htmlcss', file:'htmlcss.html', subject:'computing', status:'ready', papers:4,
   title:'Skeleton, Skin and Box', sub:'Computing · HTML and CSS',
   blurb:'Type HTML and CSS into a live editor that draws the page and flags unclosed tags, then stretch a box-model diagram until the arithmetic works. A 27-problem lab marks your code with a real parser.',

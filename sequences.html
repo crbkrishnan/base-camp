@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find the Rule, Reach Any Term — Grade 7 IGCSE Maths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<script type="application/json" id="hub-card">
+{
+  "id": "sequences",
+  "file": "sequences.html",
+  "subject": "maths",
+  "status": "ready",
+  "papers": 4,
+  "title": "Find the Rule, Reach Any Term",
+  "sub": "Generating sequences, finding rules, using the nth term, simple functions",
+  "blurb": "A pattern builder grows tile patterns from a first term and a difference so the zero term is something you can see, and a sequence machine plots every term as a point and solves 'is X a term?' in front of you. Pitched above textbook level, with a warm-up gate and a 40-problem practice ladder from one-step recall to final-question stretch.",
+  "meta": ["30 marks", "6 lessons", "40-problem ladder", "pattern builder"]
+}
+</script>
+
+<style>
+:root{
+  --ink:#1A211F;
+  --ink-soft:#4E5A56;
+  --paper:#EAEEF2;
+  --card:#FFFFFF;
+  --line:#D3D7E3;
+  --line-soft:#E1E4EE;
+  --ln:#2B5797;          /* the line itself — always blue */
+  --ln-tint:#E6ECF6;
+  --gd:#B4471F;          /* the gradient — always burnt orange */
+  --gd-tint:#FAEBE4;
+  --ic:#6E3F8C;          /* the intercept — always purple */
+  --ic-tint:#F2EAF6;
+  --fr:var(--ln); --fr-tint:var(--ln-tint);
+  --de:var(--gd); --de-tint:var(--gd-tint);
+  --pc:var(--ic); --pc-tint:var(--ic-tint);
+  --steel:#94A5A0;
+  --steel-dark:#63736E;
+  --ok:#1B7F4B;
+  --ok-tint:#E6F3EC;
+  --no:#98241B;
+  --no-tint:#FBEAE8;
+  --display:'Bricolage Grotesque','Trebuchet MS',sans-serif;
+  --body:'Newsreader',Georgia,serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 90px}
+h1,h2,h3,h4,.ui{font-family:var(--display);font-weight:700;letter-spacing:-0.01em;line-height:1.15}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+a{color:var(--fr)}
+:focus-visible{outline:3px solid var(--fr);outline-offset:2px;border-radius:4px}
+
+/* ---------- masthead ---------- */
+.mast{padding:42px 0 22px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.mast h1{font-size:clamp(34px,7.2vw,62px);font-weight:800;margin:12px 0 6px}
+.mast h1 i{font-style:normal;color:var(--fr)}
+.mast h1 em{font-style:normal;color:var(--de)}
+.mast h1 b{font-weight:800;color:var(--pc)}
+.mast p.lede{font-size:19px;color:var(--ink-soft);max-width:58ch;margin:0}
+.target{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ok);
+  border-radius:0 var(--r) var(--r) 0;padding:12px 15px;font-size:15.5px}
+.target strong{font-family:var(--display)}
+
+.strip{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin:22px 0 10px}
+.stat{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.stat b{display:block;font-family:var(--mono);font-size:26px;font-weight:700;line-height:1.1}
+.stat span{font-family:var(--display);font-size:12.5px;color:var(--ink-soft);letter-spacing:.02em}
+.bar{height:8px;background:var(--line-soft);border-radius:99px;overflow:hidden;margin-top:9px}
+.bar i{display:block;height:100%;width:0;background:var(--fr);border-radius:99px;transition:width .45s ease}
+
+nav.jump{position:sticky;top:0;z-index:20;margin:18px -20px 0;padding:10px 20px;
+  background:rgba(234,238,242,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+nav.jump a{flex:0 0 auto;font-family:var(--display);font-size:13.5px;font-weight:700;text-decoration:none;
+  color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 13px}
+nav.jump a:hover{border-color:var(--fr);color:var(--fr)}
+
+section{padding-top:46px}
+.shead{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:20px}
+.shead h2{font-size:clamp(24px,4.4vw,32px);margin:0}
+.shead .tag{font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin-left:auto;white-space:nowrap}
+.snote{margin-top:-8px;color:var(--ink-soft);font-size:15.5px}
+
+/* ---------- machine panels ---------- */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.panel-top{padding:16px 18px 6px}
+.panel-top h2{font-size:22px;margin:0 0 4px}
+.panel-top p{margin:0;font-size:15.5px;color:var(--ink-soft)}
+svg.stage{display:block;width:100%;height:auto;touch-action:none;user-select:none}
+
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line)}
+.ctrl label{font-family:var(--display);font-size:13px;color:var(--ink-soft);flex:0 0 auto}
+input[type=range]{flex:1 1 160px;accent-color:var(--pc);min-width:130px}
+input[type=number]{font-family:var(--mono);font-size:15px;width:110px;padding:7px 9px;border:1px solid var(--line);
+  border-radius:9px;background:var(--paper);color:var(--ink)}
+.btn{font-family:var(--display);font-weight:700;font-size:13.5px;cursor:pointer;border-radius:99px;
+  padding:8px 15px;border:1px solid var(--ink);background:var(--ink);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover:not([disabled]){background:var(--ink);color:#fff}
+.btn.small{font-size:12.5px;padding:6px 12px}
+.btn.on{background:var(--fr);border-color:var(--fr);color:#fff}
+.btn[disabled]{opacity:.35;cursor:default}
+.btn.step{font-family:var(--mono);font-size:12.5px;padding:7px 12px;border-color:var(--line);color:var(--ink);text-align:left}
+.btn.step:hover:not([disabled]){background:var(--pc);border-color:var(--pc);color:#fff}
+.steps{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 14px}
+
+.rows{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line-soft)}
+.rows.two{grid-template-columns:1fr 1fr}
+.cell{background:var(--card);padding:11px 15px}
+.cell .lab{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.cell .val{font-family:var(--mono);font-weight:700;font-size:19px;margin-top:3px}
+.cell .sub{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);margin-top:2px}
+.cell.f .lab{color:var(--fr)} .cell.f .val{color:var(--fr)}
+.cell.d .lab{color:var(--de)} .cell.d .val{color:var(--de)}
+.cell.p .lab{color:var(--pc)} .cell.p .val{color:var(--pc)}
+.phasebar{grid-column:1/-1;background:var(--card);padding:12px 15px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+  font-family:var(--display);font-weight:700;font-size:16px;border-top:1px solid var(--line-soft)}
+.pill{font-family:var(--mono);font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
+.pill.bal{background:var(--ok-tint);color:var(--ok)}
+.pill.go{background:var(--fr-tint);color:var(--fr)}
+.pill.up{background:var(--pc-tint);color:var(--pc)}
+.pill.down{background:var(--no-tint);color:var(--no)}
+.push{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.quizbox{grid-column:1/-1;background:var(--fr-tint);border-top:1px solid var(--line-soft);padding:12px 16px;font-size:15.5px;display:none}
+.quizbox.on{display:block}
+.quizbox .qrow{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap;align-items:center}
+.transcript{font-family:var(--mono);font-size:13.5px;background:var(--paper);border-top:1px solid var(--line);
+  padding:12px 16px;min-height:52px}
+.transcript div{padding:1px 0}
+.transcript .op{color:var(--ink-soft);font-size:11.5px}
+
+/* ---------- videos ---------- */
+.vid{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;
+  display:grid;grid-template-columns:auto 1fr;gap:14px}
+.vid .play{width:40px;height:40px;border-radius:11px;background:var(--fr);color:#fff;display:grid;place-items:center;
+  font-family:var(--mono);font-size:15px;font-weight:700}
+.vid h3{margin:0 0 3px;font-size:17.5px}
+.vid h3 a{text-decoration:none;color:var(--ink);border-bottom:2px solid var(--fr-tint)}
+.vid h3 a:hover{border-bottom-color:var(--fr)}
+.vid .chan{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);letter-spacing:.04em}
+.vid p{margin:8px 0 0;font-size:15.5px}
+.vid .task{margin-top:9px;background:var(--paper);border-left:3px solid var(--pc);padding:9px 12px;border-radius:0 8px 8px 0;font-size:15px}
+
+/* ---------- lessons ---------- */
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+.lesson > summary{list-style:none;cursor:pointer;padding:15px 17px;display:flex;gap:14px;align-items:center}
+.lesson > summary::-webkit-details-marker{display:none}
+.lesson .no{font-family:var(--mono);font-size:12px;font-weight:700;color:#fff;background:var(--ink);
+  width:26px;height:26px;border-radius:7px;display:grid;place-items:center;flex:0 0 auto}
+.lesson .ttl{font-family:var(--display);font-weight:700;font-size:17.5px;flex:1}
+.lesson .len{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);flex:0 0 auto}
+.lesson[open] .no{background:var(--fr)}
+.lbody{padding:0 17px 17px;border-top:1px solid var(--line-soft);margin-top:2px;padding-top:14px}
+.lbody p{margin:0 0 11px}
+.lbody ol,.lbody ul{margin:0 0 11px;padding-left:20px}
+.lbody li{margin-bottom:5px}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin:16px 0 5px}
+.demo{background:var(--paper);border-left:3px solid var(--de);padding:11px 14px;border-radius:0 8px 8px 0;font-size:15.5px}
+.cliff{border-left:3px solid var(--pc);background:var(--pc-tint);padding:11px 14px;border-radius:0 8px 8px 0;font-size:15.5px}
+.done{display:flex;align-items:center;gap:9px;margin-top:15px;font-family:var(--display);font-size:14px;cursor:pointer}
+.done input{width:18px;height:18px;accent-color:var(--ok)}
+.eqline{font-family:var(--mono);font-size:14.5px;background:var(--paper);padding:9px 12px;border-radius:8px;margin:10px 0;overflow-x:auto}
+.frtxt{color:var(--fr);font-weight:700}
+.detxt{color:var(--de);font-weight:700}
+.pctxt{color:var(--pc);font-weight:700}
+table.data{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13.5px;margin:10px 0}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+table.data th{background:var(--paper);font-family:var(--display);font-size:13px}
+
+/* ---------- questions ---------- */
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 17px;margin-bottom:11px}
+.qhead{display:flex;gap:10px;align-items:baseline;margin-bottom:9px}
+.qhead .qn{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+.qhead .lvl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--paper);color:var(--ink-soft)}
+.qhead .lvl.hard{background:var(--pc-tint);color:var(--pc)}
+.qhead .mk{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);margin-left:auto;border:1px solid var(--line);border-radius:99px;padding:2px 9px}
+.qtext{margin:0 0 12px}
+.opts{display:grid;gap:7px}
+.opt{display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:10px 13px;cursor:pointer;font-family:var(--body);font-size:16.5px;color:var(--ink)}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt .k{font-family:var(--mono);font-weight:700;font-size:13.5px;flex:0 0 auto;padding-top:2px}
+.opt.right{background:var(--ok-tint);border-color:var(--ok)}
+.opt.wrong{background:var(--no-tint);border-color:var(--no)}
+.opt[disabled]{cursor:default;opacity:.85}
+.opt.right[disabled],.opt.wrong[disabled]{opacity:1}
+.fb{margin-top:11px;font-size:15.5px;padding:10px 13px;border-radius:9px;display:none}
+.fb.on{display:block}
+.fb.good{background:var(--ok-tint);color:#14512F}
+.fb.bad{background:var(--no-tint);color:#6E1D17}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.hintbox{background:var(--de-tint);border-radius:9px;padding:10px 13px;margin-top:9px;font-size:15.5px}
+.solbox{background:var(--paper);border-radius:9px;padding:12px 14px;margin-top:9px;font-size:15.5px;border:1px solid var(--line)}
+.solbox ol{margin:6px 0 0;padding-left:20px}
+.solbox li{margin-bottom:5px}
+.selfmark{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:12px;border-top:1px dashed var(--line);padding-top:11px}
+.selfmark .q{font-family:var(--display);font-size:13.5px;color:var(--ink-soft)}
+.mbtn{font-family:var(--mono);font-weight:700;font-size:13.5px;min-width:36px;height:32px;border-radius:8px;
+  border:1px solid var(--line);background:var(--paper);cursor:pointer;color:var(--ink)}
+.mbtn:hover{border-color:var(--ink)}
+.mbtn.sel{background:var(--ok);border-color:var(--ok);color:#fff}
+textarea{width:100%;min-height:74px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+  font-family:var(--body);font-size:16px;color:var(--ink);background:var(--paper);resize:vertical}
+.tipline{font-size:14.5px;color:var(--ink-soft);margin-top:10px;font-style:italic}
+
+.traps{display:grid;gap:11px}
+.trap{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:0 var(--r) var(--r) 0;padding:14px 16px}
+.trap h4{margin:0 0 5px;font-size:16.5px}
+.trap p{margin:0;font-size:15.5px;color:var(--ink-soft)}
+
+.papers{display:grid;gap:11px}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;text-decoration:none;color:inherit}
+.paper:hover{border-color:var(--ink)}
+.paper .pn{font-family:var(--mono);font-weight:700;font-size:12px;color:#fff;background:var(--ink);padding:4px 9px;border-radius:7px}
+.paper .pn.hard{background:var(--pc)}
+.paper .pt{font-family:var(--display);font-weight:700;font-size:16.5px;flex:1 1 220px}
+.paper .pd{font-size:14.5px;color:var(--ink-soft);flex:1 1 100%;margin:0}
+
+footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink-soft)}
+
+@media (max-width:600px){
+  body{font-size:16.5px}
+  .rows,.rows.two{grid-template-columns:1fr}
+  .vid{grid-template-columns:1fr}
+  .vid .play{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- sequences page additions ---------- */
+select{font-family:var(--mono);font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink)}
+svg.qfig{display:block;width:100%;max-width:470px;height:auto;margin:10px 0;background:var(--card);border:1px solid var(--line-soft);border-radius:10px}
+.fmwrap{border-top:1px solid var(--line)}
+.fmflow{padding:12px 16px 0;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fmflow .box{border:2px solid var(--fr);color:var(--fr);border-radius:8px;padding:3px 10px;font-weight:700}
+.fmflow .arr{color:var(--ink-soft)}
+.drill{display:grid;gap:7px}
+.drow{display:grid;grid-template-columns:28px 1fr 130px 110px;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.drow .dn{font-weight:700;color:var(--ink-soft);font-size:13px}
+.drow input{font-family:var(--mono);font-size:15px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--paper);width:100%}
+.drow input.ok{border-color:var(--ok);background:var(--ok-tint)}
+.drow input.no{border-color:var(--no);background:var(--no-tint)}
+.drow .dv{font-family:var(--mono);font-size:12.5px;font-weight:700}
+.drow .dv.ok{color:var(--ok)} .drow .dv.no{color:var(--no)}
+.refbox{margin-top:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--fr);border-radius:0 var(--r) var(--r) 0;padding:12px 16px;font-size:15.5px}
+.refbox h4{margin:0 0 6px;font-size:16px}
+.refbox ul{margin:0;padding-left:20px} .refbox li{margin-bottom:5px}
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.kitcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:15px}
+.kitcard h4{margin:0 0 8px;font-size:16.5px}
+.kitcard ol{margin:0;padding-left:20px} .kitcard li{margin-bottom:5px}
+.kitcard .eqline{font-size:13px;margin:6px 0}
+.worked{border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow:hidden}
+.worked .wq{background:var(--fr-tint);padding:10px 13px;font-size:15.5px}
+.worked details{padding:0 13px}
+.worked summary{cursor:pointer;font-family:var(--display);font-weight:700;font-size:13.5px;padding:9px 0;color:var(--fr)}
+.worked ol{margin:0 0 10px;padding-left:20px}
+.labcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:0 var(--r) var(--r) 0;padding:16px 17px;margin-bottom:11px}
+.labscore{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--pc);background:var(--pc-tint);display:inline-block;padding:5px 12px;border-radius:99px;margin-bottom:12px}
+#pb-table{gap:16px}
+.pop{animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+svg.sticks{max-width:560px;border:none;background:transparent}
+.tierhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:26px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.tierhead h3{margin:0;font-size:21px}
+.tierhead p{flex:1 1 100%;margin:2px 0 0;font-size:15px;color:var(--ink-soft)}
+.tiercount{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--pc);background:var(--pc-tint);padding:3px 10px;border-radius:99px;margin-left:auto}
+.labcard.tier-warm-up{border-left-color:var(--ok)}
+.labcard.tier-standard{border-left-color:var(--fr)}
+.labcard.tier-exam{border-left-color:var(--de)}
+.labcard.tier-stretch{border-left-color:var(--pc)}
+#sm-x{width:120px}
+@media (max-width:600px){
+  .kit{grid-template-columns:1fr}
+  .drow{grid-template-columns:24px 1fr;}
+  .drow input{grid-column:2} .drow .dv{grid-column:2}
+}
+</style>
+
+<script>
+/* ---- hub bridge (1/2): storage that works both inside Claude and on a plain web server ---- */
+(function(){
+  if(window.storage) return;
+  var mem = {};
+  var ls = null;
+  try{ ls = window.localStorage; ls.setItem('__t','1'); ls.removeItem('__t'); }catch(e){ ls = null; }
+  window.storage = {
+    get: function(k){ var v = ls ? ls.getItem(k) : (k in mem ? mem[k] : null);
+                      return Promise.resolve(v===null||v===undefined ? null : {key:k, value:v}); },
+    set: function(k,v){ try{ ls ? ls.setItem(k,v) : (mem[k]=v); }catch(e){}
+                        return Promise.resolve({key:k, value:v}); },
+    delete: function(k){ try{ ls ? ls.removeItem(k) : delete mem[k]; }catch(e){}
+                         return Promise.resolve({key:k, deleted:true}); },
+    list: function(p){ p = p||''; var keys=[];
+                       try{ var src = ls ? Object.keys(ls) : Object.keys(mem);
+                            keys = src.filter(function(k){ return k.indexOf(p)===0; }); }catch(e){}
+                       return Promise.resolve({keys:keys, prefix:p}); }
+  };
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+
+<a href="index.html" style="display:inline-block;margin:22px 0 -20px;font-family:var(--mono);font-size:12px;
+   letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft);
+   border:1px solid var(--line);border-radius:99px;padding:6px 14px;background:var(--card)">&larr;&nbsp; Base camp</a>
+
+
+<header class="mast">
+  <div class="eyebrow">IGCSE Mathematics · Grade 7 · Sequences and functions</div>
+  <h1>Find the <i>Rule</i>,<br>Reach <em>Any</em> <b>Term</b></h1>
+  <p class="lede">Anyone can continue 5, 8, 11, 14 by adding 3. The exam asks for the 100th term, whether 150 is in it at all, and which pattern uses exactly 100 matchsticks. For those you need one rule that jumps straight to any position — and once you have it, a sequence turns out to be a function, and a function turns out to be a straight line.</p>
+
+  <div class="target">
+    <strong>The deal.</strong> You've been landing around <span class="num">10 out of 15</span>. This page is out of <span class="num">30</span>, so the honest target is <span class="num">21</span> on the first pass and <span class="num">26</span> on the second. This page is pitched <strong>above</strong> the textbook exercise, because the school papers are. Q14 and Q15 are written at the level of the last question on a real paper. The 40-problem ladder at the bottom goes from one-step warm-ups to final-question stretch; work up it in order and stop where it stops being easy, then come back tomorrow and start one rung lower.
+  </div>
+
+  <div class="strip">
+    <div class="stat"><b class="num" id="s-marks">0<span style="font-size:15px;color:var(--ink-soft)">/30</span></b><span>marks banked</span><div class="bar"><i id="bar-marks"></i></div></div>
+    <div class="stat"><b class="num" id="s-lessons">0<span style="font-size:15px;color:var(--ink-soft)">/6</span></b><span>lessons finished</span><div class="bar"><i id="bar-lessons"></i></div></div>
+    <div class="stat"><b class="num" id="s-puzzles">0</b><span>machine puzzles solved</span><div class="bar"><i id="bar-puzzles"></i></div></div>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Sections">
+  <a href="#start">Before you start</a>
+  <a href="#builder">Pattern builder</a>
+  <a href="#videos">6 videos</a>
+  <a href="#lessons">6 lessons</a>
+  <a href="#machine">Sequence machine</a>
+  <a href="#toolkit">Toolkit</a>
+  <a href="#quick">Quick checks</a>
+  <a href="#short">Short answers</a>
+  <a href="#word">Word problems</a>
+  <a href="#traps">Exam traps</a>
+  <a href="#ladder">Practice ladder</a>
+  <a href="#papers">Test papers</a>
+</nav>
+
+<!-- ============ PREREQUISITES ============ -->
+<section id="start">
+  <div class="shead"><h2>Before you start: the five-minute gate</h2><span class="tag">not marked · 8 items</span></div>
+  <p class="snote">Sequence questions are mostly lost on two things: solving a one-line equation, and doing the multiplication before the subtraction. Type an answer and press Enter — the box checks itself. If you miss two or more, read the box underneath before going on.</p>
+  <div class="drill" id="drillList"></div>
+  <div class="refbox">
+    <h4>If you missed any of those</h4>
+    <ul>
+      <li><strong>Multiply before you add or subtract.</strong> 5 − 2 × 7 is 5 − 14 = −9, not 3 × 7 = 21. Every nth term is a multiplication followed by an addition, so this order is in every question below.</li>
+      <li><strong>Solve by undoing.</strong> 4n + 3 = 51: take 3 off both sides (4n = 48), then divide by 4 (n = 12). Lesson 4 runs on this one move.</li>
+      <li><strong>Substitute in brackets.</strong> 6 − 3n at n = −2 is 6 − 3(−2) = 6 + 6 = 12.</li>
+      <li>The fallback pages: <a href="equations.html">Do It To Both Sides</a> for solving, <a href="integers.html">integers</a> for negatives, <a href="expressions.html">expressions</a> for substituting.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ HERO 1: THE PATTERN BUILDER ============ -->
+<section id="builder">
+  <div class="panel">
+    <div class="panel-top">
+      <h2>The pattern builder</h2>
+      <p>Two dials: the <span class="frtxt">first term</span> and the <span class="detxt">difference</span>. The machine builds patterns 1 to 5 out of tiles. Each pattern is <span class="detxt">n orange columns of d tiles</span> plus a <span class="pctxt">purple block</span> that never changes — that block is the <span class="pctxt">zero term</span>, and it is the number on the end of the nth term. When the zero term is negative, you'll see tiles crossed out: n columns of d is too many, and the rule takes some away.</p>
+    </div>
+
+    <svg class="stage" id="pb-svg" viewBox="0 0 700 168" role="img" aria-label="Patterns 1 to 5 built from tiles"></svg>
+
+    <div class="ctrl">
+      <label for="pb-a" style="color:var(--fr)">first term</label>
+      <button class="btn ghost small" type="button" data-pb="a-">&minus;</button>
+      <input type="range" id="pb-a" min="1" max="15" step="1" value="4" aria-label="first term">
+      <button class="btn ghost small" type="button" data-pb="a+">+</button>
+      <span class="num" id="pb-av" style="min-width:2.5em">4</span>
+    </div>
+    <div class="ctrl" style="border-top:none;padding-top:0">
+      <label for="pb-d" style="color:var(--de)">difference</label>
+      <button class="btn ghost small" type="button" data-pb="d-">&minus;</button>
+      <input type="range" id="pb-d" min="1" max="6" step="1" value="3" aria-label="difference">
+      <button class="btn ghost small" type="button" data-pb="d+">+</button>
+      <span class="num" id="pb-dv" style="min-width:2.5em">3</span>
+      <button class="btn ghost small" type="button" data-pb="reset">Start again</button>
+    </div>
+
+    <div class="rows">
+      <div class="cell f"><div class="lab">nth term</div><div class="val" id="pb-nth">3n + 1</div><div class="sub" id="pb-nths">difference 3, so 3n; zero term 1</div></div>
+      <div class="cell d"><div class="lab">Zero term</div><div class="val" id="pb-zero">4 − 3 = 1</div><div class="sub">first term minus the difference</div></div>
+      <div class="cell p"><div class="lab">Far away</div><div class="val" id="pb-far">pattern 100: 301</div><div class="sub" id="pb-fars">no adding 99 times</div></div>
+      <div class="phasebar" style="font-family:var(--mono);font-size:13px;font-weight:400" id="pb-table"></div>
+      <div class="phasebar">
+        <span class="pill go" id="pb-pill">Explore</span>
+        <span id="pb-note">Set the difference to 3 and slide the first term. The orange columns stay put; only the purple block changes. The 3 in 3n is the columns, the number on the end is the block.</span>
+        <span class="push"><button class="btn ghost" type="button" id="pbPuzzle">Set me a puzzle</button></span>
+      </div>
+      <div class="quizbox" id="pbQuiz"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIDEOS ============ -->
+<section id="videos">
+  <div class="shead"><h2>Watch these six, in this order</h2><span class="tag">~50 min total</span></div>
+  <p class="snote">Each video comes with one written job. Do the job, or the video was a screensaver with maths on it. If you are not going to write the lines underneath, skip the video and go straight to the lessons — that is a legitimate choice.</p>
+  <div id="videoList"></div>
+</section>
+
+<!-- ============ LESSONS ============ -->
+<section id="lessons">
+  <div class="shead"><h2>Six lessons</h2><span class="tag">~60 min total</span></div>
+  <p class="snote">Each lesson has a worked example. Cover the working, try it, then uncover it line by line. Reading a worked example you have not attempted is the slowest way there is to learn maths.</p>
+  <div id="lessonList"></div>
+</section>
+
+<!-- ============ HERO 2: THE SEQUENCE MACHINE ============ -->
+<section id="machine">
+  <div class="panel">
+    <div class="panel-top">
+      <h2>The sequence machine</h2>
+      <p>Set the nth term with two dials: the <span class="detxt">difference d</span> and the <span class="pctxt">zero term c</span>, giving <span class="num">dn + c</span>. The machine lists the first ten terms and plots each one as a point (position, term). Notice the points always sit on a straight line whose gradient is d and which would cross the y-axis at c — <a href="graphs.html">y = mx + c</a> with new letters. Then ask it whether any number you like is in the sequence, and watch it solve the equation instead of guessing.</p>
+    </div>
+
+    <div class="ctrl">
+      <label for="sm-d" style="color:var(--de)">difference d</label>
+      <button class="btn ghost small" type="button" data-sm="d-">&minus;</button>
+      <input type="range" id="sm-d" min="-6" max="6" step="1" value="3" aria-label="difference">
+      <button class="btn ghost small" type="button" data-sm="d+">+</button>
+      <span class="num" id="sm-dv" style="min-width:2.5em">3</span>
+    </div>
+    <div class="ctrl" style="border-top:none;padding-top:0">
+      <label for="sm-c" style="color:var(--pc)">zero term c</label>
+      <button class="btn ghost small" type="button" data-sm="c-">&minus;</button>
+      <input type="range" id="sm-c" min="-12" max="40" step="1" value="2" aria-label="zero term">
+      <button class="btn ghost small" type="button" data-sm="c+">+</button>
+      <span class="num" id="sm-cv" style="min-width:2.5em">2</span>
+      <button class="btn ghost small" type="button" data-sm="reset">Start again</button>
+    </div>
+
+    <svg class="stage" id="sm-svg" viewBox="0 0 700 300" role="img" aria-label="The terms of the sequence plotted against their positions"></svg>
+
+    <div class="rows">
+      <div class="cell f"><div class="lab">nth term</div><div class="val" id="sm-nth">3n + 2</div><div class="sub" id="sm-nths">as a function: n → 3n + 2</div></div>
+      <div class="cell d"><div class="lab">Terms 1 to 10</div><div class="val" id="sm-terms" style="font-size:13.5px">5, 8, 11</div><div class="sub">difference between neighbours = d</div></div>
+      <div class="cell p"><div class="lab">100th term</div><div class="val" id="sm-100">302</div><div class="sub" id="sm-100s">d × 100 + c</div></div>
+      <div class="phasebar">
+        <label for="sm-x" style="font-family:var(--display);font-size:14px">Is this number a term?</label>
+        <input type="number" id="sm-x" value="150" aria-label="number to test">
+        <button class="btn ghost small" type="button" id="smAsk">Solve it</button>
+      </div>
+      <div class="transcript" id="sm-work" style="grid-column:1/-1"><div class="op">Type a number and press “Solve it”. The machine sets dn + c equal to it and solves for n.</div></div>
+      <div class="phasebar">
+        <span class="pill go" id="sm-pill">Explore</span>
+        <span id="sm-note">Make d negative. The points fall from left to right, and the sequence goes down. Now set d = 0: every term is the same.</span>
+        <span class="push"><button class="btn ghost" type="button" id="smPuzzle">Set me a puzzle</button></span>
+      </div>
+      <div class="quizbox" id="smQuiz"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOOLKIT ============ -->
+<section id="toolkit">
+  <div class="shead"><h2>The toolkit</h2><span class="tag">keep this open while you do the questions</span></div>
+  <p class="snote">Everything on one screen. The medium papers print the nth-term rule for you; the hard papers do not, so by Paper C this box should be in your head, not on the page.</p>
+  <div class="kit">
+    <div class="kitcard">
+      <h4>The rules</h4>
+      <div class="eqline">linear sequence: same difference d every time</div>
+      <div class="eqline">nth term = dn + (zero term) &nbsp;·&nbsp; zero term = first term − d</div>
+      <div class="eqline">from two terms: d = (change in term) ÷ (change in position)</div>
+      <div class="eqline">is X a term? solve dn + c = X; X is a term only if n is a whole number ≥ 1</div>
+      <div class="eqline">first term over X: solve dn + c = X, then round n <strong>up</strong> to the next whole number</div>
+      <div class="eqline">inverse function: reverse the order, swap each operation for its opposite</div>
+    </div>
+    <div class="kitcard">
+      <h4>The words, exactly</h4>
+      <table class="data">
+        <tr><th>Word</th><th>Means</th></tr>
+        <tr><td>term</td><td>one number in the sequence</td></tr>
+        <tr><td>position, n</td><td>where a term sits: 1st, 2nd, … n is always a whole number</td></tr>
+        <tr><td>term-to-term rule</td><td>how to get the next term from the one before (“add 3”)</td></tr>
+        <tr><td>position-to-term rule</td><td>the nth term: how to get a term straight from its position (3n + 2)</td></tr>
+        <tr><td>linear</td><td>the difference is the same every time</td></tr>
+        <tr><td>finite / infinite</td><td>stops / goes on for ever</td></tr>
+        <tr><td>function, mapping</td><td>a rule with one output for each input; 4 → 14 is one mapping</td></tr>
+      </table>
+    </div>
+    <div class="kitcard">
+      <h4>Patterns from diagrams: what the marker wants</h4>
+      <ol>
+        <li>Count the first three patterns and write them as a sequence. Check the next one by drawing it — not by assuming.</li>
+        <li>Say what is added each time, <strong>in the picture</strong>: “each new square adds 3 sticks”. That sentence is the difference.</li>
+        <li>The nth term is a formula with n in it. “Add 3” scores nothing when the question asks for the nth term.</li>
+        <li>If they ask for pattern 50, use the formula. Counting on 49 times is how arithmetic slips get in.</li>
+      </ol>
+    </div>
+    <div class="kitcard">
+      <h4>“Is it in the sequence?”: the answer shape</h4>
+      <ol>
+        <li>Write the equation: <span class="num">3n + 2 = 150</span>.</li>
+        <li>Solve it: <span class="num">3n = 148, n = 49.33…</span></li>
+        <li>Conclude with the reason: “<strong>n is not a whole number, so 150 is not a term.</strong>”</li>
+        <li>Best answers back it up: the 49th term is 149 and the 50th is 152, so the sequence jumps over 150.</li>
+        <li>An odd-or-even argument also works: every term of 4n + 3 is odd, so no even number is a term.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUESTIONS ============ -->
+<section id="quick">
+  <div class="shead"><h2>Quick checks</h2><span class="tag">Q1–Q5 · 5 marks</span></div>
+  <p class="snote">One try each, and the feedback tells you why. No calculator. Q5 is the one most people get wrong with total confidence.</p>
+  <div id="mcqList"></div>
+</section>
+
+<section id="short">
+  <div class="shead"><h2>Short answers</h2><span class="tag">Q6–Q10 · 10 marks</span></div>
+  <p class="snote">Write your answer first, <em>then</em> open the mark scheme and mark yourself honestly. Marking your own work is where the improvement actually happens.</p>
+  <div id="shortList"></div>
+</section>
+
+<section id="word">
+  <div class="shead"><h2>Word problems</h2><span class="tag">Q11–Q15 · 15 marks</span></div>
+  <p class="snote">Stuck? Take one hint, not the whole solution. A hint costs you nothing; reading the answer costs you the question. Q14 and Q15 are the two that separate a 21 from a 26.</p>
+  <div id="wordList"></div>
+</section>
+
+<section id="traps">
+  <div class="shead"><h2>Six traps</h2><span class="tag">Read before any test</span></div>
+  <div class="traps">
+    <div class="trap"><h4>“The difference is 3, so the nth term is n + 3”</h4><p>n + 3 gives 4, 5, 6 — it goes up by 1, not 3. The difference is the number you <strong>multiply</strong> n by. Difference 3 means 3n, and then you adjust: for 5, 8, 11 it is 3n + 2. Put n = 1 back in before you write anything down.</p></div>
+    <div class="trap"><h4>“The 10th term is double the 5th”</h4><p>For 3, 7, 11, 15 the 5th term is 19, but the 10th is 39, not 38. Doubling the position doubles the 4n part but also doubles the −1 on the end, which should only appear once. Doubling only works when the zero term is 0 — when the sequence is a times table.</p></div>
+    <div class="trap"><h4>“n = 49.33, so 150 is about the 49th term”</h4><p>There is no 49.33rd term. Positions are whole numbers, so a fraction means <strong>no</strong>: 150 is not in 3n + 2. The 49th term is 149 and the 50th is 152; the sequence steps right over it. Rounding n is only right when the question asks for the first term <em>over</em> a value — and then you round up.</p></div>
+    <div class="trap"><h4>Dropping the minus on a falling sequence</h4><p>20, 17, 14, 11 goes down by 3, so the difference is −3 and the nth term is <strong>23 − 3n</strong>. Writing 3n + 23 gives 26, 29, 32 — a sequence going the wrong way. If the terms go down, there must be a minus in front of the n.</p></div>
+    <div class="trap"><h4>Treating the term-to-term rule as the answer</h4><p>“Add 4” describes how to get from one term to the next. It is not the nth term, and on a paper that asks for the nth term it scores 0. The nth term has an n in it and lets you jump straight to the 100th term without the 99 before it.</p></div>
+    <div class="trap"><h4>Undoing a function in the original order</h4><p>The inverse of “× 3 then + 5” is “− 5 then ÷ 3”. From 35 that gives 10 (and 10 × 3 + 5 = 35 ✓). Doing “÷ 3 then − 5” gives 6⅔. The last thing done is the first thing undone.</p></div>
+  </div>
+</section>
+
+<!-- ============ PRACTICE LADDER ============ -->
+<section id="ladder">
+  <div class="shead"><h2>The practice ladder</h2><span class="tag">40 problems · not marked</span></div>
+  <p class="snote">Forty problems in four tiers of ten, in strictly increasing order of difficulty. <strong>Warm-up</strong> is one step and recall. <strong>Standard</strong> is the textbook exercise. <strong>Exam</strong> is the last third of a school paper: several steps, in context. <strong>Stretch</strong> is the final question: working backwards, explaining, proving. None of this counts towards the strip at the top, so the only reason to do it is that it works. Tick a problem only if you got it <em>without</em> opening the solution.</p>
+  <div class="labscore" id="labScore">0 of 40 solved without the solution</div>
+  <div id="labList"></div>
+</section>
+
+<section id="papers">
+  <div class="shead"><h2>The four test papers</h2><span class="tag">Non-calculator · 30 marks each</span></div>
+  <p class="snote">These are the printed papers that go with this page. Do them on paper, timed, with your phone in another room. Medium ones first; only move to the hard papers once you're clearing 21 on a medium one. The medium papers print the nth-term rule in the instructions; the hard ones don't.</p>
+  <div class="papers">
+    <a class="paper" href="sheets/maths-sequences-paper-a.pdf" download><span class="pn">A</span><span class="pt">Paper A — Medium</span><span class="num" style="color:var(--ink-soft);font-size:13px">40 min</span>
+      <p class="pd">Term-to-term rules (adding, doubling, Fibonacci-style), terms from an nth term, the nth term of rising and falling sequences, a square matchstick pattern, “is 100 a term?”, a function machine and its inverse, a function from a table, and a cinema-seating problem.</p></a>
+    <a class="paper" href="sheets/maths-sequences-paper-b.pdf" download><span class="pn">B</span><span class="pt">Paper B — Medium</span><span class="num" style="color:var(--ink-soft);font-size:13px">40 min</span>
+      <p class="pd">Same level, different questions. Square and triangular numbers, missing terms, a triangle matchstick pattern, the first term over 300, a mapping diagram run both ways, a sequence plotted as points, and a savings plan.</p></a>
+    <a class="paper" href="sheets/maths-sequences-paper-c.pdf" download><span class="pn hard">C</span><span class="pt">Paper C — Hard</span><span class="num" style="color:var(--ink-soft);font-size:13px">50 min</span>
+      <p class="pd">The nth term from two terms that are not neighbours, a term-to-term rule worked backwards, the first negative term, a tile-border pattern, odd-and-even proofs, a three-stage function and its inverse, a falling sequence read from a graph, and a draining tank.</p></a>
+    <a class="paper" href="sheets/maths-sequences-paper-d.pdf" download><span class="pn hard">D</span><span class="pt">Paper D — Hard</span><span class="num" style="color:var(--ink-soft);font-size:13px">50 min</span>
+      <p class="pd">A Fibonacci-style sequence with a missing term, two sequences that meet, the common terms of two sequences, a stick pattern worked backwards from a total, a function found from two mappings, sequences built on n², and two students' wrong working to diagnose.</p></a>
+  </div>
+</section>
+
+<footer>
+  <span>Your answers, marks, finished lessons and ladder ticks are saved on this device.</span>
+  <button class="btn ghost" type="button" id="resetBtn" style="margin-left:auto">Reset my progress</button>
+</footer>
+
+</div>
+
+<script>
+/* ---------------- storage (safe wrapper) ---------------- */
+const KEY = 'sequences-progress-v1';
+let S = { lessons:{}, mcq:{}, marks:{}, notes:{}, puzzles:0, drill:{}, lab:{} };
+let saveTimer = null;
+const RM = (window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : true);
+
+async function loadState(){
+  try{
+    const r = await window.storage.get(KEY);
+    if(r && r.value) S = Object.assign(S, JSON.parse(r.value));
+  }catch(e){ /* first visit, or storage unavailable */ }
+  S.drill = S.drill || {}; S.lab = S.lab || {};
+}
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async ()=>{
+    try{ await window.storage.set(KEY, JSON.stringify(S)); }catch(e){}
+  }, 350);
+}
+
+/* ---------------- shared: numbers, nth terms ---------------- */
+function fmt(v){
+  if(Math.abs(v - Math.round(v)) < 1e-9) v = Math.round(v);
+  else v = Math.round(v*100)/100;
+  return String(v).replace('-', '−');
+}
+function seqText(d, c, v){
+  v = v || 'n';
+  if(d === 0) return fmt(c);
+  const dn = (d === 1 ? '' : d === -1 ? '−' : fmt(d)) + v;
+  if(d < 0 && c > 0) return fmt(c) + ' − ' + (d === -1 ? '' : fmt(-d)) + v;
+  if(c > 0) return dn + ' + ' + fmt(c);
+  if(c < 0) return dn + ' − ' + fmt(-c);
+  return dn;
+}
+
+/* ---------------- shared: a graph drawn as SVG (same helper as graphs.html) ---------------- */
+function gsvg(o){
+  const W = o.w||440, H = o.h||300, L = 48, R = 16, T = 14, B = 40;
+  const pw = W-L-R, ph = H-T-B;
+  const X = x => L + (x-o.x0)/(o.x1-o.x0)*pw;
+  const Y = y => T + ph - (y-o.y0)/(o.y1-o.y0)*ph;
+  const xl = o.xl||1, yl = o.yl||1;
+  const nx = Math.round((o.x1-o.x0)/o.xs), ny = Math.round((o.y1-o.y0)/o.ys);
+  let s = `<svg class="qfig" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.alt||'a graph'}"><g font-family="JetBrains Mono, monospace" font-size="11">`;
+  for(let i=0;i<=nx;i++){ const v=o.x0+i*o.xs, x=X(v);
+    s += `<line x1="${x}" y1="${T}" x2="${x}" y2="${T+ph}" stroke="var(--line-soft)" stroke-width="1"/>`;
+    if(i%xl===0) s += `<text x="${x}" y="${T+ph+15}" text-anchor="middle" fill="var(--ink-soft)">${fmt(v)}</text>`; }
+  for(let j=0;j<=ny;j++){ const v=o.y0+j*o.ys, y=Y(v);
+    s += `<line x1="${L}" y1="${y}" x2="${L+pw}" y2="${y}" stroke="var(--line-soft)" stroke-width="1"/>`;
+    if(j%yl===0) s += `<text x="${L-6}" y="${y+4}" text-anchor="end" fill="var(--ink-soft)">${fmt(v)}</text>`; }
+  const ax = (o.x0<=0 && o.x1>=0) ? X(0) : L, ay = (o.y0<=0 && o.y1>=0) ? Y(0) : T+ph;
+  s += `<line x1="${L}" y1="${ay}" x2="${L+pw}" y2="${ay}" stroke="var(--ink)" stroke-width="1.4"/>`;
+  s += `<line x1="${ax}" y1="${T}" x2="${ax}" y2="${T+ph}" stroke="var(--ink)" stroke-width="1.4"/>`;
+  if(o.xt) s += `<text x="${L+pw}" y="${H-4}" text-anchor="end" fill="var(--ink)" font-family="Bricolage Grotesque, sans-serif" font-size="12">${o.xt}</text>`;
+  if(o.yt) s += `<text x="${L}" y="${T-2}" text-anchor="start" fill="var(--ink)" font-family="Bricolage Grotesque, sans-serif" font-size="12" dx="4" dy="10">${o.yt}</text>`;
+  s += `<clipPath id="cp${o.id||'g'}"><rect x="${L}" y="${T}" width="${pw}" height="${ph}"/></clipPath><g clip-path="url(#cp${o.id||'g'})">`;
+  (o.lines||[]).forEach(l=>{
+    s += `<polyline fill="none" stroke="${l.col||'var(--fr)'}" stroke-width="${l.wd||2.6}" ${l.dash?'stroke-dasharray="6 5"':''} stroke-linejoin="round" points="${l.pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`; });
+  s += `</g>`;
+  (o.pts||[]).forEach(p=>{
+    s += p.ring ? `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="7" fill="none" stroke="${p.col||'var(--pc)'}" stroke-width="2.4"/>`
+                : `<circle class="pop" cx="${X(p.x)}" cy="${Y(p.y)}" r="4.6" fill="${p.col||'var(--ink)'}"/>`;
+    if(p.lab) s += `<text x="${X(p.x)+8}" y="${Y(p.y)-8}" fill="var(--ink)">${p.lab}</text>`; });
+  (o.text||[]).forEach(t=>{
+    s += `<text x="${X(t.x)}" y="${Y(t.y)}" text-anchor="${t.anchor||'start'}" fill="${t.col||'var(--ink)'}" font-weight="700">${t.t}</text>`; });
+  return s + `</g></svg>`;
+}
+function niceStep(range){ const raw = range/8; for(const s of [1,2,5,10,20,50,100]) if(s>=raw) return s; return 200; }
+
+/* ---------------- shared: matchstick patterns ----------------
+   kind 'squares' (3n + 1), 'triangles' (2n + 1), 'grid2' (5n + 2). Every stick is one <line>, so the
+   number of lines drawn IS the number of sticks — tools/legacy/maths_u9_u14/test_sequences.js counts them. */
+function stickEdges(kind, n){
+  const E = new Map(), add = (p,q)=>{ const k=[p,q].map(String).sort().join('|'); if(!E.has(k)) E.set(k,[p,q]); };
+  if(kind==='squares') for(let i=0;i<n;i++){ add([i,0],[i+1,0]); add([i,1],[i+1,1]); add([i,0],[i,1]); add([i+1,0],[i+1,1]); }
+  if(kind==='grid2') for(let i=0;i<n;i++) for(let r=0;r<2;r++){ add([i,r],[i+1,r]); add([i,r+1],[i+1,r+1]); add([i,r],[i,r+1]); add([i+1,r],[i+1,r+1]); }
+  if(kind==='triangles') for(let k=0;k<n;k++){
+    const j = Math.floor(k/2);
+    const t = k%2===0 ? [[j,1],[j+1,1],[j+0.5,0]] : [[j+0.5,0],[j+1.5,0],[j+1,1]];
+    add(t[0],t[1]); add(t[1],t[2]); add(t[0],t[2]);
+  }
+  return [...E.values()];
+}
+function stickSVG(kind, ns, alt){
+  const s = 30, gap = 34, pad = 14;
+  const h = (kind==='grid2' ? 2 : 1)*s*(kind==='triangles'?0.87:1);
+  const widths = ns.map(n => (kind==='triangles' ? Math.ceil(n/2)+ (n%2===0?0.5:0) : n)*s);
+  const W = widths.reduce((a,b)=>a+b,0) + gap*(ns.length-1) + pad*2, H = h + 46;
+  let x0 = pad, out = `<svg class="qfig sticks" viewBox="0 0 ${W} ${H}" role="img" aria-label="${alt}">`;
+  ns.forEach((n,i)=>{
+    const yk = kind==='triangles' ? 0.87 : 1;
+    const g = stickEdges(kind, n).map(([p,q])=>`<line x1="${x0+p[0]*s}" y1="${10+p[1]*s*yk}" x2="${x0+q[0]*s}" y2="${10+q[1]*s*yk}" stroke="var(--de)" stroke-width="3.2" stroke-linecap="round"/>`).join('');
+    out += `<g data-pattern="${n}">${g}</g><text x="${x0+widths[i]/2}" y="${H-10}" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="12" fill="var(--ink-soft)">Pattern ${n}</text>`;
+    x0 += widths[i] + gap;
+  });
+  return out + '</svg>';
+}
+
+/* ---------------- prerequisites drill ---------------- */
+const DRILL = [
+ {q:"Next term: 7, 11, 15, 19, …", a:23},
+ {q:"Next term: 50, 44, 38, 32, …", a:26},
+ {q:"Work out 3 × 12 − 4.", a:32},
+ {q:"Work out 5 − 2 × 7.", a:-9},
+ {q:"Solve 4n + 3 = 51.", a:12},
+ {q:"Solve 3n − 7 = 50.", a:19},
+ {q:"Find 6 − 3n when n = −2.", a:12},
+ {q:"Work out (47 − 2) ÷ 5.", a:9}
+];
+function parseNum(s){
+  s = String(s).trim().replace(/−/g,'-').replace(/\s+/g,'');
+  if(!s) return NaN;
+  const f = s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  if(f) return parseFloat(f[1])/parseFloat(f[2]);
+  return Number(s);
+}
+const drillList = document.getElementById('drillList');
+DRILL.forEach((D,i)=>{
+  const r = document.createElement('div');
+  r.className = 'drow';
+  r.innerHTML = `<span class="dn num">${i+1}</span><span class="dq">${D.q}</span>
+    <input type="text" inputmode="decimal" data-drill="${i}" aria-label="Answer to warm-up ${i+1}"><span class="dv" id="dv${i}"></span>`;
+  drillList.appendChild(r);
+});
+function checkDrill(i){
+  const inp = document.querySelector(`[data-drill="${i}"]`), out = document.getElementById('dv'+i);
+  const v = parseNum(inp.value);
+  if(inp.value.trim()===''){ out.textContent=''; out.className='dv'; inp.className=''; return; }
+  const ok = Math.abs(v - DRILL[i].a) < 1e-9;
+  out.textContent = ok ? '✓' : '✗ try again';
+  out.className = 'dv ' + (ok?'ok':'no');
+  inp.className = ok ? 'ok' : 'no';
+}
+
+/* ---------------- videos ---------------- */
+const VIDEOS = [
+ {t:"Sequences: Describing Rules", ch:"Corbettmaths", url:"https://www.youtube.com/watch?v=5Qgu15NaqIw",
+  why:"Short and exact about the one thing a “describe the rule” question wants: a term-to-term rule written in words, with the starting number. Watch how little he writes — that is what full marks looks like.",
+  task:"Write the term-to-term rule and the next two terms for: 4, 11, 18, 25 (add 7: 32, 39); 96, 48, 24, 12 (halve: 6, 3); 1, 2, 4, 7, 11 (add 1, then 2, then 3, …: 16, 22). The third is not linear — say why in one line."},
+
+ {t:"How to Write Expressions for the nth Term of Arithmetic Sequences", ch:"Cognito", url:"https://www.youtube.com/watch?v=RAjTpz3yQ3Q",
+  why:"The nth term method done cleanly, including a decreasing sequence. “Arithmetic sequence” is just another name for linear: same difference every time.",
+  task:"Find the nth term of 9, 13, 17, 21 (4n + 5) and of 12, 5, −2, −9 (19 − 7n). For each, put n = 4 back in and check you get the 4th term. If the second came out as 7n + 19, Lesson 3 is for you."},
+
+ {t:"The nth Term", ch:"Corbettmaths", url:"https://www.youtube.com/watch?v=qnVVTBAfNu4",
+  why:"Both directions: nth term to terms, and terms to nth term. Corbett is quick, so pause after each example and do the next one before he does.",
+  task:"For 6n − 1, write the first three terms (5, 11, 17) and the 40th term (239). Then find the nth term of 2, 10, 18 (8n − 6). If you wrote 8n + 2, you used the first term instead of the zero term."},
+
+ {t:"Is a Number in a Sequence?", ch:"FuseSchool", url:"https://www.youtube.com/watch?v=niy4rzWI-TQ",
+  why:"The question that turns up on every paper: set the nth term equal to the number and see whether n comes out whole. This is the method behind Q9 and half the exam tier of the ladder.",
+  task:"Is 150 a term of 4n + 2? (Yes: n = 37.) Of 7n + 3? (Yes: n = 21 — surprising.) Of 6n − 1? (No: 6n = 151 does not divide.) Write the equation and the reason for each, not just yes or no."},
+
+ {t:"Function Machines", ch:"Corbettmaths", url:"https://www.youtube.com/watch?v=akj9L0HaTY4",
+  why:"Five exam-style function machine questions, building up to ones with algebra in them — the exact bridge between Lesson 5 and an nth term.",
+  task:"Machine: × 4 then − 6. Find the outputs for inputs 2, 0 and −1 (2, −6, −10). Find the input that gives 30 (9). Write the inverse machine, in the right order."},
+
+ {t:"Using Arithmetic Sequences Formulas", ch:"Khan Academy", url:"https://www.youtube.com/watch?v=8eSUbi_aYL4",
+  why:"American notation, same ideas: an “explicit formula” is the nth term, a “recursive formula” is the term-to-term rule. Seeing them side by side is the whole point of Lesson 6.",
+  task:"Khan writes a(n) = 7 + (n − 1) × 3. Expand it into the form dn + c (3n + 4). Check n = 1 gives 7. Then find the 30th term (94) both ways and make sure they agree."}
+];
+
+/* ---------------- lessons ---------------- */
+const FIG_L2 = stickSVG('squares', [1,2,3], 'Matchstick patterns: 1, 2 and 3 squares in a row');
+const FIG_L6 = gsvg({id:'l6', x0:0, x1:6, xs:1, y0:0, y1:22, ys:2, w:440, h:300,
+  lines:[{pts:[[0,2],[6,20]], col:'var(--steel)', dash:true, wd:1.6}],
+  pts:[{x:0,y:2,ring:true},{x:1,y:5,lab:'(1, 5)',col:'var(--fr)'},{x:2,y:8,col:'var(--fr)'},{x:3,y:11,col:'var(--fr)'},{x:4,y:14,col:'var(--fr)'},{x:5,y:17,col:'var(--fr)'},{x:6,y:20,col:'var(--fr)'}],
+  text:[{x:0.2,y:0.5,t:'zero term 2',col:'var(--pc)'}],
+  xt:'position n', yt:'term', alt:'The terms of 3n + 2 plotted against their positions: points on a straight line'});
+
+const LESSONS = [
+ {t:"Generating sequences: one step at a time", len:"10 min",
+  body:`<p>A <strong>sequence</strong> is a list of numbers in order, each one a <strong>term</strong>. The simplest way to describe one is a <strong>term-to-term rule</strong>: a first term, and what to do to get from each term to the next.</p>
+        <table class="data"><tr><th>Rule</th><th>Sequence</th><th>Kind</th></tr>
+        <tr><td>start 3, add 4</td><td>3, 7, 11, 15, 19, …</td><td>linear, ascending</td></tr>
+        <tr><td>start 100, subtract 7</td><td>100, 93, 86, 79, …</td><td>linear, descending</td></tr>
+        <tr><td>start 2, multiply by 2</td><td>2, 4, 8, 16, 32, …</td><td>not linear: the gaps grow</td></tr>
+        <tr><td>start 1, add 3, then 5, then 7, …</td><td>1, 4, 9, 16, 25, …</td><td>the square numbers</td></tr>
+        <tr><td>start 2, 5; add the previous two</td><td>2, 5, 7, 12, 19, 31, …</td><td>Fibonacci-style</td></tr></table>
+        <p><strong>Finite or infinite.</strong> “The even numbers from 2 to 20” stops: it is <em>finite</em>, with 10 terms. “The multiples of 3” never stops: it is <em>infinite</em>. A question that says “the sequence continues” means infinite.</p>
+        <p><strong>Two-step rules.</strong> A rule can do two things: “multiply by 2 then subtract 1” from 3 gives 3, 5, 9, 17, 33. Notice it is not linear (the gaps are 2, 4, 8, 16), even though every step is simple.</p>
+        <div class="worked"><div class="wq"><strong>Worked example.</strong> The term-to-term rule is “multiply by 2, then subtract 1”. The 4th term is 41. Find the first term.</div>
+        <details><summary>Show the working</summary><ol>
+        <li>Go backwards, so undo the rule: add 1, then halve. (The last thing done is the first thing undone.)</li>
+        <li>4th term 41 → 3rd term (41 + 1) ÷ 2 = 21 → 2nd term (21 + 1) ÷ 2 = 11 → 1st term (11 + 1) ÷ 2 = <strong>6</strong>.</li>
+        <li>Check forwards: 6, 11, 21, 41 ✓. Halving first, (41 ÷ 2) + 1 = 21.5, is the wrong-order error — the half is the clue.</li></ol></details></div>`,
+  demo:`<strong>Do this:</strong> write down any two numbers, then keep adding the last two to get the next, for ten terms. Divide the 10th term by the 9th on a calculator. Try again with two different starting numbers. You will get nearly the same answer (about 1.618) both times — the Fibonacci rule pulls every start towards it.`,
+  cliff:`A term-to-term rule gets you the 5th term easily. The 100th means 99 steps. Is there a way to jump straight there?`},
+
+ {t:"Finding the rule from numbers and pictures", len:"10 min",
+  body:`<p>The first job with any sequence is to look at the <strong>differences</strong> between neighbouring terms. If they are all the same, the sequence is <strong>linear</strong> and that number is the <strong>common difference</strong>.</p>
+        <div class="eqline">5, 8, 11, 14 &nbsp;→&nbsp; differences 3, 3, 3 &nbsp;→&nbsp; linear, difference 3<br>1, 4, 9, 16 &nbsp;→&nbsp; differences 3, 5, 7 &nbsp;→&nbsp; not linear<br>2, 4, 8, 16 &nbsp;→&nbsp; differences 2, 4, 8 &nbsp;→&nbsp; not linear</div>
+        <p><strong>Patterns made of sticks or tiles</strong> are sequences in disguise. Count each pattern, then look at the picture to see <em>why</em> the difference is what it is:</p>
+        ${FIG_L2}
+        <p>4, 7, 10 sticks. Each new square shares a side with the one before, so it only needs <strong>3</strong> new sticks — that is the difference, and you can see it. Saying where the difference comes from in the picture is what an “explain” mark wants.</p>
+        <div class="worked"><div class="wq"><strong>Worked example.</strong> Pattern 1 has 5 tiles, pattern 2 has 8 tiles, pattern 3 has 11 tiles. (a) What is the term-to-term rule? (b) How many tiles in pattern 6?</div>
+        <details><summary>Show the working</summary><ol>
+        <li>(a) Differences 3, 3: <strong>start at 5 and add 3</strong>. “Add 3” alone loses the mark on some schemes — give the start.</li>
+        <li>(b) Pattern 6 is five steps on from pattern 1: 5 + 5 × 3 = <strong>20</strong>. Or list them: 5, 8, 11, 14, 17, 20.</li>
+        <li>Notice it is five steps, not six. Pattern n is (n − 1) steps from pattern 1. That off-by-one is exactly what Lesson 3 cleans up.</li></ol></details></div>`,
+  demo:`<strong>Do this:</strong> get some matchsticks, toothpicks or pens. Build triangles in a row, each new one sharing a side with the last. Count the sticks for 1, 2, 3, 4 triangles. Before you build the 5th, predict the count. Then point at the sticks each new triangle adds.`,
+  cliff:`The squares pattern goes up by 3 each time. Pattern 100 would take 99 additions. Is there a formula with n in it that goes straight to pattern 100?`},
+
+ {t:"The nth term of a linear sequence", len:"12 min",
+  body:`<p>If a sequence goes up by 3 each time, it moves in step with the 3 times table: 3, 6, 9, 12. So the nth term starts with <strong>3n</strong>. Compare and adjust:</p>
+        <table class="data"><tr><th>n</th><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+        <tr><th>3n</th><td>3</td><td>6</td><td>9</td><td>12</td></tr>
+        <tr><th>sequence</th><td>5</td><td>8</td><td>11</td><td>14</td></tr></table>
+        <p>Every term is 2 more than 3n, so the nth term is <strong>3n + 2</strong>. Check: n = 4 gives 14 ✓.</p>
+        <p><strong>The zero-term shortcut.</strong> Step backwards once from the first term: 5 − 3 = 2. That imaginary “0th term” is the number on the end. So:</p>
+        <div class="eqline">nth term = d × n + (zero term) &nbsp;&nbsp;where zero term = first term − d</div>
+        <ul>
+          <li>7, 13, 19, 25: d = 6, zero term 7 − 6 = 1 → <strong>6n + 1</strong>.</li>
+          <li>−4, −1, 2, 5: d = 3, zero term −4 − 3 = −7 → <strong>3n − 7</strong>.</li>
+          <li><strong>Falling sequences have a negative difference.</strong> 20, 17, 14, 11: d = −3, zero term 20 − (−3) = 23 → <strong>23 − 3n</strong> (the same as −3n + 23).</li>
+        </ul>
+        <p>The pattern builder shows this literally: n orange columns of d, plus the purple zero-term block.</p>
+        <div class="worked"><div class="wq"><strong>Worked example.</strong> Find the nth term of 41, 35, 29, 23, …</div>
+        <details><summary>Show the working</summary><ol>
+        <li>Differences: −6 each time, so d = −6 and the nth term contains −6n.</li>
+        <li>Zero term = 41 − (−6) = 47. Subtracting a negative adds.</li>
+        <li>nth term = <strong>47 − 6n</strong>. Check n = 3: 47 − 18 = 29 ✓. If you wrote 6n + 47, the check gives 65 and catches it.</li></ol></details></div>`,
+  demo:`<strong>Do this:</strong> go to the pattern builder at the top, set first term 2 and difference 5. Before you look at the readout, write the nth term on paper. Then set first term 1 and difference 4 and do it again — this one has a zero term of −3, so watch the crossed-out tiles.`,
+  cliff:`With 3n + 2 the 100th term is one multiplication: 302. Now go the other way. Is 150 in the sequence? Which term is it?`},
+
+ {t:"Using the nth term", len:"12 min",
+  body:`<p>The nth term answers four kinds of question, and they all come down to substituting or solving.</p>
+        <ol>
+          <li><strong>Find any term.</strong> 100th term of 3n + 2: 3 × 100 + 2 = 302.</li>
+          <li><strong>Which term is it?</strong> Which term of 7n − 2 is 89? Solve 7n − 2 = 89: 7n = 91, <strong>n = 13</strong>. Check: 7 × 13 − 2 = 89 ✓.</li>
+          <li><strong>Is it in the sequence at all?</strong> Is 150 in 3n + 2? Solve 3n + 2 = 150: 3n = 148, n = 49.33… <strong>Not a whole number, so no.</strong> The 49th term is 149 and the 50th is 152 — it jumps over 150. (152 <em>is</em> a term: n = 50.)</li>
+          <li><strong>First term over a value.</strong> First term of 6n + 5 bigger than 200: 6n + 5 = 200 gives n = 32.5. Positions are whole, so round <strong>up</strong>: n = 33, term 203. Check the one before: n = 32 gives 197, which is not over 200 ✓.</li>
+        </ol>
+        <p><strong>Falling sequences</strong> work the same way. First negative term of 100 − 7n: 100 − 7n = 0 gives n = 14.28…, so n = 15 and the term is −5.</p>
+        <div class="worked"><div class="wq"><strong>Worked example.</strong> A sequence has nth term 4n − 3. (a) Find the 50th term. (b) Is 101 a term? (c) Is 150 a term?</div>
+        <details><summary>Show the working</summary><ol>
+        <li>(a) 4 × 50 − 3 = <strong>197</strong>.</li>
+        <li>(b) 4n − 3 = 101, 4n = 104, n = 26. Whole number, so <strong>yes, the 26th term</strong>.</li>
+        <li>(c) 4n − 3 = 150, 4n = 153, n = 38.25. <strong>No.</strong></li>
+        <li>A faster reason for (c): 4n is always even, so 4n − 3 is always odd, and 150 is even. Odd-and-even arguments are worth knowing — they turn up as “explain” marks.</li></ol></details></div>`,
+  demo:`<strong>Do this:</strong> go to the sequence machine below, set it to 4n − 3, and test 101, 150 and 197 with “Solve it”. Then, before pressing the button, predict for 1001 and 2023. (Both odd — but that alone doesn't make them terms. Check.)`,
+  cliff:`3n + 2 takes a position and gives back a term, one output for each input. That is exactly what a function machine does. Is a sequence just a function in disguise?`},
+
+ {t:"Representing simple functions", len:"10 min",
+  body:`<p>A <strong>function</strong> is a rule that gives exactly one output for every input. Exam papers write the same function four ways, and switch between them without warning:</p>
+        <table class="data"><tr><th>Machine</th><th>Notation</th><th>Mapping diagram</th><th>Table</th></tr>
+        <tr><td>x → [× 3] → [− 2] → y</td><td>x → 3x − 2</td><td>0 → −2, 1 → 1, 2 → 4</td><td>x: 0 1 2 3 4<br>y: −2 1 4 7 10</td></tr></table>
+        <p><strong>Order matters.</strong> “− 2 then × 3” is x → 3(x − 2) = 3x − 6, a different function. The bracket is how notation remembers which came first.</p>
+        <p><strong>The inverse</strong> undoes the function: reverse the order, swap each operation. The inverse of x → 3x − 2 is “+ 2 then ÷ 3”, written x → (x + 2) ÷ 3. Which input gives 25? (25 + 2) ÷ 3 = 9.</p>
+        <p><strong>Finding the function from a table.</strong> If the inputs go up by 1 and the outputs go up by the same amount each time, treat the outputs like a sequence: x = 1, 2, 3, 4 → 5, 9, 13, 17 has difference 4 and “zero term” 1, so x → 4x + 1. When the inputs jump by more than 1, divide: that is <a href="graphs.html">the gradient</a>.</p>
+        <div class="worked"><div class="wq"><strong>Worked example.</strong> A function maps 2 → 9, 5 → 18 and 7 → 24. Find it.</div>
+        <details><summary>Show the working</summary><ol>
+        <li>From 2 to 5 the input rises 3 and the output rises 9: 9 ÷ 3 = 3 per unit, so it starts “× 3”.</li>
+        <li>3 × 2 = 6, but 2 maps to 9: add 3. So <strong>x → 3x + 3</strong>.</li>
+        <li>Check with the third mapping: 3 × 7 + 3 = 24 ✓. Always check with the pair you didn't use.</li></ol></details></div>`,
+  demo:`<strong>Do this:</strong> ask someone to secretly choose a two-step rule (“× something, then + something”). Give them inputs 1, 2 and 10 and write down what they say back. Find their rule from the first two, then predict the third before they tell you.`,
+  cliff:`A function can take any input: 2.5, −3, a million. A sequence only takes positions 1, 2, 3, … What does that do to its graph?`},
+
+ {t:"Sequence, function, graph: one idea three ways", len:"10 min",
+  body:`<p>The nth term 3n + 2 <em>is</em> the function n → 3n + 2, with one restriction: n can only be 1, 2, 3, … So if you plot (position, term) you get points on the line y = 3x + 2, but only the points above whole numbers:</p>
+        ${FIG_L6}
+        <ul>
+          <li>The <strong>difference</strong> is the <strong>gradient</strong>: each step right, the term goes up 3.</li>
+          <li>The <strong>zero term</strong> is where the line would cross the y-axis (the ring), even though position 0 isn't part of the sequence.</li>
+          <li><strong>Don't join the dots with a solid line</strong> for a sequence: there is no 2.5th term. A dashed guide line is fine.</li>
+          <li><strong>Reading an nth term from a graph:</strong> points at (1, 4), (2, 6), (3, 8) go up 2 each step, zero term 4 − 2 = 2: the nth term is <strong>2n + 2</strong>.</li>
+        </ul>
+        <div class="worked"><div class="wq"><strong>Worked example.</strong> Sequence A has nth term 4n + 1. Sequence B has nth term 61 − 2n. At which position are they equal, and what is the value there?</div>
+        <details><summary>Show the working</summary><ol>
+        <li>Equal at the same position means 4n + 1 = 61 − 2n.</li>
+        <li>6n = 60, so <strong>n = 10</strong>, and both 10th terms are 4 × 10 + 1 = <strong>41</strong>. Check: 61 − 20 = 41 ✓.</li>
+        <li>On a graph, this is where the two lines cross — the same move as two lines meeting in <a href="graphs.html">Lesson 6 of the graphs page</a>.</li>
+        <li>If n had come out as 10.5 the answer would be “never equal at the same position” — the lines cross between two whole positions.</li></ol></details></div>`,
+  demo:`<strong>Do this:</strong> on squared paper plot the first five terms of 2n + 3 and the first five of n² (1, 4, 9, 16, 25) on the same axes. One set lies on a line; the other bends upwards. Put a ruler along each and see which one fails.`,
+  cliff:`That's the lessons. Here's where the next unit starts: what is the nth term of 3, 6, 11, 18, 27? The differences are 3, 5, 7, 9 — not linear. (It's n² + 2. Check it, and notice the differences of the differences.) Now go and lose to Q14 and Q15, then come back tomorrow and take them apart.`}
+];
+
+/* ---------------- questions ---------------- */
+const FIG_Q6 = stickSVG('triangles', [1,2,3], 'Matchstick patterns: 1, 2 and 3 triangles in a row');
+const FIG_Q15 = stickSVG('grid2', [1,2,3], 'Matchstick patterns: two rows of squares, 1, 2 and 3 columns wide');
+
+const MCQS = [
+ {n:1, lvl:"warm-up", q:"The sequence <span class='num'>4, 9, 14, 19, …</span> continues. Which is right?",
+  o:["add 5; the next term is 24","add 5; the next term is 23","multiply by 2 then add 1; the next term is 39","add 4; the next term is 23"], a:0,
+  why:"The differences are 5, 5, 5, so the rule is add 5 and 19 + 5 = 24. Option B has the right rule and a slip. Option C works for the first step only (4 × 2 + 1 = 9) and then fails (9 × 2 + 1 = 19, not 14) — a rule has to work for every step, so test it on all of them. Option D counted the gap wrongly."},
+ {n:2, lvl:"standard", q:"What is the nth term of <span class='num'>7, 11, 15, 19, …</span>?",
+  o:["4n + 3","n + 4","4n + 7","7n + 4"], a:0,
+  why:"Difference 4, so 4n. Zero term 7 − 4 = 3: 4n + 3. Check n = 1: 7 ✓. Option B is the term-to-term rule dressed up as an nth term (it gives 5, 6, 7). Option C used the first term instead of the zero term (it gives 11 first). Option D swapped the two numbers."},
+ {n:3, lvl:"standard", q:"A sequence has nth term <span class='num'>5n − 3</span>. What is its 20th term?",
+  o:["97","103","517","22"], a:0,
+  why:"5 × 20 − 3 = 100 − 3 = 97. Option B added 3. Option C wrote “5n” with n = 20 as 520 — 5n means 5 <em>times</em> n. Option D added 5 instead of multiplying."},
+ {n:4, lvl:"standard", q:"The function is <span class='num'>x → 2x + 5</span>. Which input gives an output of <span class='num'>17</span>?",
+  o:["6","39","3.5","11"], a:0,
+  why:"Run the inverse: − 5 then ÷ 2. 17 − 5 = 12, 12 ÷ 2 = 6. Check: 2 × 6 + 5 = 17 ✓. Option B ran the function forwards on 17. Option C undid in the wrong order (17 ÷ 2 − 5). Option D added 5 instead of subtracting it."},
+ {n:5, lvl:"trap", q:"The sequence <span class='num'>3, 7, 11, 15, …</span> has 5th term <span class='num'>19</span>. Asha says “so the 10th term is 2 × 19 = 38.” What is the 10th term?",
+  o:["38","39","43","35"], a:1,
+  why:"The nth term is 4n − 1, so the 10th term is 40 − 1 = 39. Doubling the 5th term doubles the 4n part, which is right, but also doubles the −1, which is wrong: you get 40 − 2. Doubling the position only doubles the term when the zero term is 0. Option C added 4 to 39; option D went 4 too far down."}
+];
+
+const SHORTS = [
+ {n:6, m:2, lvl:"standard", q:`Here are the first three patterns in a sequence made of matchsticks.${FIG_Q6}<strong>(a)</strong> How many matchsticks are in pattern 5? <span class='num'>[1]</span><br><strong>(b)</strong> Find the nth term for the number of matchsticks. <span class='num'>[1]</span>`,
+  scheme:["(a) 3, 5, 7, 9, <strong>11</strong> <span class='num'>[1]</span>",
+          "(b) difference 2, zero term 3 − 2 = 1: <strong>2n + 1</strong> <span class='num'>[1]</span>. “Add 2” scores 0; n + 2 scores 0."],
+  tip:"Each new triangle shares a side with the one before, so it needs only 2 new sticks. Seeing that in the picture is the difference, and it is what an “explain” question wants you to say."},
+ {n:7, m:2, lvl:"standard", q:"A sequence has nth term <span class='num'>6n − 4</span>.<br><strong>(a)</strong> Write down the first three terms. <span class='num'>[1]</span><br><strong>(b)</strong> Which term is equal to 98? <span class='num'>[1]</span>",
+  scheme:["(a) <strong>2, 8, 14</strong> <span class='num'>[1]</span>",
+          "(b) 6n − 4 = 98, 6n = 102, <strong>n = 17</strong>: the 17th term <span class='num'>[1]</span>"],
+  tip:"Check (b) forwards: 6 × 17 − 4 = 102 − 4 = 98 ✓. If you got 98 ÷ 6 = 16.3, you forgot to undo the − 4 first."},
+ {n:8, m:2, lvl:"standard", q:"Here is a sequence: <span class='num'>50, 46, 42, 38, …</span><br><strong>(a)</strong> Find the nth term. <span class='num'>[1]</span><br><strong>(b)</strong> Find the first term of the sequence that is negative. <span class='num'>[1]</span>",
+  scheme:["(a) d = −4, zero term 54: <strong>54 − 4n</strong> <span class='num'>[1]</span>",
+          "(b) 54 − 4n = 0 at n = 13.5, so n = 14: the term is <strong>−2</strong> <span class='num'>[1]</span>"],
+  tip:"The question asks for the term, not the position. “n = 14” stops one step short. And 4n + 54 would make the sequence go up — if it falls, there's a minus in front of the n."},
+ {n:9, m:2, lvl:"trap", q:"Is <span class='num'>200</span> a term of the sequence with nth term <span class='num'>7n + 3</span>? Show how you decide.",
+  scheme:["7n + 3 = 200, 7n = 197, n = 28.1… <span class='num'>[1]</span>",
+          "<strong>No</strong>, because n is not a whole number. (Or: the 28th term is 199 and the 29th is 206.) <span class='num'>[1]</span>"],
+  tip:"“No” with no working scores 0 — the mark is for the reason. And “yes, it's about the 28th term” is the trap: there is no 28.1th term."},
+ {n:10, m:2, lvl:"standard", q:"A function is <span class='num'>x → 4x − 7</span>.<br><strong>(a)</strong> Find the output when the input is <span class='num'>−2</span>. <span class='num'>[1]</span><br><strong>(b)</strong> Write the inverse function in the form x → … <span class='num'>[1]</span>",
+  scheme:["(a) 4 × (−2) − 7 = −8 − 7 = <strong>−15</strong> <span class='num'>[1]</span>",
+          "(b) <strong>x → (x + 7) ÷ 4</strong>, or (x + 7)/4 <span class='num'>[1]</span>. x → x ÷ 4 + 7 scores 0: wrong order."],
+  tip:"Test your inverse on your answer to (a): (−15 + 7) ÷ 4 = −8 ÷ 4 = −2 ✓. An inverse that doesn't take the output back to the input is not the inverse."}
+];
+
+const WORDS = [
+ {n:11, m:3, lvl:"standard", q:"Ravi makes a chain of hexagons out of matchsticks. Each new hexagon shares one side with the one before. Pattern 1 uses 6 sticks, pattern 2 uses 11 and pattern 3 uses 16.<br><br><strong>(a)</strong> Find the nth term for the number of sticks. <span class='num'>[1]</span><br><strong>(b)</strong> How many sticks are in pattern 20? <span class='num'>[1]</span><br><strong>(c)</strong> Which pattern uses exactly 81 sticks? <span class='num'>[1]</span>",
+  hints:["Find the difference first. Why is it 5 and not 6? Look at the shared side.",
+         "Zero term = first term − difference.",
+         "For (c), set your nth term equal to 81 and solve."],
+  sol:["(a) Difference 5, zero term 6 − 5 = 1: <strong>5n + 1</strong>.",
+       "(b) 5 × 20 + 1 = <strong>101 sticks</strong>.",
+       "(c) 5n + 1 = 81, 5n = 80, <strong>pattern 16</strong>.",
+       "Each new hexagon needs 6 sides but borrows one, so 5 new sticks: that is where the 5 in 5n comes from, and saying so is worth a mark on an “explain” question."]},
+
+ {n:12, m:3, lvl:"standard", q:"A theatre has 18 seats in row 1. Each row has 3 more seats than the row in front.<br><br><strong>(a)</strong> Find a formula for the number of seats in row n. <span class='num'>[1]</span><br><strong>(b)</strong> How many seats are in row 20? <span class='num'>[1]</span><br><strong>(c)</strong> Which row has 60 seats? <span class='num'>[1]</span>",
+  hints:["Write out rows 1 to 4: 18, 21, 24, 27. Now it's a sequence.",
+         "Difference 3, zero term 18 − 3.",
+         "Set your formula equal to 60."],
+  sol:["(a) 18, 21, 24, …: difference 3, zero term 15: <strong>3n + 15</strong>.",
+       "(b) 3 × 20 + 15 = <strong>75 seats</strong>.",
+       "(c) 3n + 15 = 60, 3n = 45, <strong>row 15</strong>.",
+       "The common slip in (b) is 18 + 20 × 3 = 78, which adds 3 twenty times when row 20 is only 19 steps after row 1. The formula avoids that off-by-one."]},
+
+ {n:13, m:3, lvl:"trap", q:"A linear sequence has 3rd term <span class='num'>17</span> and 7th term <span class='num'>37</span>.<br><br><strong>(a)</strong> Find the common difference. <span class='num'>[1]</span><br><strong>(b)</strong> Find the nth term. <span class='num'>[1]</span><br><strong>(c)</strong> Find the 50th term. <span class='num'>[1]</span>",
+  hints:["The terms are not next to each other. How many steps are there from the 3rd term to the 7th?",
+         "37 − 17 = 20 is spread over 4 steps.",
+         "Work back from the 3rd term to the zero term: three steps back."],
+  sol:["(a) From the 3rd to the 7th term is 4 steps, and the terms rise by 20: d = 20 ÷ 4 = <strong>5</strong>.",
+       "(b) Zero term = 17 − 3 × 5 = 2: <strong>5n + 2</strong>. Check the 7th: 35 + 2 = 37 ✓.",
+       "(c) 5 × 50 + 2 = <strong>252</strong>.",
+       "The trap is d = 20: it treats the two terms as neighbours. Then the 7th term check fails, which is why you check with the term you didn't use."]},
+
+ {n:14, m:3, lvl:"hard", q:"Sequence A has nth term <span class='num'>3n + 2</span>. Sequence B has nth term <span class='num'>5n − 1</span>.<br><br><strong>(a)</strong> Find the smallest number that is in both sequences. <span class='num'>[1]</span><br><strong>(b)</strong> Find the next two numbers that are in both sequences. <span class='num'>[1]</span><br><strong>(c)</strong> How many numbers less than 200 are in both sequences? <span class='num'>[1]</span>",
+  hints:["Write out the first eight or so terms of each and look for matches. They do not have to be at the same position.",
+         "The common numbers form a sequence too. A goes up in 3s, B in 5s — how often do they line up?",
+         "The common numbers go up by 15 each time. Find their nth term, then the largest one below 200."],
+  sol:["(a) A: 5, 8, 11, <strong>14</strong>, 17, 20, 23, 26, 29, … B: 4, 9, <strong>14</strong>, 19, 24, 29, … First match: <strong>14</strong>.",
+       "(b) <strong>29 and 44</strong>. The common numbers go up by 15, because 15 is the smallest number that is both a multiple of 3 and of 5.",
+       "(c) The common numbers are 14, 29, 44, … with nth term 15n − 1. 15n − 1 &lt; 200 gives n ≤ 13 (the 13th is 194; the 14th is 209). So <strong>13 numbers</strong>.",
+       "The trap in (a) is looking only at matching positions: the 3rd terms are 11 and 14. The question asked for a number in both lists, wherever it sits. Ladder problem X9 is the same idea one notch harder."]},
+
+ {n:15, m:3, lvl:"hard", q:`Here are the first three patterns of matchsticks, made of two rows of squares.${FIG_Q15}<strong>(a)</strong> Find the nth term for the number of matchsticks. <span class='num'>[1]</span><br><strong>(b)</strong> Show that no pattern uses exactly 100 matchsticks. <span class='num'>[1]</span><br><strong>(c)</strong> Arjun and Meera each make one pattern. Meera's pattern number is double Arjun's. Together they use 94 matchsticks. Find both pattern numbers. <span class='num'>[1]</span>`,
+  hints:["Count: 7, 12, 17. Each new column adds 5 sticks — three across, two down.",
+         "For (b), set 5n + 2 = 100 and look at what n comes out as. Or look at the last digit of every term.",
+         "For (c), call Arjun's pattern k. Meera's is 2k. Write an expression for the total and set it equal to 94."],
+  sol:["(a) 7, 12, 17: difference 5, zero term 2: <strong>5n + 2</strong>.",
+       "(b) 5n + 2 = 100 gives 5n = 98, n = 19.6, which is not a whole number, so <strong>no pattern uses 100</strong>. (Every term ends in 2 or 7, so it can never be 100.)",
+       "(c) (5k + 2) + (5 × 2k + 2) = 15k + 4 = 94, so 15k = 90, k = 6. <strong>Arjun pattern 6 (32 sticks), Meera pattern 12 (62 sticks)</strong>. Check: 32 + 62 = 94 ✓.",
+       "(c) is a working-backwards question: you know the answer and have to find what produced it. Setting up one equation with a letter is the whole skill; the arithmetic is easy once it exists."]}
+];
+
+/* ---------------- the practice ladder ---------------- */
+const TIERS = [
+ {id:'warm-up',  name:'Warm-up',  blurb:'One step, recall. Should take under a minute each. If any of these takes longer, go back to the lesson it comes from.'},
+ {id:'standard', name:'Standard', blurb:'The textbook exercise. Two steps, no context. Every one of these should be automatic before you sit a paper.'},
+ {id:'exam',     name:'Exam',     blurb:'The last third of a school paper: a context to translate, then two or three steps. Write the equation before you touch the numbers.'},
+ {id:'stretch',  name:'Stretch',  blurb:'Final-question level: working backwards, explaining, proving. Getting half of these unaided is a strong result.'}
+];
+const LAB = [
+ {tier:'warm-up', t:"Continue it", q:"Write the next two terms: 3, 10, 17, 24, …",
+  hints:["What is added each time?","24 + 7."], sol:["Add 7: <strong>31, 38</strong>."]},
+ {tier:'warm-up', t:"Going down", q:"Write the next two terms: 80, 72, 64, 56, …",
+  hints:["What is taken away each time?"], sol:["Subtract 8: <strong>48, 40</strong>."]},
+ {tier:'warm-up', t:"Multiplying", q:"The sequence 2, 6, 18, 54, … continues with the same rule. Find the next term.",
+  hints:["The gaps are 4, 12, 36 — not equal, so it isn't adding.","What do you multiply 2 by to get 6?"], sol:["Multiply by 3: <strong>162</strong>.","Not linear: the differences grow."]},
+ {tier:'warm-up', t:"From a rule", q:"A sequence starts at 5, and the term-to-term rule is “add 6”. Write the first four terms.",
+  hints:["Start at 5. Add 6 three times."], sol:["<strong>5, 11, 17, 23</strong>."]},
+ {tier:'warm-up', t:"From an nth term", q:"Write the first five terms of the sequence with nth term 2n + 7.",
+  hints:["Put n = 1, then n = 2, and so on.","n = 1: 2 × 1 + 7."], sol:["<strong>9, 11, 13, 15, 17</strong>."]},
+ {tier:'warm-up', t:"One term", q:"Find the 10th term of the sequence with nth term 4n − 1.",
+  hints:["Put n = 10. Multiply first."], sol:["4 × 10 − 1 = <strong>39</strong>."]},
+ {tier:'warm-up', t:"Which difference?", q:"What is the common difference of 13, 9, 5, 1, …?",
+  hints:["The terms are going down. Is the difference positive or negative?"], sol:["9 − 13 = <strong>−4</strong>. A falling sequence has a negative difference."]},
+ {tier:'warm-up', t:"Through the machine", q:"A function is x → 5x − 2. Find the output when the input is 3.",
+  hints:["× 5 first, then − 2."], sol:["5 × 3 − 2 = <strong>13</strong>."]},
+ {tier:'warm-up', t:"Fibonacci", q:"Each term is the sum of the two before it: 1, 1, 2, 3, 5, 8, … Find the next term.",
+  hints:["Add the last two terms."], sol:["5 + 8 = <strong>13</strong>."]},
+ {tier:'warm-up', t:"Linear or not?", q:"Is 2, 5, 10, 17, … a linear sequence? Give a reason.",
+  hints:["Work out the three differences."], sol:["Differences 3, 5, 7 — <strong>not the same, so not linear</strong>.","(It's n² + 1.)"]},
+
+ {tier:'standard', t:"nth term, rising", q:"Find the nth term of 5, 9, 13, 17, …",
+  hints:["Difference first.","Zero term = 5 − 4."], sol:["d = 4, zero term 1: <strong>4n + 1</strong>.","Check n = 4: 17 ✓"]},
+ {tier:'standard', t:"nth term, negative zero term", q:"Find the nth term of 2, 9, 16, 23, …",
+  hints:["Difference 7. Step back once from 2.","2 − 7 is negative."], sol:["d = 7, zero term 2 − 7 = −5: <strong>7n − 5</strong>.","Check n = 3: 21 − 5 = 16 ✓"]},
+ {tier:'standard', t:"nth term, falling", q:"Find the nth term of 30, 27, 24, 21, …",
+  hints:["The difference is negative.","Zero term = 30 − (−3)."], sol:["d = −3, zero term 33: <strong>33 − 3n</strong>.","Check n = 4: 33 − 12 = 21 ✓"]},
+ {tier:'standard', t:"Far term", q:"Find the 50th term of 6, 11, 16, 21, …",
+  hints:["Find the nth term first.","5n + 1, then n = 50."], sol:["nth term 5n + 1.","50th term: 250 + 1 = <strong>251</strong>."]},
+ {tier:'standard', t:"Pentagons", q:"A chain of pentagons is made from matchsticks, each new pentagon sharing one side with the last. Patterns 1, 2, 3 use 5, 9, 13 sticks. Find the nth term, and the number of sticks in pattern 25.",
+  hints:["Each new pentagon needs 5 sides but borrows one.","4n + 1, then n = 25."], sol:["Difference 4, zero term 1: <strong>4n + 1</strong>.","Pattern 25: 100 + 1 = <strong>101 sticks</strong>."]},
+ {tier:'standard', t:"In or out?", q:"Is 87 a term of the sequence 3n + 4? Show how you decide.",
+  hints:["Set 3n + 4 = 87.","Is 83 ÷ 3 a whole number?"], sol:["3n = 83, n = 27.66…","<strong>No</strong>: n is not whole. The 27th term is 85 and the 28th is 88."]},
+ {tier:'standard', t:"Which term?", q:"Which term of the sequence 8n − 5 is 147?",
+  hints:["Set 8n − 5 = 147 and solve."], sol:["8n = 152, <strong>n = 19</strong>.","Check: 152 − 5 = 147 ✓"]},
+ {tier:'standard', t:"Undo it", q:"A function is x → 4x + 3. Write its inverse, and use it to find the input that gives 31.",
+  hints:["Reverse the order, swap the operations.","− 3 first, then ÷ 4."], sol:["Inverse: <strong>x → (x − 3) ÷ 4</strong>.","(31 − 3) ÷ 4 = <strong>7</strong>. Check: 28 + 3 = 31 ✓"]},
+ {tier:'standard', t:"Rule from a mapping", q:"A function maps 1 → 7, 2 → 10, 3 → 13, 4 → 16. Find the function, and the output for an input of 10.",
+  hints:["Outputs go up by 3 for each 1 in. So × 3 …","… then what do you add to 3 × 1 to get 7?"], sol:["<strong>x → 3x + 4</strong>.","3 × 10 + 4 = <strong>34</strong>."]},
+ {tier:'standard', t:"Missing terms", q:"A linear sequence is __, 11, __, 23, … Find the missing terms and the nth term.",
+  hints:["From the 2nd term to the 4th is two steps.","23 − 11 = 12 over two steps."], sol:["d = 12 ÷ 2 = 6. Terms: <strong>5</strong>, 11, <strong>17</strong>, 23.","nth term: zero term 5 − 6 = −1, so <strong>6n − 1</strong>."]},
+
+ {tier:'exam', t:"Seats", q:"Row 1 of an auditorium has 24 seats, row 2 has 27, row 3 has 30, and so on. (a) Find a formula for the seats in row n. (b) How many seats in row 30? (c) Which is the first row with more than 100 seats?",
+  hints:["Difference 3, zero term 21.","For (c), solve 3n + 21 = 100 and think about which way to round."], sol:["(a) <strong>3n + 21</strong>.","(b) 90 + 21 = <strong>111</strong>.","(c) 3n + 21 = 100 gives n = 26.33…; round up: <strong>row 27</strong> (102 seats). Row 26 has 99."]},
+ {tier:'exam', t:"Savings, carefully", q:"Kavya has ₹350 at the end of week 1, ₹425 at the end of week 2 and ₹500 at the end of week 3, saving the same each week. In which week does she first have <em>more than</em> ₹2000?",
+  hints:["Find the nth term: difference 75.","75n + 275 = 2000 gives a whole number. Read the question again: “more than”."], sol:["nth term: 75n + 275.","75n + 275 = 2000 gives n = 23 exactly — so at the end of week 23 she has exactly ₹2000, which is not more than ₹2000.","<strong>Week 24</strong> (₹2075). A whole-number n does not end the question; the inequality decides."]},
+ {tier:'exam', t:"Two far-apart terms", q:"A linear sequence has 3rd term 20 and 8th term 45. Find the nth term and the 100th term.",
+  hints:["How many steps from the 3rd term to the 8th?","d = 25 ÷ 5. Then three steps back from the 3rd term."], sol:["d = (45 − 20) ÷ 5 = 5.","Zero term = 20 − 3 × 5 = 5: <strong>5n + 5</strong>.","100th term: <strong>505</strong>."]},
+ {tier:'exam', t:"First over 500", q:"Find the first term of 7n + 12 that is greater than 500.",
+  hints:["Solve 7n + 12 = 500.","n = 69.7…; round which way?"], sol:["7n = 488, n = 69.71…","Round up: n = 70, term <strong>502</strong>. (The 69th term is 495.)"]},
+ {tier:'exam', t:"The water tank", q:"A tank holds 640 litres. Every day 35 litres are used. (a) Write a formula for the litres left after n days. (b) After which day does the tank first hold less than 100 litres, and how much is left?",
+  hints:["640 − 35n.","Solve 640 − 35n = 100, then decide which way to round."], sol:["(a) <strong>640 − 35n</strong>.","(b) 35n = 540, n = 15.4… After day 15 there are 115 litres; after <strong>day 16 there are 80 litres</strong>."]},
+ {tier:'exam', t:"Explain, don't calculate", q:"Explain why 250 is not a term of 4n + 3. Then find the two terms either side of it.",
+  hints:["Is 4n even or odd? What does adding 3 do?","Solve 4n + 3 = 250 to find where it would sit."], sol:["4n is always even, so 4n + 3 is always odd. <strong>250 is even, so it can't be a term.</strong>","4n + 3 = 250 gives n = 61.75: the 61st term is <strong>247</strong> and the 62nd is <strong>251</strong>."]},
+ {tier:'exam', t:"Running out of sticks", q:"A hexagon chain uses 5n + 1 sticks for pattern n. Ravi has 200 sticks. What is the biggest pattern he can make, and how many sticks are left over?",
+  hints:["5n + 1 ≤ 200.","Round n down this time — he can't build a pattern he doesn't have sticks for."], sol:["5n + 1 = 200 gives n = 39.8.","Round down: <strong>pattern 39</strong>, using 196 sticks, with <strong>4 left over</strong>.","Round up for “first term over”, down for “biggest you can afford”. Decide from the question, not from habit."]},
+ {tier:'exam', t:"Machine both ways", q:"A function machine does × 3 then − 8. (a) Which input gives an output of 43? (b) Which input comes out unchanged?",
+  hints:["(a) Inverse: + 8 then ÷ 3.","(b) Unchanged means 3x − 8 = x."], sol:["(a) (43 + 8) ÷ 3 = <strong>17</strong>.","(b) 3x − 8 = x, 2x = 8, <strong>x = 4</strong>. Check: 12 − 8 = 4 ✓"]},
+ {tier:'exam', t:"Where they meet", q:"Sequence A is 6n + 1 and sequence B is 100 − 3n. At which position are the terms equal, and what is the value?",
+  hints:["Set 6n + 1 = 100 − 3n.","9n = 99."], sol:["6n + 1 = 100 − 3n, 9n = 99, <strong>n = 11</strong>.","Both 11th terms are <strong>67</strong>. Check: 100 − 33 = 67 ✓"]},
+ {tier:'exam', t:"Tile border", q:"Pattern n is a row of n grey tiles with a one-tile border of white tiles all round. Pattern 1 has 8 white tiles, pattern 2 has 10, pattern 3 has 12. (a) Find the nth term for the white tiles. (b) Which pattern has 50 white tiles, and how many tiles does it have altogether?",
+  hints:["Difference 2, zero term 6.","The whole pattern is a rectangle 3 tiles tall and (n + 2) wide."], sol:["(a) <strong>2n + 6</strong>.","(b) 2n + 6 = 50, <strong>n = 22</strong>.","Total = 3 × (22 + 2) = <strong>72 tiles</strong> (22 grey + 50 white ✓)."]},
+
+ {tier:'stretch', t:"Backwards through a rule", q:"A sequence uses the term-to-term rule “multiply by 2, then subtract 3”. The 5th term is 35. Find the first term.",
+  hints:["Undo it: add 3, then halve.","Do it four times."], sol:["35 → 19 → 11 → 7 → <strong>5</strong>.","Check forwards: 5, 7, 11, 19, 35 ✓"]},
+ {tier:'stretch', t:"Fibonacci backwards", q:"Each term of a sequence is the sum of the two before it. The 5th term is 29 and the 6th is 47. Find the first two terms.",
+  hints:["If the 6th is the 4th plus the 5th, the 4th is 47 − 29.","Keep subtracting backwards."], sol:["4th = 47 − 29 = 18, 3rd = 29 − 18 = 11, 2nd = 18 − 11 = 7, 1st = 11 − 7 = 4.","First two terms: <strong>4 and 7</strong>. Check: 4, 7, 11, 18, 29, 47 ✓"]},
+ {tier:'stretch', t:"Fibonacci with a gap", q:"Each term is the sum of the two before it. The first term is 3 and the 5th term is 27. Find the 2nd term.",
+  hints:["Call the 2nd term x and write the 3rd, 4th and 5th in terms of x.","3rd = 3 + x, 4th = 3 + 2x, 5th = 6 + 3x."], sol:["6 + 3x = 27, so <strong>x = 7</strong>.","Check: 3, 7, 10, 17, 27 ✓. This is algebra, not guessing — and the guess-and-check route takes longer."]},
+ {tier:'stretch', t:"Exactly 100 sticks", q:"Four matchstick patterns: squares in a row (3n + 1), triangles in a row (2n + 1), pentagon chain (4n + 1) and hexagon chain (5n + 1). Which of them has a pattern that uses exactly 100 sticks? Which pattern number?",
+  hints:["Set each nth term equal to 100 and see which gives a whole n.","Every term of 2n + 1 is odd; 4n + 1 = 100 needs 4n = 99."], sol:["3n + 1 = 100: n = 33 ✓. 2n + 1 = 100: n = 49.5 ✗. 4n + 1 = 100: n = 24.75 ✗. 5n + 1 = 100: n = 19.8 ✗.","<strong>Only the squares, pattern 33</strong>."]},
+ {tier:'stretch', t:"Machine from its inverse", q:"A function does × 4 then + a. Its inverse takes 23 back to 5. (a) Find a. (b) Find the input that the function leaves unchanged.",
+  hints:["If the inverse takes 23 to 5, the function takes 5 to 23.","(b): 4x + a = x."], sol:["(a) 4 × 5 + a = 23, so <strong>a = 3</strong>.","(b) 4x + 3 = x, 3x = −3, <strong>x = −1</strong>. Check: −4 + 3 = −1 ✓"]},
+ {tier:'stretch', t:"Prove it: neighbours", q:"Prove that the sum of any two neighbouring terms of 2n + 1 is a multiple of 4.",
+  hints:["Two neighbours are the nth and the (n + 1)th terms. Write both with n in them.","(2n + 1) + (2(n + 1) + 1). Simplify."], sol:["(2n + 1) + (2n + 3) = 4n + 4 = <strong>4(n + 1)</strong>, which is 4 times a whole number.","Checking 3 + 5 = 8 and 5 + 7 = 12 is evidence, not proof. The algebra covers every n at once — that's what “prove” asks for."]},
+ {tier:'stretch', t:"Prove it: no squares", q:"Explain why no term of the sequence 5n + 2 is a square number.",
+  hints:["Write out some terms and look at the last digits.","What last digits can a square number have? Try 0², 1², …, 9²."], sol:["5n ends in 0 or 5, so 5n + 2 always ends in <strong>2 or 7</strong>.","Square numbers only ever end in 0, 1, 4, 5, 6 or 9 (the last digits of 0², 1², …, 9²).","So <strong>no term can be a square</strong>."]},
+ {tier:'stretch', t:"Built from conditions", q:"In a linear sequence the 5th term is three times the 1st term, and the 10th term is 44. Find the nth term.",
+  hints:["Call the first term a and the difference d. The 5th term is a + 4d; the 10th is a + 9d.","a + 4d = 3a gives a = 2d. Substitute into a + 9d = 44."], sol:["a + 4d = 3a, so a = 2d. Then 2d + 9d = 44, d = 4, a = 8.","Sequence 8, 12, 16, …: <strong>4n + 4</strong>.","Check: 5th term 24 = 3 × 8 ✓, 10th term 44 ✓."]},
+ {tier:'stretch', t:"Common terms", q:"Find all the numbers less than 300 that are in both 4n + 1 and 6n − 1. How many are there?",
+  hints:["List both: 5, 9, 13, 17, … and 5, 11, 17, 23, …","Common: 5, 17, 29, … What's their difference, and their nth term?"], sol:["Common numbers: 5, 17, 29, 41, … going up by 12 (the smallest multiple of both 4 and 6).","nth term 12n − 7. 12n − 7 &lt; 300 gives n ≤ 25 (the 25th is 293, the 26th is 305).","<strong>25 numbers</strong>."]},
+ {tier:'stretch', t:"Into the next unit", q:"A sequence has nth term n² + 3n. (a) Show that it is not linear. (b) Find the first term greater than 100.",
+  hints:["Write the first five terms: n = 1 gives 1 + 3.","There's no easy equation to solve here yet: work out terms until you pass 100."], sol:["(a) 4, 10, 18, 28, 40: differences 6, 8, 10, … not constant, so <strong>not linear</strong>.","(b) Keep going: 54, 70, 88, <strong>108</strong> — the 9th term.","The differences go up by 2 each time. That constant second difference is the mark of an n² sequence, and it's how the next unit begins."]}
+];
+
+/* ---------------- render videos ---------------- */
+const videoList = document.getElementById('videoList');
+VIDEOS.forEach((V,i)=>{
+  const c = document.createElement('div');
+  c.className = 'vid';
+  c.innerHTML = `
+    <div class="play">${i+1}</div>
+    <div>
+      <h3><a href="${V.url}" target="_blank" rel="noopener">${V.t}</a></h3>
+      <div class="chan">${V.ch}</div>
+      <p>${V.why}</p>
+      <div class="task"><strong>Your job:</strong> ${V.task}</div>
+    </div>`;
+  videoList.appendChild(c);
+});
+
+/* ---------------- render lessons ---------------- */
+const lessonList = document.getElementById('lessonList');
+LESSONS.forEach((L,i)=>{
+  const d = document.createElement('details');
+  d.className = 'lesson';
+  d.innerHTML = `
+    <summary><span class="no">${i+1}</span><span class="ttl">${L.t}</span><span class="len">${L.len}</span></summary>
+    <div class="lbody">
+      ${L.body}
+      <div class="kicker">Do this away from the screen</div>
+      <div class="demo">${L.demo}</div>
+      <div class="kicker">Before you move on</div>
+      <div class="cliff">${L.cliff}</div>
+      <label class="done"><input type="checkbox" data-lesson="${i}"> I've worked through this lesson</label>
+    </div>`;
+  lessonList.appendChild(d);
+});
+
+/* ---------------- render MCQs ---------------- */
+const mcqList = document.getElementById('mcqList');
+MCQS.forEach(Q=>{
+  const c = document.createElement('div');
+  c.className='qcard';
+  c.innerHTML = `
+    <div class="qhead"><span class="qn">Q${Q.n}</span><span class="lvl">${Q.lvl}</span><span class="mk">1 mark</span></div>
+    <p class="qtext">${Q.q}</p>
+    <div class="opts" data-mcq="${Q.n}">
+      ${Q.o.map((o,j)=>`<button type="button" class="opt" data-i="${j}"><span class="k">${'ABCD'[j]}</span><span>${o}</span></button>`).join('')}
+    </div>
+    <div class="fb" id="fb${Q.n}"></div>`;
+  mcqList.appendChild(c);
+});
+
+/* ---------------- render short answers ---------------- */
+const shortList = document.getElementById('shortList');
+SHORTS.forEach(Q=>{
+  const c = document.createElement('div');
+  c.className='qcard';
+  c.innerHTML = `
+    <div class="qhead"><span class="qn">Q${Q.n}</span><span class="lvl">${Q.lvl}</span><span class="mk">${Q.m} marks</span></div>
+    <div class="qtext">${Q.q}</div>
+    <textarea data-note="${Q.n}" placeholder="Your answer…" aria-label="Your answer to question ${Q.n}"></textarea>
+    <div class="row"><button class="btn ghost" type="button" data-reveal="s${Q.n}">Show mark scheme</button></div>
+    <div class="solbox" id="s${Q.n}" style="display:none">
+      <ol>${Q.scheme.map(s=>`<li>${s}</li>`).join('')}</ol>
+      <p class="tipline">${Q.tip}</p>
+    </div>
+    ${markRow(Q.n,Q.m)}`;
+  shortList.appendChild(c);
+});
+
+/* ---------------- render word problems ---------------- */
+const wordList = document.getElementById('wordList');
+WORDS.forEach(Q=>{
+  const c = document.createElement('div');
+  c.className='qcard';
+  c.innerHTML = `
+    <div class="qhead"><span class="qn">Q${Q.n}</span><span class="lvl${Q.lvl==='hard'?' hard':''}">${Q.lvl}</span><span class="mk">${Q.m} marks</span></div>
+    <div class="qtext">${Q.q}</div>
+    <textarea data-note="${Q.n}" placeholder="Your working…" aria-label="Your working for question ${Q.n}"></textarea>
+    <div class="row">
+      <button class="btn ghost" type="button" data-hint="${Q.n}">Give me a hint</button>
+      <button class="btn ghost" type="button" data-reveal="w${Q.n}">Show full solution</button>
+    </div>
+    <div id="h${Q.n}"></div>
+    <div class="solbox" id="w${Q.n}" style="display:none">
+      <ol>${Q.sol.map(s=>`<li>${s}</li>`).join('')}</ol>
+    </div>
+    ${markRow(Q.n,Q.m)}`;
+  wordList.appendChild(c);
+});
+
+/* ---------------- render the ladder ---------------- */
+const labList = document.getElementById('labList');
+const TIER_CODE = {'warm-up':'W', 'standard':'S', 'exam':'E', 'stretch':'X'};
+TIERS.forEach(T=>{
+  const head = document.createElement('div');
+  head.className = 'tierhead';
+  head.innerHTML = `<h3>${T.name}</h3><span class="tiercount" id="tc-${T.id}">0 of 10 solved</span><p>${T.blurb}</p>`;
+  labList.appendChild(head);
+  LAB.forEach((L,i)=>{
+    if(L.tier!==T.id) return;
+    const k = LAB.slice(0,i+1).filter(x=>x.tier===T.id).length;
+    const c = document.createElement('div');
+    c.className = 'labcard tier-' + T.id;
+    c.innerHTML = `
+      <div class="qhead"><span class="qn">${TIER_CODE[T.id]}${k}</span><span class="lvl${T.id==='stretch'?' hard':''}">${T.id}</span><span class="mk">${L.t}</span></div>
+      <p class="qtext">${L.q}</p>
+      <textarea data-note="L${i}" placeholder="Your working…" aria-label="Your working for ladder problem ${TIER_CODE[T.id]}${k}"></textarea>
+      <div class="row">
+        <button class="btn ghost" type="button" data-labhint="${i}">Give me a hint</button>
+        <button class="btn ghost" type="button" data-reveal="ls${i}">Show solution</button>
+      </div>
+      <div id="lh${i}"></div>
+      <div class="solbox" id="ls${i}" style="display:none"><ol>${L.sol.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+      <label class="done"><input type="checkbox" data-lab="${i}"> Solved it without opening the solution</label>`;
+    labList.appendChild(c);
+  });
+});
+function labScore(){
+  const n = LAB.filter((L,i)=>S.lab[i]).length;
+  document.getElementById('labScore').textContent = n + ' of ' + LAB.length + ' solved without the solution';
+  TIERS.forEach(T=>{
+    const t = LAB.filter((L,i)=>L.tier===T.id && S.lab[i]).length;
+    document.getElementById('tc-'+T.id).textContent = t + ' of 10 solved';
+  });
+}
+
+function markRow(n,m){
+  let b='';
+  for(let i=0;i<=m;i++) b += `<button class="mbtn" type="button" data-mark="${n}" data-v="${i}">${i}</button>`;
+  return `<div class="selfmark"><span class="q">I scored</span>${b}<span class="q">out of ${m}</span></div>`;
+}
+
+/* ---------------- interactions ---------------- */
+document.addEventListener('click', e=>{
+  const opt = e.target.closest('.opt');
+  if(opt && !opt.disabled){
+    const n = +opt.closest('.opts').dataset.mcq;
+    answerMcq(n, +opt.dataset.i);
+    save(); refresh(); return;
+  }
+  const rev = e.target.closest('[data-reveal]');
+  if(rev){ document.getElementById(rev.dataset.reveal).style.display='block'; rev.remove(); return; }
+
+  const hb = e.target.closest('[data-hint]');
+  if(hb){
+    const n = +hb.dataset.hint;
+    const Q = WORDS.find(x=>x.n===n);
+    const host = document.getElementById('h'+n);
+    const shown = host.children.length;
+    if(shown < Q.hints.length){
+      const d=document.createElement('div');
+      d.className='hintbox';
+      d.innerHTML = `<strong>Hint ${shown+1}.</strong> ${Q.hints[shown]}`;
+      host.appendChild(d);
+      if(host.children.length===Q.hints.length) hb.textContent='No hints left';
+    }
+    return;
+  }
+  const mb = e.target.closest('[data-mark]');
+  if(mb){
+    const n = mb.dataset.mark, v = +mb.dataset.v;
+    S.marks[n] = v;
+    mb.parentElement.querySelectorAll('.mbtn').forEach(b=>b.classList.toggle('sel', +b.dataset.v===v));
+    save(); refresh(); return;
+  }
+  const pb = e.target.closest('[data-pb]');
+  if(pb){ pbAction(pb.dataset.pb); return; }
+  const sm = e.target.closest('[data-sm]');
+  if(sm){ smAction(sm.dataset.sm); return; }
+  const lh = e.target.closest('[data-labhint]');
+  if(lh){
+    const i = +lh.dataset.labhint, host = document.getElementById('lh'+i), shown = host.children.length;
+    if(shown < LAB[i].hints.length){
+      const d=document.createElement('div'); d.className='hintbox';
+      d.innerHTML = `<strong>Hint ${shown+1}.</strong> ${LAB[i].hints[shown]}`; host.appendChild(d);
+      if(host.children.length===LAB[i].hints.length) lh.textContent='No hints left';
+    }
+    return;
+  }
+});
+
+function answerMcq(n, choice){
+  const Q = MCQS.find(x=>x.n===n);
+  S.mcq[n] = choice;
+  const box = document.querySelector(`.opts[data-mcq="${n}"]`);
+  const fb  = document.getElementById('fb'+n);
+  box.querySelectorAll('.opt').forEach((b,j)=>{
+    b.disabled = true;
+    if(j===Q.a) b.classList.add('right');
+    else if(j===choice) b.classList.add('wrong');
+  });
+  const ok = choice===Q.a;
+  fb.className = 'fb on ' + (ok?'good':'bad');
+  fb.innerHTML = `<strong>${ok?'Correct.':'Not this time.'}</strong> ${Q.why}`;
+}
+
+document.addEventListener('change', e=>{
+  if(e.target.dataset.lesson!==undefined){
+    S.lessons[e.target.dataset.lesson] = e.target.checked;
+    save(); refresh();
+  }
+  if(e.target.dataset.lab!==undefined){
+    S.lab[e.target.dataset.lab] = e.target.checked;
+    save(); labScore();
+  }
+  if(e.target.dataset.drill!==undefined){ S.drill[e.target.dataset.drill] = e.target.value; checkDrill(+e.target.dataset.drill); save(); }
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Enter' && e.target.dataset.drill!==undefined){ S.drill[e.target.dataset.drill] = e.target.value; checkDrill(+e.target.dataset.drill); save(); }
+  if(e.key==='Enter' && e.target.id==='sm-x'){ smSolve(); }
+});
+document.addEventListener('input', e=>{
+  if(e.target.dataset.note!==undefined){ S.notes[e.target.dataset.note] = e.target.value; save(); }
+});
+
+document.getElementById('resetBtn').addEventListener('click', async ()=>{
+  if(!confirm('Clear every answer, mark and finished lesson on this page?')) return;
+  S = { lessons:{}, mcq:{}, marks:{}, notes:{}, puzzles:0, drill:{}, lab:{} };
+  try{ await window.storage.delete(KEY); }catch(e){}
+  location.reload();
+});
+
+/* ---------------- progress ---------------- */
+function refresh(){
+  let marks = 0;
+  MCQS.forEach(Q=>{ if(S.mcq[Q.n]===Q.a) marks += 1; });
+  [...SHORTS,...WORDS].forEach(Q=>{ if(typeof S.marks[Q.n]==='number') marks += S.marks[Q.n]; });
+  const lessons = Object.values(S.lessons).filter(Boolean).length;
+  const small = 'font-size:15px;color:var(--ink-soft)';
+
+  document.getElementById('s-marks').innerHTML = marks + `<span style="${small}">/30</span>`;
+  document.getElementById('s-lessons').innerHTML = lessons + `<span style="${small}">/6</span>`;
+  document.getElementById('s-puzzles').textContent = S.puzzles||0;
+  document.getElementById('bar-marks').style.width = (marks/30*100)+'%';
+  document.getElementById('bar-lessons').style.width = (lessons/6*100)+'%';
+  document.getElementById('bar-puzzles').style.width = Math.min(100,(S.puzzles||0)*10)+'%';
+}
+
+function restore(){
+  Object.keys(S.lessons).forEach(i=>{
+    const cb = document.querySelector(`[data-lesson="${i}"]`);
+    if(cb) cb.checked = !!S.lessons[i];
+  });
+  Object.keys(S.mcq).forEach(n=>{ if(MCQS.find(x=>x.n==n)) answerMcq(+n, S.mcq[n]); });
+  Object.keys(S.marks).forEach(n=>{
+    const btn = document.querySelector(`[data-mark="${n}"][data-v="${S.marks[n]}"]`);
+    if(btn) btn.classList.add('sel');
+  });
+  Object.keys(S.notes).forEach(n=>{
+    const ta = document.querySelector(`[data-note="${n}"]`);
+    if(ta) ta.value = S.notes[n];
+  });
+  Object.keys(S.lab).forEach(i=>{
+    const cb = document.querySelector(`[data-lab="${i}"]`);
+    if(cb) cb.checked = !!S.lab[i];
+  });
+  Object.keys(S.drill).forEach(i=>{
+    const inp = document.querySelector(`[data-drill="${i}"]`);
+    if(inp){ inp.value = S.drill[i]; checkDrill(+i); }
+  });
+  labScore();
+  refresh();
+}
+
+/* ---------------- the pattern builder ---------------- */
+const PB_START = {a:4, d:3}, PB_PUZZLE_START = {a:1, d:1};
+let pb = Object.assign({}, PB_START);
+let pbTarget = null, pbLast = -1;
+const PB_PUZZLES = [
+ {a:5, d:4,  txt:"Build the pattern whose nth term is <strong>4n + 1</strong>."},
+ {a:8, d:3,  txt:"Build the pattern whose nth term is <strong>3n + 5</strong>."},
+ {a:7, d:4,  txt:"Build the pattern whose 1st pattern has 7 tiles and whose 4th has 19."},
+ {a:6, d:4,  txt:"Build the pattern whose 3rd pattern has 14 tiles and whose 5th has 22. (They aren't neighbours — how many steps apart are they?)"},
+ {a:3, d:5,  txt:"Build the pattern whose nth term is <strong>5n − 2</strong>. Expect crossed-out tiles."},
+ {a:7, d:5,  txt:"Build the pattern where pattern 1 has 7 tiles and pattern 10 has 52."},
+ {a:4, d:3,  txt:"Build the pattern where pattern 2 has 7 tiles and pattern 100 has 301."},
+ {a:11, d:2, txt:"Build the pattern whose nth term is <strong>2n + 9</strong>."}
+];
+function pbDraw(){
+  const a = pb.a, d = pb.d, c = a - d;
+  const svg = document.getElementById('pb-svg');
+  const t = 15, step = 17, top = 12, colH = 6;
+  let s = '<g font-family="Bricolage Grotesque, sans-serif" font-size="12">';
+  for(let n=1;n<=5;n++){
+    const x0 = 6 + (n-1)*139;
+    let col = 0;
+    const tile = (cx, cy, cls) => `<rect class="pop" x="${x0+cx*step}" y="${top+cy*step}" width="${t}" height="${t}" rx="2" ${cls}/>`;
+    if(c > 0){
+      for(let k=0;k<c;k++) s += tile(Math.floor(k/colH), k%colH, 'fill="var(--pc)"');
+      col = Math.ceil(c/colH);
+    }
+    let left = c < 0 ? -c : 0;     // tiles to cross out, taken from the last columns
+    for(let g=0; g<n; g++){
+      for(let k=0;k<d;k++){
+        const idxFromEnd = (n-1-g)*d + (d-1-k);       // 0 for the very last tile
+        if(idxFromEnd < left){
+          s += `<rect x="${x0+(col+g)*step}" y="${top+k*step}" width="${t}" height="${t}" rx="2" fill="none" stroke="var(--no)" stroke-width="1.4" stroke-dasharray="3 2"/>`;
+          s += `<path d="M${x0+(col+g)*step+2} ${top+k*step+2} l8 8 m0 -8 l-8 8" stroke="var(--no)" stroke-width="1.4"/>`;
+        } else s += tile(col+g, k, 'fill="var(--de)"');
+      }
+    }
+    const val = d*n + c;
+    s += `<text x="${x0}" y="${top + colH*step + 22}" fill="var(--ink)" font-weight="700">Pattern ${n}</text>`;
+    s += `<text x="${x0}" y="${top + colH*step + 40}" fill="var(--ink-soft)" font-family="JetBrains Mono, monospace" font-size="12">${val} tile${val===1?'':'s'}</text>`;
+  }
+  svg.innerHTML = s + '</g>';
+  document.getElementById('pb-av').textContent = a;
+  document.getElementById('pb-dv').textContent = d;
+  document.getElementById('pb-a').value = a;
+  document.getElementById('pb-d').value = d;
+  document.getElementById('pb-nth').textContent = seqText(d, c);
+  document.getElementById('pb-nths').textContent = `difference ${d}, so ${d===1?'':d}n; zero term ${fmt(c)}`;
+  document.getElementById('pb-zero').textContent = `${a} − ${d} = ${fmt(c)}`;
+  document.getElementById('pb-far').textContent = `pattern 100: ${fmt(100*d + c)}`;
+  document.getElementById('pb-fars').textContent = `${d} × 100 ${c<0?'−':'+'} ${fmt(Math.abs(c))}`;
+  let tb = '<span style="font-family:var(--display);font-weight:700">Pattern → tiles</span>';
+  for(let n=1;n<=5;n++) tb += `<span>${n} → ${fmt(d*n+c)}</span>`;
+  tb += `<span style="color:var(--de)">+${d} each time</span>`;
+  document.getElementById('pb-table').innerHTML = tb;
+
+  const pill = document.getElementById('pb-pill'), note = document.getElementById('pb-note');
+  if(pbTarget){
+    const T = PB_PUZZLES[pbTarget.i];
+    if(a===T.a && d===T.d){
+      pbTarget = null;
+      S.puzzles = (S.puzzles||0)+1; save(); refresh();
+      const box = document.getElementById('pbQuiz');
+      box.innerHTML = `<strong>That's it: ${seqText(d,c)}.</strong> The machine checked the dials, not your guess. Puzzles solved: ${S.puzzles}.
+        <div class="qrow"><button class="btn ghost small" type="button" id="pbAgain">Another one</button></div>`;
+      document.getElementById('pbAgain').addEventListener('click', ()=>document.getElementById('pbPuzzle').click());
+      pill.className='pill bal'; pill.textContent='Solved';
+      note.textContent='Say it aloud: the difference is the number of orange columns added each time; the zero term is the block that never changes.';
+      return;
+    }
+    pill.className='pill up'; pill.textContent='Puzzle running';
+    note.textContent = (d===T.d) ? 'The difference is right. Now the first term.' :
+      (a===T.a ? 'The first term is right. The difference isn\'t yet.' : 'Neither dial is right yet. Work out the difference on paper first.');
+    return;
+  }
+  pill.className='pill go'; pill.textContent='Explore';
+  note.textContent = c < 0 ? `Zero term ${fmt(c)}: n columns of ${d} is ${-c} too many, so ${-c} tile${c===-1?' is':'s are'} crossed out in every pattern.` :
+    c === 0 ? `Zero term 0: the pattern is just the ${d} times table, ${d}n. This is the only case where doubling the pattern number doubles the tiles.` :
+    'Set the difference to 3 and slide the first term. The orange columns stay put; only the purple block changes.';
+}
+function pbAction(k){
+  if(k==='reset') pb = Object.assign({}, PB_START);
+  if(k==='a+') pb.a = Math.min(15, pb.a+1);
+  if(k==='a-') pb.a = Math.max(1, pb.a-1);
+  if(k==='d+') pb.d = Math.min(6, pb.d+1);
+  if(k==='d-') pb.d = Math.max(1, pb.d-1);
+  pbDraw();
+}
+document.getElementById('pb-a').addEventListener('input', e=>{ pb.a = parseInt(e.target.value,10); pbDraw(); });
+document.getElementById('pb-d').addEventListener('input', e=>{ pb.d = parseInt(e.target.value,10); pbDraw(); });
+document.getElementById('pbPuzzle').addEventListener('click', ()=>{
+  let i = Math.floor(Math.random()*PB_PUZZLES.length);
+  if(i===pbLast) i = (i+1) % PB_PUZZLES.length;
+  pbLast = i; pbTarget = {i};
+  pb = Object.assign({}, PB_PUZZLE_START);
+  const box = document.getElementById('pbQuiz');
+  box.classList.add('on');
+  box.innerHTML = `<strong>Puzzle.</strong> ${PB_PUZZLES[i].txt} The dials have been reset to first term 1, difference 1. Work out both numbers on paper <em>before</em> you touch them.`;
+  pbDraw();
+});
+
+/* ---------------- the sequence machine ---------------- */
+const SM_START = {d:3, c:2}, SM_PUZZLE_START = {d:1, c:0};
+let sm = Object.assign({}, SM_START);
+let smTarget = null, smLast = -1;
+const SM_PUZZLES = [
+ {d:5, c:-3,  txt:"Make the <strong>1st term 2</strong> and the <strong>10th term 47</strong>."},
+ {d:4, c:20,  txt:"Make a sequence with difference 4 in which <strong>100 is the 20th term</strong>."},
+ {d:-4, c:34, txt:"Make the sequence that starts <strong>30, 26, 22, …</strong>"},
+ {d:4, c:-1,  txt:"Make the sequence whose <strong>3rd term is 11</strong> and whose <strong>8th term is 31</strong>."},
+ {d:3, c:-4,  txt:"Make the sequence whose points lie on the line <strong>y = 3x − 4</strong>."},
+ {d:6, c:-7,  txt:"Make the sequence <strong>−1, 5, 11, 17, …</strong>"},
+ {d:3, c:5,   txt:"Make a sequence with difference 3 in which <strong>50 is the 15th term</strong>."},
+ {d:-2, c:10, txt:"Make a sequence that goes <strong>down by 2</strong> each time and whose <strong>5th term is 0</strong>."}
+];
+function smDraw(){
+  const d = sm.d, c = sm.c, T = n => d*n + c;
+  const vals = [0,1,2,3,4,5,6,7,8,9,10].map(T);
+  const lo = Math.min(0, ...vals), hi = Math.max(0, ...vals);
+  const step = niceStep(hi - lo || 1);
+  const y0 = Math.floor(lo/step)*step, y1 = Math.ceil(hi/step)*step + (hi%step===0 ? step : 0);
+  const pts = [{x:0, y:c, ring:true}];
+  for(let n=1;n<=10;n++) pts.push({x:n, y:T(n), col:'var(--fr)'});
+  document.getElementById('sm-svg').outerHTML = gsvg({id:'sm', x0:0, x1:10, xs:1, y0, y1, ys:step, w:700, h:300,
+    lines:[{pts:[[0,c],[10,T(10)]], col:'var(--steel)', dash:true, wd:1.6}], pts,
+    xt:'position n', yt:'term', alt:'Terms of the sequence plotted against position'}).replace('class="qfig"','class="stage" id="sm-svg"');
+  document.getElementById('sm-dv').textContent = fmt(d);
+  document.getElementById('sm-cv').textContent = fmt(c);
+  document.getElementById('sm-d').value = d;
+  document.getElementById('sm-c').value = c;
+  document.getElementById('sm-nth').textContent = seqText(d, c);
+  document.getElementById('sm-nths').textContent = `as a function: n → ${seqText(d, c)}; points on y = ${seqText(d, c, 'x')}`;
+  document.getElementById('sm-terms').textContent = vals.slice(1).map(fmt).join(', ');
+  document.getElementById('sm-100').textContent = fmt(T(100));
+  document.getElementById('sm-100s').textContent = `${fmt(d)} × 100 ${c<0?'−':'+'} ${fmt(Math.abs(c))}`;
+
+  const pill = document.getElementById('sm-pill'), note = document.getElementById('sm-note');
+  if(smTarget){
+    const P = SM_PUZZLES[smTarget.i];
+    if(d===P.d && c===P.c){
+      smTarget = null;
+      S.puzzles = (S.puzzles||0)+1; save(); refresh();
+      const box = document.getElementById('smQuiz');
+      box.innerHTML = `<strong>That's the one: ${seqText(d,c)}.</strong> ${vals.slice(1,5).map(fmt).join(', ')}, … Puzzles solved: ${S.puzzles}.
+        <div class="qrow"><button class="btn ghost small" type="button" id="smAgain">Another one</button></div>`;
+      document.getElementById('smAgain').addEventListener('click', ()=>document.getElementById('smPuzzle').click());
+      pill.className='pill bal'; pill.textContent='Solved';
+      note.textContent = 'The difference is the gradient of the dotted line; the zero term is where it meets the term axis.';
+      return;
+    }
+    pill.className='pill up'; pill.textContent='Puzzle running';
+    note.textContent = (d===P.d) ? 'The difference is right. Now the zero term.' :
+      (c===P.c ? 'The zero term is right. Now the difference.' : 'Neither dial is right yet. Find d first: change in term ÷ change in position.');
+    return;
+  }
+  pill.className='pill go'; pill.textContent='Explore';
+  note.textContent = d===0 ? 'd = 0: every term is the same. A flat line of points.' :
+    d<0 ? 'Negative difference: the sequence falls and the points slope down. Notice the nth term puts the minus in front of the n.' :
+    'Make d negative. The points fall from left to right, and the sequence goes down. Now set d = 0: every term is the same.';
+}
+function smSolve(){
+  const d = sm.d, c = sm.c, X = Math.round(parseNum(document.getElementById('sm-x').value));
+  const out = document.getElementById('sm-work');
+  if(!isFinite(X)){ out.innerHTML = '<div class="op">Type a whole number first.</div>'; return; }
+  const L = [];
+  const seq = seqText(d, c);
+  L.push(`<div>${seq} = ${fmt(X)}</div>`);
+  if(d===0){
+    L.push(`<div>Every term is ${fmt(c)}.</div>`);
+    L.push(`<div><strong>${X===c ? 'Yes — every term is ' + fmt(X) : 'No — every term is ' + fmt(c)}.</strong></div>`);
+  } else {
+    L.push(`<div>${fmt(d)}n = ${fmt(X)} ${c<0?'+':'−'} ${fmt(Math.abs(c))} = ${fmt(X-c)}</div>`);
+    const n = (X - c)/d, whole = Number.isInteger(n);
+    L.push(`<div>n = ${fmt(X-c)} ÷ ${fmt(d)} = ${whole ? fmt(n) : fmt(n) + '…'}</div>`);
+    if(whole && n >= 1) L.push(`<div><strong>Yes: ${fmt(X)} is term number ${fmt(n)}.</strong> Check: ${fmt(d)} × ${fmt(n)} ${c<0?'−':'+'} ${fmt(Math.abs(c))} = ${fmt(X)} ✓</div>`);
+    else if(whole) L.push(`<div><strong>No: n = ${fmt(n)} is not a position</strong> (positions start at 1). ${fmt(X)} is on the line, but before the sequence starts.</div>`);
+    else {
+      const lo = Math.floor(n), hi = Math.ceil(n), a = Math.min(lo,hi), b = Math.max(lo,hi);
+      const tail = a >= 1 ? ` Term ${a} is ${fmt(d*a+c)} and term ${b} is ${fmt(d*b+c)}: the sequence jumps over ${fmt(X)}.` : '';
+      L.push(`<div><strong>No: n is not a whole number.</strong>${tail}</div>`);
+    }
+  }
+  out.innerHTML = '';
+  if(RM){ out.innerHTML = L.join(''); return; }
+  L.forEach((h,i)=>setTimeout(()=>{ out.insertAdjacentHTML('beforeend', h); }, 220*i));
+}
+function smAction(k){
+  if(k==='reset') sm = Object.assign({}, SM_START);
+  if(k==='d+') sm.d = Math.min(6, sm.d+1);
+  if(k==='d-') sm.d = Math.max(-6, sm.d-1);
+  if(k==='c+') sm.c = Math.min(40, sm.c+1);
+  if(k==='c-') sm.c = Math.max(-12, sm.c-1);
+  smDraw();
+}
+document.getElementById('sm-d').addEventListener('input', e=>{ sm.d = parseInt(e.target.value,10); smDraw(); });
+document.getElementById('sm-c').addEventListener('input', e=>{ sm.c = parseInt(e.target.value,10); smDraw(); });
+document.getElementById('smAsk').addEventListener('click', smSolve);
+document.getElementById('smPuzzle').addEventListener('click', ()=>{
+  let i = Math.floor(Math.random()*SM_PUZZLES.length);
+  if(i===smLast) i = (i+1) % SM_PUZZLES.length;
+  smLast = i; smTarget = {i};
+  sm = Object.assign({}, SM_PUZZLE_START);
+  const box = document.getElementById('smQuiz');
+  box.classList.add('on');
+  box.innerHTML = `<strong>Puzzle.</strong> ${SM_PUZZLES[i].txt} The dials have been reset to the plain sequence n (1, 2, 3, …). Find d and c on paper first; the “Solve it” box will check a term for you, but it won't set the dials.`;
+  smDraw();
+});
+
+/* ---------------- boot ---------------- */
+(async ()=>{
+  await loadState();
+  restore();
+  pbDraw();
+  smDraw();
+})();
+</script>
+
+<script>
+/* ---- hub bridge (2/2): mirror this page's progress strip into the hub ---- */
+(function(){
+  var ID='sequences', SUBJECT='maths', TITLE='Find the Rule, Reach Any Term', HKEY='hub-progress-v1';
+  function num(id){ var el=document.getElementById(id); if(!el) return 0;
+                    var m=(el.textContent||'').match(/-?\d+/); return m?parseInt(m[0],10):0; }
+  var last='';
+  function report(){
+    var row = { marks:num('s-marks'), marksTotal:30,
+                lessons:num('s-lessons'), lessonsTotal:6,
+                puzzles:num('s-puzzles'), subject:SUBJECT, title:TITLE, seen:Date.now() };
+    var sig = row.marks+'|'+row.lessons+'|'+row.puzzles;
+    if(sig===last) return; last=sig;
+    window.storage.get(HKEY).then(function(r){
+      var all={}; try{ all = r&&r.value ? JSON.parse(r.value) : {}; }catch(e){}
+      all[ID]=row;
+      return window.storage.set(HKEY, JSON.stringify(all));
+    }).catch(function(){});
+  }
+  function start(){
+    var el=document.getElementById('s-marks');
+    if(!el){ return; }
+    try{ new MutationObserver(report).observe(document.querySelector('.strip')||el,
+          {childList:true, subtree:true, characterData:true}); }catch(e){}
+    setInterval(report, 4000);
+    window.addEventListener('pagehide', report);
+    document.addEventListener('visibilitychange', function(){ if(document.hidden) report(); });
+    setTimeout(report, 900);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+</body>
+</html>

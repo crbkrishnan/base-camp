@@ -44,6 +44,8 @@ Subjects: Maths, Physics, Biology, Chemistry, English, Hindi, Computing, Olympia
 index.html              the hub — climb ladder, topic cards, paper signposts, weekly puzzle
 fdp.html                Maths     · fractions, decimals, percentages
                         (plus ratio, indices, integers, expressions, equations, placevalue, graphs)
+sequences.html          Maths     · sequences, nth term, simple functions (Unit 9; 40-problem ladder)
+transformations.html    Maths     · translation, reflection, rotation (Unit 14.3–14.5; 40-problem ladder)
 moments.html            Physics   · the turning effect
 speed.html              Physics   · speed, distance, time
 forces.html             Physics   · characteristics of forces
