@@ -206,6 +206,7 @@ footer button:hover{border-color:var(--no);color:var(--no)}
 <nav class="jump" aria-label="Sections">
   <a href="#drill">Two-minute drill</a>
   <a href="#topics">Topic pages</a>
+  <a href="#hindi-tools">Hindi tutor</a>
   <a href="#writing">English tools</a>
   <a href="#mock">Mock exam</a>
   <a href="#sheets">Practice sheets</a>
@@ -229,7 +230,33 @@ footer button:hover{border-color:var(--no);color:var(--no)}
     <p id="resume">Each finished page carries six lessons, an interactive tool, six videos with written tasks, and 15 questions worth 30 marks.</p>
   </div>
   <div class="filters" id="filters"></div>
+  <p id="hindiShortcut" hidden><a href="#hindi-tools">Hindi Saathi · Guided writing, unseen texts, matras and reading aloud ↓</a></p>
   <div class="cards" id="cards"></div>
+</section>
+
+<!-- Like Reading Detective, this is an unscored companion. -->
+<section id="hindi-tools">
+  <div class="shead"><h2>Hindi tutor</h2><p>Practise one skill at a time. Your drafts stay on this device.</p></div>
+  <div class="cards">
+    <div class="card" style="border-top-color:var(--hindi)">
+      <div class="tag"><span style="color:var(--hindi)">Hindi</span><span class="status">Writing</span></div>
+      <h3 lang="hi">हिन्दी साथी · रचनात्मक लेखन</h3>
+      <p class="blurb">Answer one question at a time to build an essay, article, email or story. Bring your own topic or pick a practice question.</p>
+      <a class="open" href="hindi-saathi.html#write" style="background:var(--hindi)">Start writing</a>
+    </div>
+    <div class="card" style="border-top-color:var(--hindi)">
+      <div class="tag"><span style="color:var(--hindi)">Hindi</span><span class="status">Reading</span></div>
+      <h3 lang="hi">अपठित गद्यांश और आलेख</h3>
+      <p class="blurb">Read a new text, make a first guess, find the line that supports it and explain the clue in your own words.</p>
+      <a class="open" href="hindi-saathi.html#read" style="background:var(--hindi)">Try an unseen text</a>
+    </div>
+    <div class="card" style="border-top-color:var(--hindi)">
+      <div class="tag"><span style="color:var(--hindi)">Hindi</span><span class="status">Fluency</span></div>
+      <h3 lang="hi">अक्षर, मात्राएँ और सस्वर पठन</h3>
+      <p class="blurb">Choose between similar words in a sentence. Revisit words you missed, then <a href="hindi-saathi.html#aloud">read aloud in short phrases</a>.</p>
+      <a class="open" href="hindi-saathi.html#sounds" style="background:var(--hindi)">Practise letters and matras</a>
+    </div>
+  </div>
 </section>
 
 <!-- ============ STORY TIPS ============ -->
@@ -724,6 +751,7 @@ function renderFilters(){
 }
 
 function renderCards(){
+  document.getElementById('hindiShortcut').hidden = S.filter!=='hindi';
   const box = document.getElementById('cards');
   box.innerHTML = '';
   const order = {ready:0, next:1, planned:2};

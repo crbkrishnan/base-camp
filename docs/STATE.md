@@ -27,6 +27,7 @@ Last updated: 22 December 2026.
 | Electromagnets and their uses | Physics | `electromagnets.html` | coil and relay benches, 40 practice problems | A–D + scheme |
 | Magnets and magnetic fields | Physics | `magnetism.html` | field plotter, two-magnet bench | A–D + scheme |
 | Reading comprehension | English | `reading.html` | evidence bench, mark machine | A–D + scheme |
+| Hindi Saathi | Hindi | `hindi-saathi.html` | Guided writing, unseen comprehension, contrast pairs and repeated reading. Unscored companion like Reading Detective. Run `node tools/test-hindi-saathi.js`. | none |
 | Hindi sentence construction | Hindi | `hindi.html` | sentence builder, marker machine | **none yet** |
 | Letters and email (पत्र और ईमेल) | Hindi | `letters.html` | letter assembler, register switcher | **none yet** |
 | Tenses and pronouns (काल और सर्वनाम) | Hindi | `tenses.html` | tense forge, pronoun switchboard | **none yet** |
