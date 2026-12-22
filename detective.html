@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Reading Detective · Base Camp</title>
+    <script>
+      /* ---------------- storage: works inside Claude and on a plain web server ---------------- */
+      (function () {
+        if (window.storage) return;
+        var mem = {},
+          ls = null;
+        try {
+          ls = window.localStorage;
+          ls.setItem('__t', '1');
+          ls.removeItem('__t');
+        } catch (e) {
+          ls = null;
+          window.sessionOnly = true;
+        }
+        window.storage = {
+          get: function (k) {
+            var v = ls ? ls.getItem(k) : k in mem ? mem[k] : null;
+            return Promise.resolve(v === null || v === undefined ? null : { key: k, value: v });
+          },
+          set: function (k, v) {
+            try {
+              ls ? ls.setItem(k, v) : (mem[k] = v);
+            } catch (e) {
+              return Promise.reject(e);
+            }
+            return Promise.resolve({ key: k, value: v });
+          },
+          delete: function (k) {
+            try {
+              ls ? ls.removeItem(k) : delete mem[k];
+            } catch (e) {
+              return Promise.reject(e);
+            }
+            return Promise.resolve({ key: k, deleted: true });
+          },
+          list: function (p) {
+            return Promise.resolve({ keys: [], prefix: p || '' });
+          },
+        };
+      })();
+    </script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --wine: #92283e;
+        --ink: #211e24;
+        --rose: #faecec;
+        --edge: #dad4ca;
+        --green: #12634f;
+      }
+      body {
+        margin: 0;
+        background: #efede7;
+        color: var(--ink);
+        font: 17px/1.55 system-ui, sans-serif;
+      }
+      main {
+        width: min(1100px, 94%);
+        margin: auto;
+        padding-bottom: 80px;
+      }
+      header,
+      nav,
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      header {
+        justify-content: space-between;
+        padding: 22px 0;
+        border-bottom: 1px solid var(--edge);
+      }
+      a,
+      em,
+      small {
+        color: var(--wine);
+      }
+      small,
+      header {
+        font: bold 12px/1.5 ui-monospace, monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0 0 16px;
+      }
+      h1 {
+        font: bold clamp(36px, 6vw, 68px) / 1 Georgia, serif;
+        letter-spacing: -0.045em;
+        margin: 28px 0 12px;
+      }
+      h2 {
+        font: bold 29px/1.18 Georgia, serif;
+        margin-top: 10px;
+      }
+      h3 {
+        font-size: 19px;
+        line-height: 1.35;
+        margin-top: 14px;
+      }
+      nav {
+        margin: 22px 0;
+      }
+      button,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+        border: 1px solid #bcb6af;
+        border-radius: 9px;
+        background: white;
+        padding: 11px 15px;
+        max-width: 100%;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      button:hover,
+      summary:hover {
+        background: var(--rose);
+        color: var(--wine);
+      }
+      button.primary,
+      button[aria-pressed='true'] {
+        background: var(--wine);
+        color: white;
+        border-color: var(--wine);
+      }
+      button.primary:hover {
+        background: #67192c;
+      }
+      :focus-visible {
+        outline: 3px solid #076b84;
+        outline-offset: 3px;
+      }
+      textarea {
+        width: 100%;
+        min-height: 98px;
+        display: block;
+        margin: 7px 0 16px;
+        resize: vertical;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1.05fr;
+        gap: 20px;
+        align-items: start;
+      }
+      .card {
+        background: white;
+        border: 1px solid var(--edge);
+        border-radius: 16px;
+        padding: clamp(17px, 3vw, 32px);
+        overflow-wrap: anywhere;
+      }
+      article {
+        border-top: 5px solid var(--wine) !important;
+      }
+      article p {
+        font: 20px/1.55 Georgia, serif;
+        padding-left: 26px;
+        position: relative;
+      }
+      article b {
+        position: absolute;
+        left: 0;
+        top: 6px;
+        color: var(--wine);
+        font: 13px monospace;
+      }
+      article select {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+      .choice {
+        display: block;
+        width: 100%;
+        text-align: left;
+        margin: 10px 0;
+        font-weight: 500;
+        font-size: 16px;
+      }
+      .note,
+      .good {
+        background: var(--rose);
+        padding: 14px;
+        border-radius: 10px;
+        margin: 15px 0;
+      }
+      .good {
+        background: #e4f3ec;
+        color: var(--green);
+      }
+      details {
+        margin: 12px 0;
+        border-top: 1px solid var(--edge);
+        padding-top: 12px;
+      }
+      summary {
+        padding: 5px 0;
+      }
+      progress {
+        width: 100%;
+        height: 10px;
+        accent-color: var(--wine);
+      }
+      footer {
+        margin-top: 24px;
+        font-size: 14px;
+        color: #56515a;
+      }
+      footer button {
+        margin-left: auto;
+      }
+      #warning {
+        color: var(--wine);
+      }
+      @media (max-width: 760px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        nav button {
+          flex: 1;
+          padding: 10px 6px;
+          font-size: 14px;
+        }
+        article p {
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header><a href="index.html">← Base Camp</a> English / Grade 7</header>
+      <h1>Reading <em>Detective</em></h1>
+      <p>What does the writer leave unsaid? Find a clue and make your case.</p>
+      <nav aria-label="Practice modes"></nav>
+      <div class="grid">
+        <article class="card"></article>
+        <section class="card" tabindex="-1" aria-label="Activity"></section>
+      </div>
+      <footer class="row">
+        <a href="reading.html">Between the Lines lessons</a><span id="status" role="status"></span
+        ><button id="reset">Clear practice</button>
+      </footer>
+    </main>
+    <script>
+      'use strict';
+      const skills = [
+        'Literal meaning',
+        'Vocabulary in context',
+        'Question interpretation',
+        'Inference',
+        'Selecting evidence',
+        'Writer’s choices',
+        'Testing assumptions',
+        'Written explanation',
+      ];
+      // Options stay in display order. Each item ends with the correct index and a reason.
+      const cases = [
+        {
+          title: 'The last crossing',
+          kind: 'Fiction · a journey',
+          lines: [
+            'At the jetty, Tara bought a single ticket for the last ferry. For eleven years she had crossed the river to school and back. Tomorrow the new bridge would open.',
+            '“Eight whole minutes saved,” she told the boatman brightly. She had timed the bus ride herself. He nodded and went on coiling a rope.',
+            'Usually she raced her friends to the front. Today she lingered by the gate, tracing the flaking blue letters of the boat’s name with one finger.',
+            'Halfway across, she held her phone out over the side. “A photograph?” asked the boatman. Tara shook her head. “Could you ring the bell again?”',
+            'That evening, above the new bus timetable on her desk, she wrote a reminder in red ink. Back up the recording.',
+          ],
+          items: [
+            [
+              'What opens tomorrow?',
+              ['A new ferry route', 'A bridge', 'A school'],
+              1,
+              'The first paragraph names the bridge.',
+            ],
+            [
+              'What does “lingered” mean here?',
+              ['Stayed longer than usual', 'Lost her balance', 'Hurried past'],
+              0,
+              'Contrast today with how she usually raced ahead.',
+            ],
+            [
+              'If asked to explain how Tara’s behaviour changes, what must you do?',
+              [
+                'List everything she touches',
+                'Describe the new route',
+                'Compare her usual actions with today’s and explain the difference',
+              ],
+              2,
+              'A change needs a before and an after.',
+            ],
+            [
+              'Why does Tara most likely want the bell rung again?',
+              ['To warn other boats', 'To keep a sound she will miss', 'To tell her friends to hurry'],
+              1,
+              'The phone and the reminder link the sound to a lasting memory.',
+            ],
+            [
+              'Which detail best shows that Tara values what she captured?',
+              ['She timed the bus ride', 'The boatman nodded', 'She wrote a reminder in red to back it up'],
+              2,
+              'She makes a special effort to keep it safe.',
+            ],
+            [
+              'What does the short final sentence do?',
+              [
+                'Makes her private priority stand out',
+                'Describes how the bridge works',
+                'Shows the boatman giving orders',
+              ],
+              0,
+              'The abrupt reminder gives the recording the final emphasis.',
+            ],
+            [
+              'What can we safely conclude?',
+              [
+                'The ferry will be destroyed',
+                'Tara has mixed feelings about the change',
+                'Tara dislikes all bus journeys',
+              ],
+              1,
+              'She praises the time saved yet takes care to preserve a memory.',
+            ],
+          ],
+          write: 'How does the writer show that this crossing matters to Tara?',
+          model:
+            'Tara “lingered” by the gate. Unlike her usual rush, this slow movement suggests she wants to stretch out a journey she will miss.',
+          question: 'Does Tara’s bright voice tell the whole story about how she feels?',
+          choices: [
+            'Yes, she only cares about the time saved.',
+            'No, she may feel excited and sad at once.',
+            'No, she is terrified of the bridge.',
+          ],
+          responses: [
+            'What would saving eight minutes explain? Would it explain recording the bell too?',
+            'Which action could you use to show the feeling she leaves unsaid?',
+            'Can you point to a sign of fear? Could another feeling explain why she wants the sound?',
+          ],
+          feedback: [
+            'This tells us why the bridge appeals to Tara. Which request suggests she will miss the ferry?',
+            'Whose action is this? Find something Tara herself asks for.',
+          ],
+          clues: [
+            '“Eight whole minutes saved”',
+            '“went on coiling a rope”',
+            '“Could you ring the bell again?”',
+          ],
+          best: 2,
+          hints: [
+            'What would she lose by taking the bus?',
+            'Read the last two paragraphs together.',
+            'Why ask for the bell instead of a photograph?',
+            'What does “again” let her capture on her phone?',
+          ],
+          example:
+            'Tara welcomes a quicker trip but seems reluctant to lose the ferry. Asking for the bell “again” lets her record a familiar sound, suggesting she wants to keep part of the journey.',
+          starters: [
+            'Where does Tara wait before boarding?',
+            'What might Tara miss about the journey?',
+            'Why does Tara want another ring of the bell?',
+            'What does “lingered” add that “stood” would lose?',
+            'Could Tara welcome the bridge and still miss the ferry? Which clues support both feelings?',
+          ],
+        },
+        {
+          title: 'A quieter lunch',
+          kind: 'Non-fiction · school report',
+          lines: [
+            'Last term the school council tested a quiet lunch room. On Wednesdays, pupils could take their lunches to the library courtyard. The usual games and music continued in the main hall.',
+            'In the first week, six pupils came. By week four, all twenty seats were taken. The council’s newsletter announced that the trial was “a roaring success”.',
+            'There was a catch. In week three, the canteen had moved its popular fruit stall beside the courtyard. The council had counted occupied seats but had asked nobody why they sat there.',
+            '“I like hearing my friends without shouting,” said one pupil. Another shrugged. “It’s the shortest queue for mangoes.”',
+            'The council has extended the trial for a month. This time the stall will return to the hall, and pupils in both spaces will be invited to explain their choices.',
+          ],
+          items: [
+            [
+              'Where was the quiet lunch held?',
+              ['The main hall', 'The canteen', 'The library courtyard'],
+              2,
+              'The first paragraph gives the location.',
+            ],
+            [
+              'What does “a catch” mean here?',
+              ['A hidden complication', 'A new game', 'An empty seat'],
+              0,
+              'The stall makes the attendance figures harder to interpret.',
+            ],
+            [
+              '“Support your view with evidence” asks you to…',
+              ['Copy a paragraph', 'Give a view and show how a detail supports it', 'Count the speakers'],
+              1,
+              'Your reader needs the link between a claim and a clue.',
+            ],
+            [
+              'Why will the stall move back?',
+              [
+                'To see whether quiet still attracts pupils',
+                'To stop selling fruit',
+                'To make the queue longer',
+              ],
+              0,
+              'Moving it removes one competing reason for visiting.',
+            ],
+            [
+              'Which detail most directly supports a benefit of quiet?',
+              [
+                'All seats were taken',
+                'The trial was extended',
+                'A pupil could hear friends without shouting',
+              ],
+              2,
+              'Only the pupil describes how the quieter space helped.',
+            ],
+            [
+              'Why place the two pupil comments together?',
+              [
+                'To show both dislike lunch',
+                'To contrast two motives for the same action',
+                'To prove the whole school agrees',
+              ],
+              1,
+              'One mentions conversation and the other mentions fruit.',
+            ],
+            [
+              'Which claim goes beyond the evidence?',
+              ['Some pupils like the quieter space', 'The seats filled up', 'Everyone came for the quiet'],
+              2,
+              'One pupil specifically mentions the mango queue.',
+            ],
+          ],
+          write: 'How does the writer make us question the newsletter’s claim?',
+          model:
+            'The phrase “a catch” signals a problem. “Catch” makes us pause before trusting the full seats because the fruit stall could also explain them.',
+          question: 'Do the full seats prove that the pupils wanted quiet?',
+          choices: [
+            'Yes, full seats prove the idea worked.',
+            'No, nobody cared about quiet.',
+            'The seats show popularity but cannot tell us why.',
+          ],
+          responses: [
+            'What else changed before the seats filled?',
+            'How does the first pupil’s comment challenge “nobody”?',
+            'Which words show a second reason for choosing the courtyard?',
+          ],
+          feedback: [
+            '',
+            'Full seats show how many people came. What did a pupil say about why?',
+            'This is the council’s decision. Which pupil gives a reason unrelated to noise?',
+          ],
+          clues: ['“shortest queue for mangoes”', '“all twenty seats were taken”', '“extended the trial”'],
+          best: 0,
+          hints: [
+            'What is the difference between counting and asking?',
+            'Look at the change in week three.',
+            'Compare the two pupil comments.',
+            'Would someone wanting mangoes sit there even if it were noisy?',
+          ],
+          example:
+            'Full seats show demand, but the “shortest queue for mangoes” gives a different motive. “Shortest” suggests convenience could attract pupils even if they did not mind noise.',
+          starters: [
+            'When did the fruit stall move?',
+            'What might the council have overlooked?',
+            'Why move the stall back to the hall?',
+            'Why is “roaring” an amusing choice for a quiet lunch?',
+            'Could the room be a success for more than one reason? What evidence supports each?',
+          ],
+        },
+      ];
+      const modes = ['Diagnostic', 'Socratic tutor', 'Question setter'];
+      const tasks = [
+        ['Find a fact', 'Ask for a detail someone can point to directly.'],
+        ['Read between the lines', 'Ask what the passage suggests without saying it.'],
+        ['Explore a motive', 'Ask why someone acted as they did.'],
+        ['Study the language', 'Pick a word or phrase. Ask how it affects the reader.'],
+        ['Test another view', 'Ask for two possible explanations and evidence for each.'],
+      ];
+      const checks = [
+        'I answered the question directly.',
+        'I quoted a short clue.',
+        'I explained how a word supports my idea.',
+      ];
+      const key = 'reading-detective-v1';
+      const $ = (s) => document.querySelector(s);
+      const esc = (v) =>
+        String(v ?? '')
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '&lt;')
+          .replaceAll('>', '&gt;');
+      const btn = (id, label, style = 'primary') =>
+        `<button type="button" data-action="${id}" class="${style}">${esc(label)}</button>`;
+      const field = (name, label, value) =>
+        `<label>${label}<textarea maxlength="900" data-field="${name}">${esc(value)}</textarea></label>`;
+      const options = (list, action) => list.map((v, i) => btn(action + i, v, 'choice')).join('');
+      const row = (...items) => '<div class="row">' + items.join('') + '</div>';
+      const note = (s, ok = false) => `<div class="${ok ? 'good' : 'note'}">${s}</div>`;
+      const meter = (i, n) =>
+        `<small>Step ${i} of ${n}</small><progress aria-label="Step" value="${i}" max="${n}"></progress>`;
+      function fresh() {
+        return {
+          answers: [],
+          draft: '',
+          review: false,
+          marks: [],
+          finished: false,
+          tutor: { hints: 0, tries: [], text: '', stage: 0 },
+          setter: { i: 0, entries: tasks.map(() => ({ q: '', answer: '', quote: '', review: false })) },
+        };
+      }
+      let state = { mode: 0, which: 0, records: cases.map(fresh) };
+      let saves = Promise.resolve();
+      function save() {
+        const data = JSON.stringify(state);
+        saves = saves
+          .then(() => window.storage.set(key, data))
+          .then(() => {
+            $('#status').textContent = window.sessionOnly ? 'For this session only' : 'Saved in this browser';
+          })
+          .catch(() => ($('#status').textContent = 'Could not save. Keep this tab open.'));
+      }
+      const record = () => state.records[state.which];
+      const current = () => cases[state.which];
+      function render(focus = true) {
+        const r = record(),
+          c = current();
+        $('nav').innerHTML = modes
+          .map((m, i) => `<button aria-pressed="${state.mode === i}" data-action="mode${i}">${m}</button>`)
+          .join('');
+        $('article').innerHTML = `<label>Passage<select id="passage">${cases
+          .map((x, i) => `<option value="${i}" ${i === state.which ? 'selected' : ''}>${x.title}</option>`)
+          .join('')}</select></label>
+ <small>${c.kind}</small><h2>${c.title}</h2>${c.lines
+          .map((line, i) => `<p><b>${i + 1}</b>${line}</p>`)
+          .join('')}`;
+        const view = [diagnostic, tutor, setter][state.mode];
+        $('section').innerHTML = view(c, r) + '<div role="alert" id="warning"></div>';
+        if (focus) $('section').focus();
+      }
+      function checklist(marks) {
+        return checks
+          .map(
+            (s, i) =>
+              `<label><input type="checkbox" data-check="${i}" ${marks[i] ? 'checked' : ''}> ${s}</label>`
+          )
+          .join('');
+      }
+      function diagnostic(c, r) {
+        const i = r.answers.length;
+        if (r.finished) {
+          const results = c.items.map(([q, opts, k, why], j) => {
+            const ok = r.answers[j] === k;
+            return `<details><summary>${ok ? '✓' : 'Revisit'} · ${skills[j]}</summary>${q}<p>Your answer — ${
+              opts[r.answers[j]]
+            }</p>${ok ? '' : '<b>' + opts[k] + '</b> '}${why}</details>`;
+          });
+          const count = c.items.filter((x, j) => x[2] === r.answers[j]).length;
+          const next = c.items.findIndex((x, j) => x[2] !== r.answers[j]);
+          return `<small>Diagnostic · ${c.title}</small><h2>${count} of 7 choices correct</h2>
+ <p>Open a skill to review it. One question per skill gives a first impression.</p>
+ ${results.join('')}<details><summary>Self-check · Written explanation (${
+            r.marks.filter(Boolean).length
+          }/3)</summary>${esc(r.draft)}${note(c.model)}${checks
+            .map((s, j) => (r.marks[j] ? '✓ ' : 'Practise · ') + s)
+            .join('<br>')}</details>
+ ${note(
+   next < 0
+     ? 'Try setting a question that has two defensible answers.'
+     : 'Next, practise ' + skills[next].toLowerCase() + '. ' + c.items[next][3]
+ )}
+ ${row(btn('mode1', 'Try the tutor'), btn('other', 'Other passage', ''), btn('retry', 'Retake', ''))}`;
+        }
+        if (i < c.items.length) {
+          const [q, list] = c.items[i];
+          return `<small>Diagnostic · ${skills[i]}</small><h2>Work on your own</h2>
+ ${
+   i === 0
+     ? '<p>Try seven choices and one written answer before using the tutor. You can change choices until you review your writing.</p>'
+     : ''
+ }
+ ${meter(i + 1, 8)}<h3>${q}</h3>${options(list, 'pick')}${i ? btn('back', '← Previous', '') : ''}`;
+        }
+        return (
+          meter(8, 8) +
+          '<h2>' +
+          c.write +
+          '</h2>' +
+          (r.review
+            ? '<b>Your answer</b><p>' +
+              esc(r.draft) +
+              '</p>' +
+              note('<b>One possible answer</b><br>' + c.model) +
+              '<p>Tick what you did in your own answer.</p>' +
+              checklist(r.marks) +
+              btn('finish', 'See my skill profile')
+            : field('draft', 'Write one or two sentences in your own words.', r.draft) +
+              row(btn('review', 'Check my writing'), btn('back', '← Previous', '')))
+        );
+      }
+      function tutor(c, r) {
+        const t = r.tutor;
+        const head = '<small>Socratic tutor · Guided practice</small><h2>' + c.question + '</h2>';
+        const history =
+          t.view === undefined
+            ? ''
+            : note('Your first thought — ' + c.choices[t.view] + '<br><b>' + c.responses[t.view] + '</b>');
+        if (!t.stage)
+          return (
+            head +
+            '<p>Start with your best guess. We’ll test it against the passage.</p>' +
+            options(c.choices, 'view')
+          );
+        if (t.stage === 1)
+          return (
+            head +
+            history +
+            '<h3>Which clue best challenges the simplest explanation?</h3>' +
+            options(c.clues, 'clue') +
+            (t.tries.length
+              ? note('You picked “' + c.clues[t.tries.at(-1)] + '”. ' + c.feedback[t.tries.at(-1)])
+              : '') +
+            btn('rethink', 'Change my first thought', '')
+          );
+        const prompt = head + history + note('Clue · ' + c.clues[c.best], true);
+        if (t.stage === 2)
+          return (
+            prompt +
+            '<h3>Quote → Zoom → So what</h3>' +
+            field('text', 'Which word matters? What does it suggest? Revise your first thought.', t.text) +
+            row(
+              btn('compare', 'Compare my reasoning'),
+              t.hints < c.hints.length ? btn('hint', 'Another clue (' + t.hints + '/4)', '') : ''
+            ) +
+            c.hints
+              .slice(0, t.hints)
+              .map((h, i) => note(i + 1 + '. ' + h))
+              .join('')
+          );
+        const zoom = c === cases[0] ? /\b(bell|again|ring)\b/i : /\b(shortest|queue|mangoes)\b/i;
+        const followup = !zoom.test(t.text)
+          ? 'Which word from your clue could you weave into your answer?'
+          : !/suggest|because|impli|show|mean|indicat|reveal|since|might|could|so |seem/i.test(t.text)
+          ? 'Try adding “This suggests…” to explain how your clue supports your idea.'
+          : 'How does your conclusion compare with your first thought? Which detail changed or confirmed it?';
+        return (
+          prompt +
+          '<b>Your reasoning</b><p>' +
+          esc(t.text) +
+          '</p>' +
+          note(followup) +
+          note('<b>One possible explanation</b><br>' + c.example, true) +
+          '<p>Did you link a word to an idea? Other interpretations can work if you can point to evidence.</p>' +
+          '<p>Clue attempts · ' +
+          t.tries.length +
+          ' &nbsp; Hints used · ' +
+          t.hints +
+          '</p>' +
+          row(
+            btn('revise', 'Improve my answer'),
+            btn('mode2', 'Set questions', ''),
+            btn('restart', 'Start over', '')
+          )
+        );
+      }
+      function advice(c, e, i) {
+        const q = e.q.trim().toLowerCase();
+        const tips = [];
+        if (!q.endsWith('?')) tips.push('End your question with a question mark.');
+        if (
+          /^(is|are|was|were|did|do|does|can|could|would)\b/.test(q) &&
+          !/(why|how|explain|evidence|which)/.test(q)
+        )
+          tips.push('Go beyond yes or no. Ask the reader to explain why.');
+        const cues = [
+          /who|where|what|which|when|how many/,
+          /suggest|imply|might|infer|feel|think|tell|clue/,
+          /why|reason|motivat|purpose/,
+          /word|phrase|effect|language|writer|author|use/,
+          /another|else|both|two|different|alternative|other|compare/,
+        ];
+        if (!cues[i].test(q)) tips.push(tasks[i][1]);
+        if (
+          i > 0 &&
+          !/because|suggest|show|since|imply|implies|indicat|means|therefore|so |as /.test(
+            e.answer.toLowerCase()
+          )
+        )
+          tips.push('Check that your answer explains the link to the clue.');
+        return (
+          note(
+            '<b>Wording check</b><br>' +
+              (tips.length
+                ? tips.join('<br>')
+                : 'Compare your question with the example. Would the reader need your chosen clue?') +
+              '<br><br>Example · ' +
+              c.starters[i]
+          ) +
+          '<p>These prompts check wording only. Check for yourself that the passage supports your answer.</p>'
+        );
+      }
+      function setter(c, r) {
+        const s = r.setter,
+          i = s.i;
+        if (i === tasks.length)
+          return (
+            '<small>Question setter</small><h2>Your five questions</h2><p>Try answering without opening the answer keys.</p>' +
+            s.entries
+              .map(
+                (e, j) =>
+                  `<h3>${j + 1}. ${esc(e.q)}</h3><details><summary>Answer key · ${tasks[j][0]}</summary>${esc(
+                    e.answer
+                  )}<p>“${esc(e.quote)}”</p></details>${btn('edit' + j, 'Edit', '')}`
+              )
+              .join('') +
+            '<hr>' +
+            btn('other', 'Try the other passage')
+          );
+        const e = s.entries[i];
+        return (
+          '<small>Question setter</small><h2>' +
+          tasks[i][0] +
+          '</h2>' +
+          meter(i + 1, 5) +
+          '<p>' +
+          tasks[i][1] +
+          '</p>' +
+          field('q', 'Your question', e.q) +
+          field('quote', 'Copy a short clue exactly from the passage, without quotation marks.', e.quote) +
+          field('answer', 'Your answer key', e.answer) +
+          (e.review
+            ? advice(c, e, i) + btn('keep', i === 4 ? 'View my question set' : 'Keep and continue')
+            : btn('check', 'Check my question')) +
+          (i ? btn('edit' + (i - 1), '← Previous', '') : '')
+        );
+      }
+      function respond(action) {
+        const r = record(),
+          c = current(),
+          t = r.tutor,
+          s = r.setter,
+          e = s.entries[s.i];
+        const n = Number(action.slice(-1));
+        const warn = (msg) => ($('#warning').textContent = msg);
+        const norm = (v) => v.trim().toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, ' ');
+        if (action.startsWith('mode')) state.mode = n;
+        else if (action.startsWith('pick')) r.answers.push(n);
+        else if (action === 'back') r.answers.pop();
+        else if (action === 'review') {
+          if (!r.draft.trim()) return warn('Write your idea first.');
+          r.review = true;
+        } else if (action === 'finish') r.finished = true;
+        else if (action === 'retry') {
+          if (!confirm('Replace this passage’s diagnostic? Tutor and question work will stay.')) return;
+          state.records[state.which] = { ...fresh(), tutor: t, setter: s };
+        } else if (action === 'other') state.which = 1 - state.which;
+        else if (action.startsWith('view')) {
+          t.view = n;
+          t.stage = 1;
+        } else if (action === 'rethink') t.stage = 0;
+        else if (action.startsWith('clue')) {
+          t.tries.push(n);
+          if (n === c.best) t.stage = 2;
+        } else if (action === 'hint') t.hints++;
+        else if (action === 'compare') {
+          if (!t.text.trim()) return warn('Explain the clue in your own words first.');
+          t.stage = 3;
+        } else if (action === 'revise') t.stage = 2;
+        else if (action === 'restart') {
+          if (!confirm('Clear this tutor attempt?')) return;
+          r.tutor = fresh().tutor;
+        } else if (action.startsWith('edit')) s.i = n;
+        else if (action === 'check') {
+          if (e.q.trim().split(/\s+/).length < 3 || !e.answer.trim())
+            return warn('Write a full question and its answer first.');
+          if (!/[a-z]/i.test(e.quote) || !c.lines.some((l) => norm(l).includes(norm(e.quote))))
+            return warn('Find the exact words in one paragraph. Try copying them.');
+          if (s.entries.some((x) => x !== e && norm(x.q) === norm(e.q)))
+            return warn('You already asked this. Try a different angle.');
+          e.review = true;
+        } else if (action === 'keep' && e.review) {
+          s.i = s.entries.findIndex((x, j) => j > s.i && !x.review);
+          if (s.i === -1) s.i = s.entries.findIndex((x) => !x.review);
+          if (s.i === -1) s.i = tasks.length;
+        }
+        save();
+        render();
+      }
+      document.addEventListener('click', (ev) => {
+        const action = ev.target.dataset.action;
+        if (action) respond(action);
+      });
+      document.addEventListener('input', (ev) => {
+        const el = ev.target,
+          name = el.dataset.field,
+          r = record();
+        if (!name) return;
+        if (name === 'draft') r.draft = el.value;
+        else if (name === 'text') r.tutor.text = el.value;
+        else {
+          const e = r.setter.entries[r.setter.i];
+          e[name] = el.value;
+          if (e.review) {
+            e.review = false;
+            const pos = el.selectionStart;
+            render(false);
+            const replacement = $('[data-field=' + name + ']');
+            replacement.focus();
+            replacement.setSelectionRange(pos, pos);
+          }
+        }
+        save();
+      });
+      document.addEventListener('change', (ev) => {
+        const el = ev.target;
+        if (el.id === 'passage') {
+          state.which = Number(el.value);
+          render(false);
+          $('#passage').focus();
+        } else if (el.dataset.check !== undefined) record().marks[el.dataset.check] = el.checked;
+        else return;
+        save();
+      });
+      $('#reset').onclick = () => {
+        if (!confirm('Clear both passages, including all your questions and answers?')) return;
+        state = { mode: 0, which: 0, records: cases.map(fresh) };
+        save();
+        render();
+      };
+      (async () => {
+        try {
+          const data = JSON.parse((await window.storage.get(key))?.value || 'null');
+          if (data?.records?.length === cases.length && data.records[data.which] && modes[data.mode])
+            state = data;
+        } catch {}
+        if (window.sessionOnly) $('#status').textContent = 'For this session only';
+        render(false);
+      })();
+    </script>
+  </body>
+</html>
