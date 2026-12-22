@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Hindi Saathi · हिन्दी साथी · Base Camp</title>
+    <script>
+      /* ---------------- storage: works inside Claude and on a plain web server ---------------- */
+      (function () {
+        if (window.storage) return;
+        var mem = {},
+          ls = null;
+        try {
+          ls = window.localStorage;
+          ls.setItem('__t', '1');
+          ls.removeItem('__t');
+        } catch (e) {
+          ls = null;
+          window.sessionOnly = true;
+        }
+        window.storage = {
+          get: function (k) {
+            var v = ls ? ls.getItem(k) : k in mem ? mem[k] : null;
+            return Promise.resolve(v === null || v === undefined ? null : { key: k, value: v });
+          },
+          set: function (k, v) {
+            try {
+              ls ? ls.setItem(k, v) : (mem[k] = v);
+            } catch (e) {
+              return Promise.reject(e);
+            }
+            return Promise.resolve({ key: k, value: v });
+          },
+          delete: function (k) {
+            try {
+              ls ? ls.removeItem(k) : delete mem[k];
+            } catch (e) {
+              return Promise.reject(e);
+            }
+            return Promise.resolve({ key: k, deleted: true });
+          },
+          list: function (p) {
+            return Promise.resolve({ keys: [], prefix: p || '' });
+          },
+        };
+      })();
+    </script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --wine: #3848a1;
+        --ink: #211e24;
+        --rose: #edf0ff;
+        --edge: #dad4ca;
+        --green: #12634f;
+      }
+      body {
+        margin: 0;
+        background: #efede7;
+        color: var(--ink);
+        font: 17px/1.55 system-ui, sans-serif;
+      }
+      main {
+        width: min(1100px, 94%);
+        margin: auto;
+        padding-bottom: 80px;
+      }
+      header,
+      nav,
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      header {
+        justify-content: space-between;
+        padding: 22px 0;
+        border-bottom: 1px solid var(--edge);
+      }
+      a,
+      em,
+      small {
+        color: var(--wine);
+      }
+      small,
+      header {
+        font: bold 12px/1.5 ui-monospace, monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0 0 16px;
+      }
+      h1 {
+        font: bold clamp(36px, 6vw, 68px) / 1 Georgia, serif;
+        letter-spacing: -0.045em;
+        margin: 28px 0 12px;
+      }
+      h2 {
+        font: bold 29px/1.18 Georgia, serif;
+        margin-top: 10px;
+      }
+      h3 {
+        font-size: 19px;
+        line-height: 1.35;
+        margin-top: 14px;
+      }
+      nav {
+        margin: 22px 0;
+      }
+      button,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+        border: 1px solid #bcb6af;
+        border-radius: 9px;
+        background: white;
+        padding: 11px 15px;
+        max-width: 100%;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      button:hover,
+      summary:hover {
+        background: var(--rose);
+        color: var(--wine);
+      }
+      button.primary,
+      button[aria-pressed='true'] {
+        background: var(--wine);
+        color: white;
+        border-color: var(--wine);
+      }
+      button.primary:hover {
+        background: #273576;
+      }
+      :focus-visible {
+        outline: 3px solid #076b84;
+        outline-offset: 3px;
+      }
+      textarea {
+        width: 100%;
+        min-height: 98px;
+        display: block;
+        margin: 7px 0 16px;
+        resize: vertical;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1.05fr;
+        gap: 20px;
+        align-items: start;
+      }
+      .card {
+        background: white;
+        border: 1px solid var(--edge);
+        border-radius: 16px;
+        padding: clamp(17px, 3vw, 32px);
+        overflow-wrap: anywhere;
+      }
+      article {
+        border-top: 5px solid var(--wine) !important;
+      }
+      article p {
+        font: 20px/1.55 Georgia, serif;
+        padding-left: 26px;
+        position: relative;
+      }
+      article b {
+        position: absolute;
+        left: 0;
+        top: 6px;
+        color: var(--wine);
+        font: 13px monospace;
+      }
+      article select {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+      .choice {
+        display: block;
+        width: 100%;
+        text-align: left;
+        margin: 10px 0;
+        font-weight: 500;
+        font-size: 16px;
+      }
+      .note,
+      .good {
+        background: var(--rose);
+        padding: 14px;
+        border-radius: 10px;
+        margin: 15px 0;
+      }
+      .good {
+        background: #e4f3ec;
+        color: var(--green);
+      }
+      details {
+        margin: 12px 0;
+        border-top: 1px solid var(--edge);
+        padding-top: 12px;
+      }
+      summary {
+        padding: 5px 0;
+      }
+      progress {
+        width: 100%;
+        height: 10px;
+        accent-color: var(--wine);
+      }
+      footer {
+        margin-top: 24px;
+        font-size: 14px;
+        color: #56515a;
+      }
+      footer button {
+        margin-left: auto;
+      }
+      #warning {
+        color: var(--wine);
+      }
+      @media (max-width: 760px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        nav button {
+          flex: 1;
+          padding: 10px 6px;
+          font-size: 14px;
+        }
+        article p {
+          font-size: 18px;
+        }
+      }
+      body {font:18px/1.65 "Noto Sans Devanagari","Kohinoor Devanagari",system-ui,sans-serif}
+      h1,h2,h3,article p {font-family:inherit;line-height:1.45;letter-spacing:normal}
+      header,small {letter-spacing:normal;font:600 14px/1.6 system-ui,sans-serif}
+      h1 {font-size:clamp(36px,5vw,56px);margin:18px 0 0}
+      h2 {font-size:26px}
+      button,select,label,summary,.choice {font-size:17px}
+      button,select {padding:9px 13px}
+      nav button {flex:1;min-width:130px}
+      nav span {display:block;font:13px system-ui;margin-top:3px}
+      textarea,.draft {font-size:21px;line-height:1.8}
+      .draft {white-space:pre-wrap;min-height:150px;padding:18px 0;border-block:1px dashed var(--edge)}
+      .hint {color:#56515a;font-size:16px}
+      .big {font-size:clamp(24px,3vw,32px);line-height:1.8;margin:16px 0}
+      .tiles button {font-size:26px;min-width:64px}
+      .wrong {border-color:#943329;color:#862824;background:#fff1ec}
+      .right {border-color:#12634f;color:#12634f;background:#e4f3ec}
+      .piece {background:#f1f2fc;border-radius:6px;padding:3px 6px;display:inline-block;margin:4px 0}
+      .route {display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+      .route button {font-size:15px;padding:5px 10px}
+      .keys {display:flex;gap:4px;flex-wrap:wrap;margin:5px 0}
+      .keys button {font-size:21px;min-width:40px;padding:6px}
+      .grid>* {min-width:0}
+      .row select {flex:1;min-width:0}
+      .card+.card {margin:0}
+      #notice {color:#82331b}
+      .line {padding:10px;border-radius:8px}
+      .line.active {background:var(--rose)}
+      .line button {font-size:14px;padding:4px 8px}
+      @media print {
+        header,nav,footer,h1,#intro,.noPrint,#notice,#warning,.route,.grid>*:not(.printable){display:none}
+        .grid {display:block}
+        .printable {border:none}
+        .draft {border:0}
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header><a href="index.html#topics">← Base Camp</a><span>Grade 7 · Hindi</span><span id="saved"></span></header>
+      <h1>हिन्दी <em>साथी</em></h1>
+      <p id="intro">पहले बोलो। फिर लिखो। अटको तो एक छोटा संकेत लो।</p>
+      <nav aria-label="अभ्यास चुनो"></nav>
+      <div id="warning" role="status"></div>
+      <div id="notice" role="status"></div>
+      <section id="work" tabindex="-1"></section>
+      <footer>
+        <p>यहाँ अभ्यास के अंक Base Camp में नहीं जुड़ते। अपने असली ई-मेल पते की जगह काल्पनिक पता लिखो।</p>
+        <div class="row"><a href="hindi.html">वाक्य</a><a href="wordbank.html">शब्द और वर्तनी</a><a href="essay.html">निबंध</a><a href="letters.html">पत्र और ई-मेल</a><a href="tenses.html">काल</a>
+        <button data-do="reset">इस साथी का अभ्यास मिटाओ</button></div>
+      </footer>
+    </main>
+    <script>
+    'use strict';
+    const modes = {
+      write:['रचनात्मक लेखन','Writing tutor'], read:['अपठित बोध','Unseen texts'],
+      sounds:['अक्षर और मात्राएँ','Word practice'], aloud:['सस्वर पठन','Read aloud']
+    };
+    // Each step gives the learner a question, a smaller prompt and an optional stem.
+    const essay = [
+      ['शीर्षक','तुम्हारी बात का छोटा-सा नाम क्या हो सकता है?','सवाल के मुख्य शब्द चुनो। शीर्षक अंत में भी सुधार सकती हो।',''],
+      ['भूमिका','तुमने ऐसा क्या देखा जिससे यह विषय तुम्हारे लिए ज़रूरी बना?','किसी एक दिन या जगह से शुरू करो। वहाँ क्या हुआ था?','एक दिन मैंने देखा कि'],
+      ['विचार','उस घटना से तुम्हें क्या समझ आया और क्यों?','कौन सहमत नहीं होगा? उसे एक कारण देकर समझाओ।','मेरे विचार में'],
+      ['उदाहरण','किसी एक व्यक्ति के साथ क्या बदला?','पहले क्या होता था और बाद में क्या हुआ? दोनों को जोड़ो।','उदाहरण के लिए,'],
+      ['निष्कर्ष','तुम खुद अगली बार क्या करोगी?','भूमिका की घटना पर लौटो। उसे बदलने के लिए एक छोटा कदम चुनो।','अब मैं']
+    ];
+    const article = [
+      ['शीर्षक','कौन-सा छोटा शीर्षक पाठक को रुकने पर मजबूर करेगा?','अपने विषय की एक चीज़ और उससे जुड़ा सवाल सोचो।','क्या'],
+      ['लेखक','लेख किसने लिखा है?','एक काल्पनिक नाम और कक्षा लिखो।','लेखिका —'],
+      ['आरंभ','पाठक को कौन-सा दृश्य या सवाल अपने स्कूल की याद दिलाएगा?','पाठक से सीधे बात करो। एक जगह या समय जोड़ो।','क्या आपने कभी'],
+      ['कारण','समस्या किसे प्रभावित करती है और कैसे?','कोई देखी हुई बात लिखो। आँकड़ा मालूम नहीं है तो उसे मत गढ़ो।','इसका एक कारण है'],
+      ['उपाय','पाठक कल से क्या कर सकता है?','सुझाव किसके लिए है? उससे क्या बदलेगा?','हम सब मिलकर']
+    ];
+    function mail(formal){
+      return [
+        ['प्राप्तकर्ता','किसे लिख रही हो? उसका अभ्यास वाला पता लिखो।','नाम के बाद @ और फिर example.org लगाओ।',formal?'principal@example.org':'mitra@example.org'],
+        ['विषय','ई-मेल खोले बिना ही काम कैसे समझ आएगा?','दो चीज़ें लिखो। किस काम के लिए और किस बारे में?',''],
+        ['संबोधन',formal?'प्रधानाचार्या को आदर से कैसे संबोधित करोगी?':'अपनी सहेली को कैसे पुकारोगी?','अपने रिश्ते को ध्यान में रखो।',formal?'आदरणीय महोदया,':'प्रिय सखी,'],
+        ['उद्देश्य',formal?'तुम किस बात की अनुमति या सहायता चाहती हो?':'तुम यह ई-मेल क्यों लिख रही हो?','विषय की बात को एक पूरे वाक्य में लिखो।',formal?'सविनय निवेदन है कि':'मुझे तुम्हें यह बताते हुए'],
+        ['विवरण','कहाँ, कब और किस कारण से?','अगर सामने वाला एक सवाल पूछे तो वह क्या होगा? उसका जवाब भी जोड़ो।',''],
+        ['अनुरोध',formal?'आपसे क्या करने का अनुरोध है?':'तुम अपनी सहेली से क्या जवाब चाहती हो?',formal?'विनम्र क्रिया चुनो। जैसे दीजिए या कीजिए।':'जवाब में वह क्या बताए? यह साफ़ पूछो।',formal?'कृपया':'क्या तुम'],
+        ['समापन','अंत में अपना परिचय कैसे दोगी?','विदा के शब्द लिखो। अगली पंक्ति पर काल्पनिक नाम लिखो।',formal?'धन्यवाद।\nआपकी छात्रा,\n':'तुम्हारी सखी,\n']
+      ];
+    }
+    const story = [
+      ['शीर्षक','कहानी में कौन-सी चीज़ बार-बार दिखेगी?','उसी चीज़ से एक रहस्यमय शीर्षक बनाओ। अंत में इसे बदल सकती हो।',''],
+      ['दृश्य','नायिका कहाँ है और उसे अभी क्या चाहिए?','जगह का एक ऐसा सुराग दो जिसे हम सुन या देख सकें।','तभी मुझे'],
+      ['मुश्किल','अचानक क्या हुआ जिससे उसका काम रुक गया?','उसके पास कितना समय है? देर होने पर क्या खोएगी?','लेकिन तभी'],
+      ['फ़ैसला','उसके पास कौन-से दो रास्ते हैं? उसने कौन-सा चुना?','“वह डर गई” की जगह उसके हाथ या आवाज़ में बदलाव दिखाओ। एक संवाद जोड़ो।','“अगर मैं'],
+      ['परिणाम','उसके अपने फ़ैसले से क्या बदला?','क्या अंत का कारण उसकी कोई पिछली हरकत है? संयोग से सब ठीक मत कर देना।','इसी वजह से'],
+      ['अंत','शुरू की चीज़ अब उसे कैसी लगी?','सीख बताने की जगह आखिरी दृश्य दिखाओ।','इस बार']
+    ];
+    const genres = {
+      essay:['निबंध',essay,['क्या रोज़ खेलना पढ़ाई में मदद करता है?','मेरी एक गलती से मिली सीख'],['हर अनुच्छेद का अलग काम है।','मैंने अपनी राय का कारण और एक घटना दी है।','अंत में मेरा अपना विचार है।']],
+      article:['लेख',article,['विद्यालय की पत्रिका के लिए भोजन की बर्बादी पर लेख','स्कूल के बाहर बढ़ता शोर और उसके उपाय'],['शीर्षक और लेखक का नाम दिया है।','समस्या के साथ एक ठोस उदाहरण है।','पाठक के लिए एक सम्भव उपाय है।']],
+      formal:['औपचारिक ई-मेल',mail(true),['प्रधानाचार्या से पुस्तक मेले के लिए अनुमति माँगो।','प्रधानाचार्या से खेल के मैदान की मरम्मत का अनुरोध करो।'],['पता, विषय और संबोधन सही हैं।','कारण, ज़रूरी विवरण और अनुरोध साफ़ हैं।','आप के साथ आदर वाली क्रिया और अंत में मेरा परिचय है।']],
+      friend:['अनौपचारिक ई-मेल',mail(false),['अपनी सहेली को शनिवार की विज्ञान प्रदर्शनी में बुलाओ।','बीमार सहेली को कक्षा की छूटी हुई गतिविधि के बारे में बताओ।'],['पता और विषय से बात समझ आती है।','तुम के साथ सही क्रिया है।','जवाब देने के लिए ज़रूरी जानकारी और मेरा नाम है।']],
+      story:['कहानी',story,['खाली बस में एक बस्ता बजने लगा।','दरवाज़े के नीचे से कल की तारीख वाला पत्र आया।'],['पात्र की इच्छा और रुकावट दोनों साफ़ हैं।','पात्र के चुनाव से कहानी बदली है।','अंत का सुराग पहले दिया है।']]
+    };
+    // Phrase boundaries are removed for independent reading.
+    const texts = [
+      {
+        title:'गद्यांश · आखिरी पन्ना',
+        lines:[
+          'घंटी बजते ही / तारा ने अपनी कॉपी / बंद कर ली।',
+          'आज पहली बार / वह अपनी कहानी / कक्षा में पढ़ने वाली थी।',
+          'उसकी उँगलियाँ / आखिरी पन्ने को / बार-बार मोड़ रही थीं।',
+          'पीछे से नूर बोली, / “पहली पंक्ति / मेरे साथ पढ़ोगी?”',
+          'दोनों ने / साथ पढ़ना शुरू किया।',
+          'दूसरी पंक्ति पर / नूर चुप हो गई।',
+          'तारा ने सिर उठाया / और बिना रुके / कहानी पूरी कर दी।'
+        ],
+        questions:[
+          ['तारा कक्षा में क्या करने वाली थी?',2,'किस काम को वह पहली बार करने वाली थी?','तारा अपनी लिखी कहानी कक्षा में पढ़ने वाली थी।'],
+          ['किस हरकत से तारा की घबराहट का अनुमान होता है?',3,'पन्ने पर नहीं, उसकी उँगलियों पर ध्यान दो।','वह पन्ना बार-बार मोड़ रही थी। इस बेचैनी से लगता है कि वह घबरा रही थी।'],
+          ['“बार-बार” हटा दें तो क्या फ़र्क पड़ेगा?',3,'एक बार पन्ना मोड़ना और लगातार मोड़ना कैसे अलग हैं?','हरकत का दोहराव गायब हो जाएगा और उसकी बेचैनी का संकेत कमज़ोर पड़ जाएगा।'],
+          ['नूर दूसरी पंक्ति पर ही क्यों चुप हुई होगी?',6,'उसके रुकने के बाद तारा ने क्या किया?','शायद नूर चाहती थी कि शुरुआत के बाद तारा अपने दम पर पढ़े। तारा ने सचमुच कहानी पूरी कर दी।'],
+          ['इस गद्यांश का दूसरा शीर्षक दो और उसका कारण बताओ।',7,'अंत में तारा क्या कर पाई?','“पहली पंक्ति का साथ” उचित है क्योंकि थोड़ी-सी मदद से तारा ने आगे अकेले पढ़ने का साहस पाया।']
+        ]
+      },
+      {
+        title:'आलेख · छत का पानी',
+        lines:[
+          'बरसात में / विद्यालय की छत से पानी / सीधे सड़क पर बहता था।',
+          'गर्मियों में / उसी विद्यालय के पौधे / पानी के बिना सूख जाते थे।',
+          'बच्चों ने सुझाव दिया / कि छत का पानी / एक टंकी में जमा किया जाए।',
+          'पहली बारिश में / पत्तों ने पाइप का मुँह / बंद कर दिया।',
+          'माली ने पाइप के ऊपर / जाली लगा दी / और उसकी नियमित सफ़ाई शुरू की।',
+          'अब वर्षा का जमा पानी / बगीचे की सिंचाई में / काम आता है।',
+          'पानी बचाने के लिए / साधन जुटाना ही नहीं, / उनकी देखभाल करना भी ज़रूरी है।'
+        ],
+        questions:[
+          ['बारिश का पानी पहले कहाँ जाता था?',1,'पानी की दिशा बताने वाला शब्द ढूँढ़ो।','वह छत से सीधे सड़क पर बह जाता था।'],
+          ['बच्चों ने टंकी का सुझाव क्यों दिया?',2,'पहली दो पंक्तियों को साथ पढ़ो।','वे बरसात में बह जाने वाला पानी बचाकर गर्मियों में पौधों के लिए इस्तेमाल करना चाहते थे।'],
+          ['“सिंचाई” का यहाँ क्या अर्थ है?',6,'बगीचे को किस चीज़ की कमी थी?','यहाँ सिंचाई का अर्थ पौधों को पानी देना है।'],
+          ['केवल टंकी लगाने से समस्या पूरी तरह क्यों नहीं सुलझी?',4,'छत और टंकी के बीच क्या अटका?','पत्तों से पाइप बंद हो गया था। पानी पहुँचाने के लिए जाली और सफ़ाई की भी ज़रूरत पड़ी।'],
+          ['लेखक की मुख्य बात अपने शब्दों में लिखो।',7,'आखिरी पंक्ति को जाली की घटना से जोड़ो।','साधन लगाने के बाद उनकी देखभाल भी करनी पड़ती है। पाइप की सफ़ाई से ही पानी जमा हो सका।']
+        ]
+      },
+      {
+        title:'गद्यांश · खिड़की वाली सीट',
+        lines:[
+          'हर शुक्रवार / इरा पुस्तकालय की खिड़की के पास / सबसे पहले पहुँचती थी।',
+          'वहाँ से / पुराने बरगद पर बना घोंसला / साफ़ दिखाई देता था।',
+          'आज उसने देखा / कि नई छात्रा ज़ोया / उसी जगह बैठी थी।',
+          'इरा के कदम ठिठक गए / पर उसने कुछ नहीं कहा।',
+          'वह दूसरी कुर्सी खींच लाई / और अपनी चित्रों वाली किताब / दोनों के बीच खोल दी।',
+          'ज़ोया ने घोंसले की ओर इशारा किया, / “देखो, / एक और चोंच!”',
+          'उस दिन पहली बार / इरा को घंटी / कुछ जल्दी बजती हुई लगी।'
+        ],
+        questions:[
+          ['इरा को खिड़की वाली जगह क्यों पसंद थी?',2,'वहाँ से बाहर क्या दिखता था?','वहाँ से इरा बरगद पर बना घोंसला साफ़ देख सकती थी।'],
+          ['“ठिठक गए” से इरा की चाल में क्या बदलाव पता चलता है?',4,'ज़ोया को देखते ही उसके कदमों का क्या हुआ?','वह चलते-चलते अचानक रुक गई।'],
+          ['इरा ने अपनी जगह वापस माँगने की जगह क्या किया?',5,'कुर्सी और किताब, दोनों का ज़िक्र करो।','वह दूसरी कुर्सी लाई और दोनों के बीच किताब खोल दी।'],
+          ['“एक और चोंच” देखकर ज़ोया ने क्या अनुमान लगाया होगा?',6,'घोंसले के भीतर किसकी चोंच दिख सकती है?','शायद घोंसले में एक और बच्चा था। चोंच दिखी थी, पूरा पक्षी नहीं।'],
+          ['क्या आखिरी वाक्य से साबित होता है कि उस दिन समय बदल गया था?',7,'“लगी” किसके अनुभव की बात करता है?','नहीं। इरा को साथ में इतना अच्छा लगा होगा कि समय जल्दी बीता हुआ लगा।']
+        ]
+      },
+      {
+        title:'आलेख · किताबों का सफ़र',
+        lines:[
+          'एक मोहल्ले में / बस अड्डे के पास / किताबों की छोटी अलमारी रखी गई।',
+          'नियम था कि / कोई भी किताब ले जा सकता है / और पढ़कर लौटा सकता है।',
+          'पहले महीने / सबसे नीचे की शेल्फ़ की किताबें / मुश्किल से हिलीं।',
+          'स्वयंसेवकों को लगा / कि बच्चों को कहानियाँ / पसंद नहीं आईं।',
+          'एक बच्ची ने बताया / कि नीचे झुके बिना / वहाँ रखी किताबों के नाम पढ़ना कठिन था।',
+          'अगले सप्ताह / वही किताबें सामने रखी गईं / और कई बच्चे उन्हें ले गए।',
+          'किसी की पसंद पर राय बनाने से पहले / यह देखना ज़रूरी है / कि उसे सचमुच चुनाव का अवसर मिला भी था या नहीं।'
+        ],
+        questions:[
+          ['अलमारी का उपयोग करने का नियम क्या था?',2,'लेने के बाद पाठक क्या कर सकता था?','कोई भी किताब ले जाकर पढ़ सकता था और फिर लौटा सकता था।'],
+          ['“मुश्किल से हिलीं” का यहाँ क्या मतलब है?',3,'किसी किताब की जगह कब बदलती?','बहुत कम पाठकों ने उस शेल्फ़ से किताबें उठाईं।'],
+          ['बच्ची ने कौन-सी व्यावहारिक कठिनाई बताई?',5,'ऊँचाई और शीर्षक पढ़ने को जोड़ो।','शेल्फ़ इतनी नीचे थी कि बिना झुके नाम पढ़ना कठिन था।'],
+          ['किस बदलाव ने स्वयंसेवकों के पहले अनुमान पर सवाल उठाया?',6,'क्या कहानियाँ बदली थीं या उनकी जगह?','वही किताबें सामने आते ही बच्चे उन्हें ले गए। इसलिए कहानियाँ नापसंद होने का अनुमान कमज़ोर पड़ा।'],
+          ['इस लेख की सीख को अपनी कक्षा में कैसे आज़माओगी?',7,'ऐसी चीज़ सोचो जिसे कुछ बच्चे देख नहीं पाते।','सूचना-पट्ट को सबकी नज़र की ऊँचाई पर लगाऊँगी। फिर देखूँगी कि क्या अधिक बच्चे सूचनाएँ पढ़ते हैं।']
+        ]
+      }
+    ];
+
+    // Pairs are tested in both directions, always in a meaningful sentence.
+    const pairs = [
+      ['मात्रा','दिन','सप्ताह में सात ___ होते हैं।','दीन','कहानी का राजा ___ लोगों की सहायता करता था।','दि में ि बाईं ओर दिखती है और द के बाद बोली जाती है। दी में ी दाईं ओर है।'],
+      ['मात्रा','पिला','बच्चे को पानी ___ दो।','पीला','पके केले का रंग ___ है।','पि और पी की मात्राओं की जगह देखो।'],
+      ['मात्रा','बिना','मैं छाते के ___ भीग गई।','बीना','मेरी सहेली का नाम ___ है।','बि और बी बोलो। पहले अक्षर की मात्रा बदलती है।'],
+      ['मात्रा','पुल','हम नदी पर बने ___ से गुज़रे।','पूल','होटल के स्विमिंग ___ में पानी था।','पु में छोटी उ और पू में बड़ी ऊ की मात्रा नीचे लगती है।'],
+      ['मात्रा','धुल','कपड़े साबुन से ___ गए।','धूल','मेज़ पर ___ जमी थी।','धु और धू की मात्राएँ नीचे देखो।'],
+      ['मात्रा','मेल','नीले और पीले रंग का ___ हरा होता है।','मैल','साबुन से कपड़े का ___ उतर गया।','मे में े की एक लकीर और मै में ै की दो लकीरें देखो।'],
+      ['मात्रा','बेल','दीवार पर अंगूर की ___ चढ़ी है।','बैल','खेत में किसान के साथ एक ___ था।','बे और बै की छत के ऊपर देखो।'],
+      ['मात्रा','ओर','हम घर की ___ चले।','और','रीना ___ सिया साथ खेलीं।','ओ दिशा बताने वाले ओर में है। दो नाम जोड़ने के लिए और लिखो।'],
+      ['मात्रा','सो','थककर मैं जल्दी ___ गई।','सौ','एक रुपये में ___ पैसे होते हैं।','सो में ो और सौ में ौ की ऊपर वाली रेखाएँ गिनो।'],
+      ['मात्रा','कल','आज के बाद ___ आएगा।','काल','भूत, वर्तमान और भविष्य ___ के तीन भेद हैं।','क में कोई मात्रा नहीं है। का में ा जुड़ती है।'],
+      ['मात्रा','है','मेरी किताब यहाँ ___।','हैं','मेरी किताबें यहाँ ___।','हैं में ऊपर बिंदी है। एक किताब है, कई किताबें हैं।'],
+      ['अक्षर','टाल','आज का काम कल पर मत ___।','ताल','कमल के फूलों से पूरा ___ भर गया।','ट बोलते समय जीभ को पीछे मोड़ो। त में जीभ दाँतों के पास आती है।'],
+      ['अक्षर','गड़ी','ज़मीन में एक कील ___ थी।','घड़ी','दीवार पर लगी ___ समय बताती है।','ग और घ बोलो। घ में हवा अधिक निकलती है।'],
+      ['अक्षर','डाल','चिड़िया पेड़ की ___ पर बैठी है।','दाल','माँ ने मूँग की ___ बनाई।','ड के लिए जीभ पीछे मोड़ो और द के लिए उसे दाँतों तक लाओ।'],
+      ['मात्रा','हंस','झील में सफ़ेद ___ तैर रहा था।','हँस','मज़ेदार चुटकुला सुनकर मैं ___ पड़ी।','हंस में बिंदी है। हँस में चंद्रबिंदु से स्वर नाक से भी बोला जाता है।'],
+      ['अक्षर','ताल','उसने गीत की ___ पर ताली बजाई।','थाल','पूजा का सारा सामान बड़े ___ में था।','त और थ बोलते समय हथेली मुँह के पास रखो। थ में अधिक हवा लगती है।'],
+      ['अक्षर','दाल','आज चावल के साथ ___ बनी है।','ढाल','सैनिक ने तीर को ___ से रोका।','द बोलते समय जीभ दाँतों के पास आती है। ढ में जीभ पीछे मुड़ती है।'],
+      ['अक्षर','बाल','मैंने कंघी से अपने ___ सँवारे।','भाल','माँ ने मेरे ___ पर तिलक लगाया।','भाल का अर्थ माथा है। ब और भ की आकृति और हवा जाँचो।'],
+      ['अक्षर','जड़ी','अँगूठी में लाल मणि ___ थी।','झड़ी','सुबह से बारिश की ___ लगी है।','ज और झ में हवा का अंतर सुनो।'],
+      ['अक्षर','साल','एक ___ में बारह महीने होते हैं।','शाल','दादी ने ऊनी ___ ओढ़ी।','सा की आवाज़ और शा की आवाज़ बदलकर बोलो।'],
+      ['अक्षर','वन','हिरन घने ___ में रहता है।','बन','गूँथा हुआ आटा रोटी ___ गया।','व और ब देखो। ब के भीतर एक अतिरिक्त रेखा है।'],
+      ['अक्षर','पता','लिफ़ाफ़े पर घर का ___ लिखो।','पत्ता','पेड़ से हरा ___ गिरा।','पत्ता में दो त मिलकर त्त बनते हैं। पत् बोलकर ता जोड़ो।'],
+      ['अक्षर','कड़ी','इस ज़ंजीर की एक ___ टूट गई।','कढ़ी','आज खाने में चावल और ___ है।','ड़ी और ढ़ी के नीचे बिंदु है। ढ़ बोलते समय हवा ज़्यादा निकलती है।'],
+      ['अक्षर','पड़ा','बैग फ़र्श पर ___ था।','पढ़ा','मैंने अख़बार में लेख ___।','पड़ना और पढ़ना अलग क्रियाएँ हैं। ड़ और ढ़ को धीरे बोलो।']
+    ];
+
+    const key = 'hindi-saathi-v1';
+    const $ = selector => document.querySelector(selector);
+    const esc = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+    const words = s => s.trim().split(/\s+/).filter(Boolean).length;
+    const plain = s => s.replaceAll(' / ',' ');
+    const button = (doWhat,label,style='',props='') => '<button data-do="'+doWhat+'" class="'+style+'" '+props+'>'+esc(label)+'</button>';
+    const note = (text,ok=false) => '<div class="'+(ok?'good':'note')+'">'+esc(text)+'</div>';
+    const opts = (items,value) => items.map(([id,label])=>'<option value="'+id+'" '+(String(id)===String(value)?'selected':'')+'>'+esc(label)+'</option>').join('');
+    const init = () => ({mode:'write',genre:'essay',topics:{},drafts:{},book:0,answers:{},q:{},logs:{},line:0,pass:0,focus:'दोनों',stats:{},round:null});
+    let state=init(), prompt='', warning='', keyboardTarget='';
+    function save(){
+      $('#saved').textContent=window.sessionOnly?'सिर्फ़ इस सत्र में':'इस डिवाइस पर सहेजा';
+      window.storage.set(key,JSON.stringify(state)).catch(()=>{
+        $('#saved').textContent='सहेज नहीं पाए। अपना काम कॉपी कर लो।';
+      });
+    }
+    function render(move=false){
+      $('nav').innerHTML=Object.entries(modes).map(([id,[hi,en]])=>
+        '<button data-do="mode:'+id+'" aria-pressed="'+(id===state.mode)+'">'+hi+'<span lang="en">'+en+'</span></button>').join('');
+      $('#work').innerHTML=({write:writing,read:reading,sounds:drill,aloud:fluency})[state.mode]();
+      $('#notice').textContent=warning;
+      if(move) $('#work').focus();
+      if(move&&state.mode==='read'&&answer().stage!==1&&window.matchMedia?.('(max-width: 760px)').matches){
+        $('#work aside').scrollIntoView({block:'start'});
+      }
+    }
+    const genre = () => genres[state.genre];
+    const topic = () => state.topics[state.genre]||0;
+    function draft(){
+      const id=state.genre+'-'+topic();
+      return state.drafts[id]??={parts:[],step:0,own:'',review:false,checks:[]};
+    }
+    function assemble(){
+      const a=draft().parts.map(v=>(v||'').trim());
+      if(['formal','friend'].includes(state.genre)){
+        return [a[0]&&'प्रति: '+a[0],a[1]&&'विषय: '+a[1],a[2]&&'\n'+a[2],a.slice(3,6).filter(Boolean).join(' '),a[6]&&'\n'+a[6]].filter(Boolean).join('\n');
+      }
+      return a.filter(Boolean).join('\n\n');
+    }
+    function keyboard(){
+      return '<details><summary>हिन्दी कुंजीपटल · Type in Hindi</summary><p class="hint">पहले अक्षर दबाओ, फिर मात्रा। कि के लिए क और फिर ि दबाओ।</p>'+
+        ['अआइईउऊऋएऐओऔ','कखगघङचछजझञटठडढण','तथदधनपफबभमयरलवशषसह','ड़ ढ़ फ़ ज़ क्ष त्र ज्ञ श्र','ा ि ी ु ू ृ े ै ो ौ ं ँ ः ् ़','। , ? ! “ ”'].map(row=>
+          '<div class="keys">'+(row.includes(' ')?row.split(' '):Array.from(row)).map(v=>button('key:'+v,/^\p{M}/u.test(v)?'◌'+v:v)).join('')+'</div>').join('')+
+        '<div class="row">'+button('space','खाली जगह')+button('newline','नई पंक्ति')+button('erase','⌫ मिटाओ')+'</div></details>';
+    }
+    function field(id,label,value){
+      return '<label for="'+id+'">'+esc(label)+'</label><textarea lang="hi" id="'+id+'" rows="3">'+esc(value)+'</textarea>'+keyboard();
+    }
+    function probe(text,i){
+      const s=text.trim(),g=state.genre;
+      if(!s) return 'पहले अपना जवाब बोलो। फिर वही बात यहाँ लिखो।';
+      if(!/[अ-हक़-य़]/.test(s)&&!(['formal','friend'].includes(g)&&i===0)) return 'इसे हिन्दी में कैसे कहोगी? नीचे कुंजीपटल खोलकर लिख सकती हो।';
+      if(['formal','friend'].includes(g)){
+        if(i===0) return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)?genre()[1][i][2]:'पते में नाम, @ और डोमेन कहाँ हैं?';
+        if(g==='formal'&&/तुम|तेरा|तुझे|करो|देना/.test(s)) return 'प्रधानाचार्या को लिखते समय “तुम” और “करो” की जगह कौन-से आदर वाले शब्द चुनोगी?';
+        if(i===1&&words(s)>9) return 'क्या विषय को एक छोटी पंक्ति में कह सकती हो? विवरण नीचे आएगा।';
+        if(i===4&&!/\d|[०-९]|दिन|सुबह|शाम|वार|बजे|कल|आज/.test(s)) return 'पढ़ने वाले को कैसे पता चलेगा कि यह कब होगा?';
+        if(i===5&&g==='formal'&&!/कृपया|अनुरोध|निवेदन/.test(s)) return 'बात को विनम्र अनुरोध में कैसे बदलोगी?';
+      }
+      if(g==='essay'&&i===1&&/महत्वपूर्ण|महत्त्वपूर्ण|ज़रूरी|अच्छा/.test(s))return 'यह तुम्हारी राय है। कौन-सी घटना देखकर तुमने ऐसा सोचा? पहले उस दिन का दृश्य लिखो।';
+      if(g==='essay'&&i===3&&!/मैं|मेरे|मेरी|हम|उस|जब|दिन|बार|उदाहरण/.test(s))return 'यह किसके साथ हुआ था? एक व्यक्ति और एक दिन चुनकर घटना सुनाओ।';
+      if(g==='story'&&i===2&&!/तभी|अचानक|लेकिन|मगर|नहीं|गायब|गुम|रुक|डर/.test(s))return 'अगर वह अपना काम आसानी से कर सकती है तो कहानी कहाँ अटकेगी? रास्ते में एक मुश्किल रखो।';
+      if(g==='article'&&i===2&&!/[?？]|आप|हम|कभी|देख/.test(s))return 'पहली पंक्ति पढ़कर तुम्हारी सहेली आगे क्यों पढ़ेगी? उससे कोई सवाल पूछो या दृश्य दिखाओ।';
+      if(g==='essay'&&i===2&&!/क्योंकि|कारण|इसलिए|चूँकि/.test(s)) return 'अगर कोई पूछे “क्यों?”, तो क्या कहोगी? अपनी राय के बाद वह कारण जोड़ो।';
+      if(g==='story'&&i===3&&!/[“"‘]|बोली|कहा|पूछा/.test(s)) return 'उसके मन की बात एक संवाद में कैसे सुनाई देगी?';
+      if(g==='article'&&i===4&&!/कर|सकत|चाहिए|आइए|हमें/.test(s)) return 'पाठक को पहला कदम कौन-सा उठाना है? एक काम बताओ।';
+      if(/बहुत अच्छा|बहुत अच्छी|बहुत बुरा|बहुत बुरी/.test(s)) return '“बहुत” हटाकर एक ऐसा दृश्य लिखो जिससे पाठक खुद यह महसूस करे।';
+      if(words(s)>=5&&!/[।?!।.”]$/.test(s)&&!(i===1&&g==='article')) return 'यहाँ बात कहाँ पूरी होती है? वहाँ सही विराम चिह्न लगाओ।';
+      return genre()[1][i][2];
+    }
+    function writing(){
+      const d=draft(), [name,steps,tasks,checks]=genre(), i=d.step, [title,ask,hint,stem]=steps[i];
+      const custom=topic()===tasks.length;
+      const controls='<div class="row"><label for="genre">रूप</label><select id="genre">'+
+        opts(Object.entries(genres).map(([id,g])=>[id,g[0]]),state.genre)+'</select></div>'+
+        '<label for="topic">अभ्यास चुनो</label><select id="topic">'+opts([...tasks,'अपना विषय लिखो'].map((v,j)=>[j,v]),topic())+'</select>'+
+        (custom?'<label for="own">अपना प्रश्न</label><textarea id="own" rows="2">'+esc(d.own)+'</textarea>':'');
+      const route='<div class="route">'+steps.map(([part],j)=>button('step:'+j,((d.parts[j]||'').trim()?'✓ ':'')+part,'','aria-pressed="'+(!d.review&&i===j)+'"')).join('')+'</div>';
+      const editor='<small>सवाल '+(i+1)+' / '+steps.length+' · '+title+'</small><h2>'+ask+'</h2>'+
+        button('hearPrompt','सवाल सुनो')+
+        (i&&d.parts[i-1]?'<p class="hint">पिछली बात — '+esc(d.parts[i-1])+'</p>':'')+
+        field('part','अपना जवाब लिखो',d.parts[i])+
+        '<div class="row">'+button('probe','एक और सवाल')+button('hint','संकेत')+(i?button('step:'+(i-1),'पीछे'):'')+
+        button('next',i===steps.length-1?'रचना जाँचो':'आगे','primary')+'</div>'+
+        '<div id="feedback" role="status">'+(prompt?note(prompt):'')+'</div>'+
+        '<details><summary>शुरुआत कैसे करूँ?</summary><p>'+hint+'</p>'+
+        (stem?button('stem','जोड़ो · '+stem):'')+'</details>';
+      const review='<h2>एक बार संपादक बनो</h2><p>मसौदा ज़ोर से पढ़ो। जहाँ बात अधूरी है, ऊपर उसका बटन दबाकर बदलो।</p>'+
+        [...checks,'मैंने मात्राएँ, क्रिया और विराम चिह्न जाँचे हैं।'].map((c,j)=>
+          '<p><label><input type="checkbox" data-check="'+j+'" '+(d.checks[j]?'checked':'')+'> '+c+'</label></p>').join('')+
+        (d.checks.filter(Boolean).length===4?note('अब अपनी रचना किसी को पढ़कर सुनाओ। उससे पूछो कि कौन-सी बात सबसे साफ़ थी।',true):'')+
+        button('step:0','दोबारा पढ़ो')+' '+button('print','मसौदा प्रिंट करो','primary');
+      return '<div class="grid"><article class="card">'+controls+route+(d.review?review:editor)+'</article>'+
+        '<aside class="card printable"><small class="noPrint">तुम्हारी रचना · <span id="count"></span> शब्द</small><h2>'+name+'</h2>'+
+        '<p id="assignment">'+esc(custom?d.own:tasks[topic()])+'</p><div class="draft" id="preview"></div>'+
+        '<div class="noPrint"><p class="hint">हर जवाब यहाँ जुड़ता है। संकेत शब्दों और ढाँचे पर आधारित हैं। अर्थ और व्याकरण की पूरी जाँच किसी बड़े के साथ करो।</p>'+
+        button('speakDraft','अपना मसौदा सुनो')+' '+button('clearDraft','यह मसौदा मिटाओ')+'</div></aside></div>';
+    }
+    function preview(){
+      if(!$('#preview')) return;
+      const s=assemble();
+      $('#preview').textContent=s||'पहला जवाब लिखते ही तुम्हारी रचना यहाँ दिखेगी।';
+      $('#count').textContent=words(s);
+    }
+    const book = () => texts[state.book];
+    const questionIndex = () => state.q[state.book]||0;
+    const answer = () => state.answers[state.book+'-'+questionIndex()]??={guess:'',clue:0,reason:'',stage:0};
+    function bookMenu(){
+      return '<label for="book">पाठ चुनो</label><select id="book">'+opts(texts.map((t,i)=>[i,t.title]),state.book)+'</select>';
+    }
+    function reading(){
+      const a=answer(), t=book(), i=questionIndex(), [q,best,hint,model]=t.questions[i];
+      const passage=t.lines.map((line,j)=>'<p class="line '+(a.clue===j+1?'active':'')+'"><strong>'+(j+1)+'</strong> '+esc(plain(line))+
+        (a.stage===1?' '+button('clue:'+(j+1),'यह पंक्ति'):'')+'</p>').join('');
+      let panel='<small>प्रश्न 1 · अभ्यास '+(i+1)+' / '+t.questions.length+'</small><h2>'+q+'</h2>'+button('hearQuestion','सवाल सुनो');
+      if(!a.stage) panel+=field('guess','पहली सोच क्या है?',a.guess)+button('think','अब सबूत ढूँढ़ो','primary');
+      else {
+        panel+=note('पहली सोच — '+a.guess);
+        if(a.stage===1) panel+='<h3>पाठ में कौन-सी पंक्ति तुम्हारी बात का सबसे अच्छा सबूत है?</h3><p>पाठ में उस पंक्ति का बटन दबाओ।</p>'+
+          (a.clue?note('तुमने चुना — '+plain(t.lines[a.clue-1])+' अब सोचो। '+hint):'')+button('backGuess','पहली सोच बदलो')+(a.clue?' '+button('showClue','एक उपयोगी पंक्ति दिखाओ'):'');
+        else {
+          panel+=note('एक उपयोगी सुराग · '+best+' — '+plain(t.lines[best-1]),true)+
+          field('reason','कौन-सा शब्द काम आया? उससे क्या समझ आया? अपने शब्दों में लिखो।',a.reason)+
+          '<div class="row">'+button('compare','उत्तर मिलाओ','primary')+button('backClue','पंक्ति बदलो')+'</div>';
+          if(a.stage===3) panel+='<h3>एक सम्भव उत्तर</h3>'+note(model,true)+
+            '<p>अपने उत्तर में सुराग और उसका अर्थ अलग-अलग दिखाओ। '+(a.reason.trim()===a.guess.trim()?'पहली सोच में कौन-सा नया सबूत जोड़ सकती हो?':'दोनों उत्तरों में कौन-सी बात अलग है?')+'</p>'+
+            (i+1<t.questions.length?button('question:'+(i+1),'अगला सवाल','primary'):button('mode:aloud','अब ज़ोर से पढ़ो','primary'));
+        }
+      }
+      return '<div class="grid"><article class="card">'+bookMenu()+passage+button('mode:aloud','धीरे पढ़ने का अभ्यास')+'</article>'+
+        '<aside class="card"><div class="route">'+t.questions.map((_,j)=>button('question:'+j,(state.answers[state.book+'-'+j]?.stage===3?'✓ ':'')+(j+1),'','aria-pressed="'+(i===j)+'"')).join('')+'</div>'+
+        panel+'<div id="feedback" role="status">'+(prompt?note(prompt):'')+'</div><details><summary>छोटा संकेत</summary>'+hint+'</details></aside></div>';
+    }
+
+    function shuffle(items){
+      for(let i=items.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [items[i],items[j]]=[items[j],items[i]];
+      }
+      return items;
+    }
+    function newRound(){
+      const ids=pairs.flatMap((p,i)=>[i*2,i*2+1]).filter(id=>{
+        if(state.focus==='दोबारा')return state.stats[id]?.miss;
+        return state.focus==='दोनों'||pairs[Math.floor(id/2)][0]===state.focus;
+      });
+      shuffle(ids);
+      ids.sort((a,b)=>Number(!!state.stats[b]?.miss)-Number(!!state.stats[a]?.miss)||
+        (state.stats[a]?.seen||0)-(state.stats[b]?.seen||0));
+      const queue=ids.slice(0,6);
+      state.round={queue,at:0,total:queue.length,first:0,flip:Math.random()<.5,wrong:false,done:false};
+    }
+    function item(id){
+      const [type,x,xq,y,yq,why]=pairs[Math.floor(id/2)];
+      return {type,right:id%2?y:x,other:id%2?x:y,line:id%2?yq:xq,why};
+    }
+    // Build a syllable from a consonant and its vowel sign, then read it in context.
+    const buildWords=[
+      ['क','ि','ताब','मैंने एक नई ___ पढ़ी।','ी','कि','छोटी इ बाईं ओर दिखती है। पहले क दबाओ, फिर ि।'],
+      ['ख','ी','रा','सलाद में हरा ___ है।','ि','खी','खी में बड़ी ई दाईं ओर आती है।'],
+      ['क','ु','र्सी','मैं ___ पर बैठी।','ू','कु','क के नीचे छोटी उ लगाओ।'],
+      ['फ','ू','ल','बगीचे में ___ खिला।','ु','फू','फ के नीचे बड़ी ऊ लगती है।'],
+      ['म','े','ज़','किताब ___ पर रखो।','ै','मे','मे के ऊपर एक रेखा लगती है।'],
+      ['प','ै','सा','गुल्लक में एक ___ बचा था।','े','पै','पै के ऊपर दो रेखाएँ देखो।'],
+      ['र','ो','टी','मैंने गर्म ___ खाई।','ौ','रो','रो में ओ की मात्रा है।'],
+      ['न','ौ','का','नदी में एक ___ तैर रही थी।','ो','नौ','नौ में औ की मात्रा है। ऊपर दो रेखाएँ हैं।'],
+      ['त','ा','रा','आसमान में एक ___ चमका।','','ता','ता के दाईं ओर खड़ी रेखा जोड़ो।'],
+      ['ज','','ल','पानी का दूसरा नाम ___ है।','ा','ज','ज में अ अपने आप आता है। अलग मात्रा नहीं लगती।']
+    ];
+    function buildPanel(){
+      const b=state.build, [base,sign,rest,line,other,syllable,hint]=buildWords[b.pos];
+      const choices=b.flip?[other,sign]:[sign,other];
+      const word=syllable+rest;
+      return '<small>मात्रा लगाओ · '+(b.pos+1)+' / '+buildWords.length+'</small><h2>पहले बोलो। फिर पहला अक्षर बनाओ।</h2>'+
+        '<p class="big">'+line.replace('___',b.done?word:'_____')+'</p>'+
+        '<p class="big">'+base+' + '+(b.done?(sign?'◌'+sign:'बिना मात्रा'):'?')+' + '+rest+' → '+(b.done?word:'…')+'</p>'+
+        '<div class="row tiles">'+choices.map((v,j)=>button('build:'+j,v?'◌'+v:'बिना मात्रा',b.done&&v===sign?'right':'',b.done?'disabled':'')).join('')+'</div>'+
+        (b.done||b.tried?note(hint,b.done):'')+
+        (b.done?'<p>पहले '+syllable+' बोलो। अब '+word+' बोलकर पूरा वाक्य पढ़ो।</p>'+button('advanceBuild',b.pos===buildWords.length-1?'फिर से बनाओ':'अगला शब्द','primary'):'')+
+        ' '+button('sayBuild','शब्द सुनो');
+    }
+    function drill(){
+      if(!state.round)newRound();
+      state.build??={pos:0,flip:Math.random()<.5};
+      const r=state.round, id=r.queue[r.at], missed=Object.keys(state.stats).filter(k=>state.stats[k].miss);
+      let pane='';
+      if(state.focus==='बनाओ')pane=buildPanel();
+      else if(id===undefined){
+        pane='<h2>'+(r.total?'पहली कोशिश में '+r.first+' / '+r.total:'अभी कोई शब्द बाकी नहीं है।')+'</h2>'+
+          '<p>कठिन शब्दों से अपने दो वाक्य बोलो। फिर उन्हें बिना देखे लिखो।</p>'+button('round','नया दौर','primary')+' '+button('mode:aloud','पढ़ने चलो');
+      }else{
+        const t=item(id), choices=[t.right,t.other];
+        if(r.flip) choices.reverse();
+        pane='<small>'+t.type+' · '+(r.at+1)+' / '+r.queue.length+'</small><h2>कौन-सा शब्द सही बैठेगा?</h2>'+
+          '<p class="big">'+esc(t.line.replace('___',r.done?t.right:'_____'))+'</p><div class="row tiles">'+
+          choices.map((v,i)=>button('pick:'+i,v,r.done&&v===t.right?'right':r.wrong&&v!==t.right?'wrong':'',
+            r.done||r.wrong&&v!==t.right?'disabled':'')).join('')+'</div>'+
+          (r.wrong||r.done?note(t.why,r.done):'')+
+          (r.done?'<p>पूरा वाक्य पढ़ो। फिर सही शब्द बिना देखे लिखो।</p>'+button('nextWord','आगे','primary')+' '+button('hearLine','वाक्य सुनो'):r.wrong?'<p>अब फिर से चुनो। यह शब्द बाद में लौटेगा।</p>':'')+
+          '<div class="row">'+choices.map((v,i)=>button('hear:'+i,'सुनो · '+v)).join('')+'</div>';
+      }
+      return '<div class="grid"><article class="card"><label for="focus">किस पर काम करना है?</label><select id="focus">'+
+        opts([['दोनों','दोनों · छोटी जाँच'],['बनाओ','मात्रा लगाकर शब्द बनाओ'],['मात्रा','सिर्फ़ मात्राएँ'],['अक्षर','सिर्फ़ अक्षर'],['दोबारा','कठिन शब्द दोहराओ']],state.focus)+'</select>'+pane+'</article>'+
+        '<aside class="card"><h2>पहले देखो, फिर बोलो</h2><p class="big">कि की · कु कू · के कै · को कौ</p><p class="big">ब व · स श · त थ · ड़ ढ़</p><p>अँगुली से मात्रा की जगह दिखाओ। जोड़ी को पहले धीरे, फिर बिना रुके पढ़ो।</p>'+
+        button('buildMode','मात्रा लगाकर शब्द बनाओ')+' '+button('ladder','मात्राएँ सुनो')+' '+button('letters','अक्षर सुनो')+
+        '<h3>फिर से पढ़ने वाले शब्द · '+missed.length+'</h3><p>'+missed.map(k=>item(+k).right).join(' · ')+'</p>'+
+        '<p class="hint">गलत चुने शब्द तब हटेंगे जब अगली बार तुम उन्हें पहली कोशिश में पहचानोगी।</p></aside></div>';
+    }
+    function pick(index){
+      const r=state.round;
+      if(r.done)return;
+      const id=r.queue[r.at], s=state.stats[id]??={seen:0,miss:false};
+      if(!r.wrong)s.seen++;
+      if(index!==Number(r.flip)){
+        if(!r.wrong&&r.at<r.total)r.queue.push(id);
+        s.miss=true;
+        r.wrong=true;
+      }else{
+        if(!r.wrong){
+          s.miss=false;
+          if(r.at<r.total)r.first++;
+        }
+        r.done=true;
+      }
+    }
+    const passes=['टुकड़ों में','पूरे वाक्य','पूरा पाठ'];
+    const tips=[
+      'हर टुकड़े पर अँगुली रखो। पहले सुनो या किसी बड़े से पढ़वाओ। फिर उसी लय में बोलो।',
+      'एक बार में एक पंक्ति पढ़ो। अल्पविराम पर थोड़ा रुको और पूर्ण विराम पर साँस लो।',
+      'अब बिना मदद पूरा पाठ पढ़ो। अंत में एक वाक्य में बताओ कि तुमने क्या समझा।'
+    ];
+    function fluency(){
+      const t=book(),i=state.line,pass=state.pass,logs=state.logs[state.book]||[];
+      const lines=pass===2?'<p class="big">'+t.lines.map(plain).join(' ')+'</p>':
+        '<small>पंक्ति '+(i+1)+' / '+t.lines.length+'</small><p class="big">'+
+        (pass===0?t.lines[i].split(' / ').map(v=>'<span class="piece">'+v+'</span>').join(' / '):plain(t.lines[i]))+'</p>';
+      const end=pass===2||i===t.lines.length-1;
+      return '<div class="grid"><article class="card">'+bookMenu()+'<div class="route">'+passes.map((label,j)=>button('pass:'+j,(j+1)+' · '+label,'','aria-pressed="'+(pass===j)+'"')).join('')+'</div>'+
+        '<p>'+tips[pass]+'</p>'+lines+
+        '<div class="row">'+button('listen','सुनो और दोहराओ')+button('stop','रुको')+
+        (pass<2&&i?button('line:-1','पहले की पंक्ति'):'')+(!end?button('line:1','अगली पंक्ति','primary'):'')+'</div>'+
+        (pass===0?'<div class="route">'+t.lines[i].split(' / ').map((v,j)=>button('piece:'+j,'सुनो · '+v)).join('')+'</div>':'')+
+        (end?'<h3>इस बार कैसा पढ़ा?</h3><div class="row">'+['मदद ली','कुछ जगह रुकी','सहज पढ़ा'].map((v,j)=>button('rate:'+j,v)).join('')+'</div>':'')+
+        '</article><aside class="card"><h2>अपनी पढ़ाई सुनो</h2><p>जल्दी की जगह साफ़ उच्चारण पर ध्यान दो। अटकने पर शब्द को घेरो। पहले शब्द, फिर उसके साथ दो शब्द और अंत में पूरा वाक्य बोलो।</p>'+
+        '<p class="hint">आवाज़ के लिए डिवाइस पर हिन्दी की आवाज़ चाहिए। यह अभ्यास तुम्हारी आवाज़ रिकॉर्ड नहीं करता।</p>'+
+        '<h3>मेरी पिछली कोशिशें</h3>'+logs.slice(-6).map(l=>'<p>'+passes[l.pass]+' · '+['मदद ली','कुछ जगह रुकी','सहज पढ़ा'][l.rating]+'</p>').join('')+
+        (logs.length?'':'<p>अंतिम पंक्ति के बाद अपना अनुभव चुनो।</p>')+button('mode:read','इस पाठ के सवाल')+' '+button('mode:sounds','शब्दों का अभ्यास')+'</aside></div>';
+    }
+    const synth=window.speechSynthesis;
+    function speak(text){
+      const voice=synth?.getVoices().find(v=>/^hi([-_]|$)/i.test(v.lang)&&v.localService);
+      if(!voice||!window.SpeechSynthesisUtterance){
+        $('#notice').textContent='डिवाइस पर हिन्दी की आवाज़ नहीं मिली। किसी बड़े से सुनो, फिर दोहराओ। आवाज़ उपलब्ध होने पर फिर कोशिश करो।';
+        return;
+      }
+      if(!text.trim()){ $('#notice').textContent='पहले कुछ लिखो।'; return; }
+      synth.cancel();
+      const u=new SpeechSynthesisUtterance(text);
+      u.lang='hi-IN';
+      u.voice=voice;
+      u.rate=state.mode==='aloud'&&state.pass===0 ? 0.75 : 0.88;
+      u.onerror=e=>{
+        if(!['interrupted','canceled'].includes(e.error)) $('#notice').textContent='आवाज़ नहीं चली। किसी बड़े के साथ बोलकर पढ़ो।';
+      };
+      $('#notice').textContent='';
+      synth.speak(u);
+    }
+    const edit = () => keyboardTarget==='own'&&$('#own') ? $('#own') : $('#part')||$('#reason')||$('#guess');
+    function insert(action,value){
+      const box=action==='stem'?$('#part'):edit();
+      if(!box)return;
+      let start=box.selectionStart;
+      if(action==='erase'&&start===box.selectionEnd)start=Math.max(0,start-1);
+      const part=({space:' ',newline:'\n',erase:'',stem:genre()[1][draft().step][3]+' ',key:value})[action];
+      box.setRangeText(part,start,box.selectionEnd,'end');
+      box.dispatchEvent(new Event('input',{bubbles:true}));
+      box.focus();
+    }
+    function ask(text){
+      prompt=text;
+      $('#feedback').innerHTML=note(text);
+    }
+    function chooseMode(mode){
+      if(!Object.hasOwn(modes,mode))return;
+      state.mode=mode;
+      if(location.hash!=='#'+mode){
+        try {history.replaceState(null,'','#'+mode);}
+        catch {location.hash=mode;}
+      }
+    }
+    function update(move=false){
+      keyboardTarget='';
+      render(move);
+      preview();
+      save();
+    }
+    function respond(action,value){
+      const n=Number(value), d=draft(), a=answer(), t=book(), r=state.round;
+      const previousPrompt=prompt;
+      prompt='';
+      warning='';
+      const playback={
+        sayBuild:()=>{const x=buildWords[state.build.pos];return x[5]+x[2];},
+        hearPrompt:()=> (topic()===genre()[2].length?d.own:genre()[2][topic()])+'। '+genre()[1][d.step][1],
+        hearQuestion:()=>t.questions[questionIndex()][0],
+        listen:()=>state.pass===2?t.lines.map(plain).join(' '):state.pass===0?t.lines[state.line].replaceAll(' / ','। '):plain(t.lines[state.line]),
+        piece:()=>t.lines[state.line].split(' / ')[n],
+        hear:()=>n===Number(r.flip)?item(r.queue[r.at]).right:item(r.queue[r.at]).other,
+        hearLine:()=>{const v=item(r.queue[r.at]);return v.line.replace('___',v.right);},
+        speakDraft:assemble, ladder:()=>'कि, की, कु, कू, के, कै, को, कौ', letters:()=>'ब, व, स, श, त, थ, ड़, ढ़'
+      };
+      if(playback[action])return speak(playback[action]());
+      synth?.cancel();
+      switch(action){
+        case 'stop':return;
+        case 'mode':chooseMode(value);break;
+        case 'step':d.step=n;d.review=false;break;
+        case 'probe':return ask(probe(d.parts[d.step]||'',d.step));
+        case 'hint':return ask(genre()[1][d.step][2]);
+        case 'key':case 'space':case 'newline':case 'erase':case 'stem':return insert(action,value);
+        case 'next':{
+          const steps=genre()[1], s=(d.parts[d.step]||'').trim();
+          if(!s||(s===steps[d.step][3].trim()&&!['प्राप्तकर्ता','संबोधन'].includes(steps[d.step][0])))return ask('अपनी बात जोड़ो। '+steps[d.step][2]);
+          if(topic()===genre()[2].length&&!d.own.trim()){ $('#own').focus();return ask('अपना विषय भी लिखो।'); }
+          const follow=probe(s,d.step);
+          if(follow!==steps[d.step][2]&&!previousPrompt){
+            ask(follow+' जवाब सुधारो या आगे बढ़ने के लिए फिर से बटन दबाओ।');
+            return;
+          }
+          if(d.step<steps.length-1)d.step++;
+          else {
+            const missing=steps.findIndex((_,j)=>!d.parts[j]?.trim());
+            if(missing===-1)d.review=true;
+            else {d.step=missing;prompt='यह हिस्सा अभी खाली है।';}
+          }
+          break;
+        }
+        case 'clearDraft':
+          if(!confirm('सिर्फ़ इस विषय का मसौदा मिटाएँ?'))return;
+          delete state.drafts[state.genre+'-'+topic()];break;
+        case 'print':window.print();return;
+        case 'question':state.q[state.book]=n;break;
+        case 'think':if(!a.guess.trim())return ask('एक अनुमान लिखो। पाठ से उसे अभी जाँचेंगे।');a.stage=1;break;
+        case 'backGuess':a.stage=0;break;
+        case 'backClue':a.stage=1;break;
+        case 'showClue':
+          a.clue=t.questions[questionIndex()][1];
+          a.stage=2;break;
+        case 'clue':
+          a.clue=n;
+          if(n===t.questions[questionIndex()][1])a.stage=2;
+          break;
+        case 'compare':
+          if(!a.reason.trim())return ask('पहले सुराग से अपनी बात जोड़कर लिखो।');
+          if(a.reason.trim()===plain(t.lines[a.clue-1]))return ask('पंक्ति तो मिल गई। अब उसका मतलब अपने शब्दों में लिखो।');
+          a.stage=3;break;
+        case 'buildMode':state.focus='बनाओ';break;
+        case 'build':
+          state.build.tried=true;
+          state.build.done=n===Number(state.build.flip);
+          break;
+        case 'advanceBuild':
+          state.build={pos:(state.build.pos+1)%buildWords.length,flip:Math.random()<.5};
+          break;
+        case 'round':newRound();break;
+        case 'pick':pick(n);break;
+        case 'nextWord':r.at++;r.wrong=false;r.done=false;r.flip=Math.random()<.5;break;
+        case 'pass':state.pass=n;state.line=0;break;
+        case 'line':state.line+=n;break;
+        case 'rate':
+          (state.logs[state.book]??=[]).push({pass:state.pass,rating:n});
+          state.logs[state.book]=state.logs[state.book].slice(-12);
+          if(state.pass<2&&n>0)state.pass++;
+          state.line=0;
+          if(state.pass===2&&n===0)state.pass=1;
+          warning='कोशिश दर्ज हुई। '+(n===0?'एक बार साथ पढ़ो।':'अब अपनी समझ जाँचो या फिर से पढ़ो।');
+          break;
+        case 'reset':
+          if(!confirm('हिन्दी साथी के सभी मसौदे और अभ्यास मिटाएँ?'))return;
+          state=init();chooseMode('write');break;
+        default:return;
+      }
+      update(['mode','step','next','question','think','clue','showClue','backClue','rate','pass'].includes(action));
+    }
+    async function start(){
+      try {
+        const stored=await window.storage.get(key);
+        if(stored?.value)state=Object.assign(init(),JSON.parse(stored.value));
+      } catch { $('#warning').textContent='पुराना काम नहीं खुला।'; }
+      const route=location.hash.slice(1);
+      if(Object.hasOwn(modes,route)) state.mode=route;
+      else if(Object.hasOwn(genres,route)){state.genre=route;state.mode='write';}
+      document.addEventListener('click',e=>{
+        const b=e.target.closest('[data-do]');
+        if(b&&!b.disabled)respond(...b.dataset.do.split(':'));
+      });
+      document.addEventListener('focusin',e=>{
+        if(e.target.tagName==='TEXTAREA')keyboardTarget=e.target.id;
+      });
+      document.addEventListener('input',e=>{
+        const {id,value}=e.target;
+        if(id==='part'){
+          draft().parts[draft().step]=value;
+          draft().checks=[];
+          preview();
+        }else if(id==='own'){
+          draft().own=value;
+          $('#assignment').textContent=value;
+          draft().checks=[];
+        }else if(id==='guess'||id==='reason'){
+          answer()[id]=value;
+        }else return;
+        if($('#feedback'))$('#feedback').textContent='';
+        prompt='';
+        save();
+      });
+      document.addEventListener('change',e=>{
+        const {id,value,dataset,checked}=e.target;
+        if(id==='genre')state.genre=value;
+        else if(id==='topic')state.topics[state.genre]=+value;
+        else if(id==='book'){state.book=+value;state.line=0;state.pass=0;}
+        else if(id==='focus'){state.focus=value;if(value!=='बनाओ')newRound();}
+        else if(dataset.check!==undefined)draft().checks[+dataset.check]=checked;
+        else return;
+        synth?.cancel();
+        prompt=warning='';
+        update();
+      });
+      window.addEventListener('pagehide',()=>synth?.cancel());
+      synth?.getVoices();
+      update();
+    }
+    start();
+    </script>
+  </body>
+</html>
