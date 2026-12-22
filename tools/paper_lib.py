@@ -9,7 +9,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph,
-                                Spacer, Table, TableStyle, Flowable, KeepTogether)
+                                Spacer, Table, TableStyle, Flowable, KeepTogether, PageBreak)
 from reportlab.pdfgen import canvas as pdfcanvas
 
 _FONT_DIRS = ('/usr/share/fonts/truetype/dejavu/',          # debian, ubuntu
@@ -343,7 +343,7 @@ def build_scheme(schemes, path, header):
 
     for si, sc in enumerate(schemes):
         if si:
-            story.append(Spacer(1, 6))
+            story.append(PageBreak() if header.get('separate_papers') else Spacer(1, 6))
         head = Table([[Paragraph('<font name="UI-Bold" size="12">%s</font>' % sc['title'], S_ANS),
                        Paragraph('<font name="Mono" size="8" color="#5A5A66">%s</font>'
                                  % sc['meta'].upper(), S_MARKS)]],

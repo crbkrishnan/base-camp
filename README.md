@@ -1,12 +1,12 @@
 # Base Camp
 
-A static study site for one Grade 7 IGCSE student. It has 43 interactive topic pages across eight subjects, more
+A static study site for one Grade 7 IGCSE student. It has 44 interactive topic pages across eight subjects, more
 than 150 printable test papers and mark schemes, and a hub that tracks progress across all of them.
 
 | Subject | Topic pages | Printed papers |
 |---|---|---|
 | Maths | 10 (Units 1–4, 7, 9–12, 14.3–14.5) | A–D + scheme per page; two 80-mark mocks (Units 1–12, and Units 9, 11, 14); a cumulative paper |
-| Physics | 6 | A–D + scheme per page |
+| Physics | 7 | A–D + scheme per page |
 | Chemistry | 4 | A–D + scheme per page |
 | Biology | 4 | A–D for gas exchange; two 80-mark biology mocks for the rest |
 | Computing | 5 | A–D + scheme per page |

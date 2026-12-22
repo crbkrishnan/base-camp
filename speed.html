@@ -242,6 +242,11 @@ select{font-family:var(--mono);font-size:14px;padding:7px 9px;border:1px solid v
 .working b{color:var(--spd)}
 @media (max-width:600px){ .solve{grid-template-columns:1fr} .solve .tri{margin:0 auto} }
 
+#ladder summary{cursor:pointer;line-height:1.45;padding:14px}
+.labcard{border:1px solid var(--line);background:var(--card);border-radius:12px;margin:8px 0}
+.labcard p,.labcard label{display:block;margin:0 16px 16px}
+#tiers h3{margin-top:28px}
+#tiers small{font-family:var(--mono);float:right}
 </style>
 
 <script>
@@ -265,6 +270,23 @@ select{font-family:var(--mono);font-size:14px;padding:7px 9px;border:1px solid v
   };
 })();
 </script>
+<script type="application/json" id="hub-card">
+{
+  "id": "speed",
+  "file": "speed.html",
+  "subject": "physics",
+  "status": "ready",
+  "papers": 4,
+  "title": "How Fast, How Far, How Long",
+  "sub": "8.1 Speed · 8.2 Distance–time graphs",
+  "blurb": "Run a journey, read its graph and solve for speed, distance or time. Work through 40 problems from unit conversions to catch-up races.",
+  "meta": [
+    "30 marks",
+    "6 lessons",
+    "live journey graph"
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -272,8 +294,9 @@ select{font-family:var(--mono);font-size:14px;padding:7px 9px;border:1px solid v
 <a href="index.html" style="display:inline-block;margin:22px 0 -20px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft);border:1px solid var(--line);border-radius:99px;padding:6px 14px;background:var(--card)">&larr;&nbsp; Base camp</a>
 
 <header class="mast">
-  <div class="eyebrow">IGCSE Physics · Grade 7 · Motion</div>
+  <div class="eyebrow">IGCSE Physics · Grade 7 · Forces and Motion</div>
   <h1>How <em>Fast</em>,<br>How <i>Far</i>, How <b>Long</b></h1>
+  <p><strong>8.1 Speed · 8.2 Distance–time graphs</strong></p>
   <p class="lede">Three quantities, one relationship, and almost every dropped mark in the topic comes from the same two places: mixing up the units, or averaging speeds that should never have been averaged. The physics here is easy. The carelessness is what costs you.</p>
 
   <div class="target">
@@ -295,6 +318,7 @@ select{font-family:var(--mono);font-size:14px;padding:7px 9px;border:1px solid v
   <a href="#quick">Quick checks</a>
   <a href="#short">Short answers</a>
   <a href="#word">Word problems</a>
+  <a href="#ladder">40 practice problems</a>
   <a href="#traps">Exam traps</a>
   <a href="#papers">Test papers</a>
 </nav>
@@ -440,6 +464,20 @@ select{font-family:var(--mono);font-size:14px;padding:7px 9px;border:1px solid v
 
 
 
+<section id="ladder">
+  <div class="shead"><h2>Practice ladder</h2><span class="tag">Unmarked</span></div>
+  <p>Write your answer before opening each card. Tick it once you can explain the working. Your ticks stay separate from the 30 marks.</p>
+  <figure style="margin:1em auto;max-width:560px">
+  <svg viewBox="0 0 390 216" role="img" aria-label="Tara’s distance from home in metres against seconds. Points (0,0), (15,60), (25,60), (45,0).">
+    <text x="40" y="16">Distance from home (m)</text>
+    <path stroke="#bab7ae" fill="none" d="M40 40H355 M40 80H355 M40 120H355 M145 40V160 M215 40V160 M285 40V160 M355 40V160"/>
+    <path d="M40 26V160H365" stroke="currentColor" fill="none" stroke-width="2"/>
+    <path d="M40 160L145 40H215L355 160" fill="none" stroke="#117367" stroke-width="4"/>
+    <g text-anchor="middle" font-size="14"><text x="21" y="45">60</text><text x="21" y="85">40</text><text x="21" y="125">20</text><text x="40" y="181">0</text><text x="145" y="181">15</text><text x="215" y="181">25</text><text x="285" y="181">35</text><text x="355" y="181">45</text><text x="200" y="207">Time (s)</text></g>
+  </svg>
+  <figcaption>Tara runs straight away from home, stops and returns along the same road. A falling line here means she is getting closer to home. <strong>Total distance travelled</strong> can only rise or stay level.</figcaption>
+</figure><div id="tiers"></div>
+</section>
 <section id="traps">
   <div class="shead"><h2>Five traps</h2><span class="tag">Read before any test</span></div>
   <div class="traps">
@@ -881,7 +919,72 @@ function refresh(){
   document.getElementById('bar-puzzles').style.width = Math.min(100,(S.puzzles||0)*10)+'%';
 }
 
+const LAB = [
+  ["A runner covers 80 m in 10 s. Find speed.", "80 ÷ 10 = 8 m/s."],
+  ["A bus travels at 12 m/s for 5 s. How far?", "12 × 5 = 60 m."],
+  ["A lift rises 24 m at 3 m/s. How long?", "24 ÷ 3 = 8 s."],
+  ["Convert 54 km/h to m/s.", "54 ÷ 3.6 = 15 m/s."],
+  ["Convert 7.5 m/s to km/h.", "7.5 × 3.6 = 27 km/h."],
+  ["Read the graph. How far from home is Tara at 20 s?", "The middle section sits at 60 m."],
+  ["When is Tara stationary?", "From 15 s to 25 s. The height stays fixed."],
+  ["How long does the stop last?", "25 − 15 = 10 s."],
+  ["When does Tara arrive home again?", "At 45 s the line reaches zero."],
+  ["Which moving section is faster?", "The first. The same 60 m takes less time."],
+  ["Find the outward speed.", "60 ÷ 15 = 4 m/s."],
+  ["Find the speed towards home.", "60 ÷ (45 − 25) = 3 m/s. Speed is positive."],
+  ["Find the distance from home at 35 s.", "60 − 3 × (35 − 25) = 30 m."],
+  ["Find the total distance travelled by 35 s.", "60 + 30 = 90 m."],
+  ["Sketch cumulative distance against time.", "Join (0,0), (15,60), (25,60), (45,120). Use s and m. The last line rises."],
+  ["A cyclist travels 2.4 km in 8 min. Find m/s.", "2400 ÷ 480 = 5 m/s."],
+  ["A van covers 18 km in 24 min. Find km/h.", "18 ÷ (24/60) = 45 km/h."],
+  ["A train travels at 72 km/h for 45 s. Find metres.", "72 ÷ 3.6 × 45 = 900 m."],
+  ["How many minutes for 3 km at 2.5 m/s?", "3000 ÷ 2.5 ÷ 60 = 20 min."],
+  ["Sketch 6 m/s for 5 s then 2 m/s for 10 s away from home.", "Join (0,0), (5,30), (15,50). The second slope is gentler."],
+  ["Find Tara’s whole-trip average speed.", "120 ÷ 45 = 8/3 m/s. Include the stop."],
+  ["Find her average while moving only.", "120 ÷ 35 = 24/7 m/s."],
+  ["At which two times is Tara 36 m from home?", "36 ÷ 4 = 9 s and 25 + 24 ÷ 3 = 33 s."],
+  ["A second runner leaves home at 5 s at 3 m/s along the same road. When does he first catch Tara?", "He reaches 60 m at 5 + 60 ÷ 3 = 25 s, just as she leaves."],
+  ["A graph rises from (12 s, 50 m) to (32 s, 130 m). Find speed.", "(130 − 50) ÷ (32 − 12) = 4 m/s. Use changes."],
+  ["A bike covers 600 m at 5 m/s, rests 1 min, then covers 300 m at 10 m/s. Find average speed.", "900 ÷ (120 + 60 + 30) = 30/7 m/s."],
+  ["A car must average 60 km/h over 90 km. It spends 1 h on the first 45 km. Find the remaining speed needed.", "90 ÷ 60 = 1.5 h available. 45 ÷ 0.5 = 90 km/h."],
+  ["A bus leaves at 09:48 and travels 27 km at 36 km/h. When does it arrive?", "27 ÷ 36 h = 45 min. Arrival at 10:33."],
+  ["One square represents 4 s horizontally and 15 m vertically. Find speed for a rise of 8 squares in 5 squares.", "120 ÷ 20 = 6 m/s."],
+  ["A line curves upwards and grows steeper on a distance–time graph. Describe the motion and justify.", "The object speeds up. Equal time intervals give larger and larger distance gains."],
+  ["Tara wants to average 3 m/s over the same route at the same moving speeds. How long may she stop?", "120 ÷ 3 − 15 − 20 = 5 s."],
+  ["She keeps the original stop but wants an average of 4 m/s. What return speed is needed?", "120 ÷ 4 = 30 s total. Only 5 s remain. 60 ÷ 5 = 12 m/s."],
+  ["A friend starts at home at 25 s and walks out at 2 m/s. Where do they meet on Tara’s original return?", "They close 60 m at 5 m/s in 12 s. Meeting point 24 m from home."],
+  ["How long is Tara more than 30 m from home?", "Outward crossing at 7.5 s. Return crossing at 35 s. Difference 27.5 s."],
+  ["Why is a vertical segment impossible on this journey graph?", "Distance would change in zero elapsed time. No finite speed can do that."],
+  ["Out and back over equal distances at 6 and 12 m/s. Prove the average with a 72 m outward leg.", "144 ÷ (12 + 6) = 8 m/s. The slower leg takes longer."],
+  ["At those same speeds for 12 s each, what changes?", "Distances 72 and 144 m. Average 216 ÷ 24 = 9 m/s. Equal times give equal weight."],
+  ["A 120 m train clears a 180 m bridge in 15 s from nose entering to tail leaving. Find km/h.", "The nose travels 300 m. 300 ÷ 15 × 3.6 = 72 km/h."],
+  ["A runner starts 40 m ahead at 3 m/s. You chase at 5 m/s. Give the intersection coordinates on a graph of distance from your start.", "The gap closes at 2 m/s in 20 s. Both are at 100 m. Plot (20 s, 100 m)."],
+  ["A rider wants 20 km/h over two equal 10 km legs. The first averages 10 km/h. Can a faster second leg rescue the target?", "The 20 km target allows 1 h. The first leg already uses 1 h. No finite speed covers the remaining distance in zero time."]
+];
+function renderPractice(){
+  S.lab = S.lab || {};
+  const host = document.getElementById('tiers');
+  ['Warm-up','Standard','Exam','Stretch'].forEach((tier,k)=>{
+    const start=k*10;
+    const group=document.createElement('div');
+    group.innerHTML='<h3>'+tier+'<small></small></h3>';
+    const update=()=>group.querySelector('small').textContent=group.querySelectorAll('input:checked').length+' of 10';
+    LAB.slice(start,start+10).forEach(([q,a],j)=>{
+      const id=start+j;
+      const card=document.createElement('details');
+      card.className='labcard';
+      card.innerHTML=`<summary><strong>L${id+1}</strong> · ${q}</summary><p>${a}</p><label><input type="checkbox"> Solved on my own</label>`;
+      const tick=card.querySelector('input');
+      tick.checked=!!S.lab[id];
+      tick.onchange=()=>{ S.lab[id]=tick.checked; update(); save(); };
+      group.appendChild(card);
+    });
+    update();
+    host.appendChild(group);
+  });
+}
 function restore(){
+  renderPractice();
   Object.keys(S.lessons).forEach(i=>{
     const cb = document.querySelector(`[data-lesson="${i}"]`);
     if(cb) cb.checked = !!S.lessons[i];
@@ -972,6 +1075,7 @@ function jPaint(){
 }
 
 function jReset(){
+  lastPreset = null;
   jT = 0; jD = 0; jV = 0; jRun = false; jLegs = null; jPts = ['60,300'];
   document.getElementById('runBtn').textContent = 'Start';
   jPaint();
@@ -1035,6 +1139,7 @@ const J_PUZZLES = [
 ];
 let jQ = null;
 document.getElementById('jPuzzle').addEventListener('click', ()=>{
+  jReset();
   jQ = J_PUZZLES[Math.floor(Math.random()*J_PUZZLES.length)];
   const box = document.getElementById('jQuiz');
   box.classList.add('on');
