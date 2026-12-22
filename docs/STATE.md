@@ -254,6 +254,14 @@ Added 14 September 2026 (commit `922d688`), recorded here on 22 December 2026.
   80 per paper and that every part-mark total agrees with its question. Like the maths mock, 80 is an exception to
   `CLAUDE.md` #5, not a change to it.
 
+## Reading Detective
+
+`detective.html` is a separate English practice tool. Its six passages each have seven marked choices, a written self-check, a guided tutor and five question-setting tasks. Corrections and retakes leave the first result intact. The hub climb score is unaffected.
+
+Keep passage order stable. The two original records under `reading-detective-v1` map to the first two slots. Older completed results are imported in passage order because that version stored neither timestamps nor earlier attempts.
+
+The two core passages are the suggested starting point. After two completions the latest new passage determines the next level. Scores of 0–3 suggest one level down, 4–5 hold and 6–7 suggest one level up unless the pupil practised first. If a level is exhausted, use the closest unused level, favouring the easier one on ties. Within a level prefer a change of genre. The learner can always choose manually. Writing self-checks are shown separately. Run `node tools/test-detective.js` and `node tools/smoke.js .` after edits.
+
 ## English story-writing tips
 
 Added 4 October 2026 at the tutor's request: `storywriting.html`. Part 1: twelve genres (adventure, mystery, fantasy, science fiction, spooky and suspense, historical, everyday life, humour, fable, sport, dystopian, survival), each with 4–6 one-line tips and an expandable `<details>` paragraph (one paragraph, ending in a "Try it" task).
