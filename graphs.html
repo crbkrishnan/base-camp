@@ -17,8 +17,8 @@
   "papers": 4,
   "title": "Where It Starts, How Steep It Climbs",
   "sub": "Functions, plotting, gradient and intercept, interpreting graphs",
-  "blurb": "Two dials, m and c, drive a live line so y = mx + c is something you see before you read it; a two-stage function machine plots its own outputs and makes you build the machine behind a set of mappings. Pitched above textbook level, with a warm-up gate, a toolkit card and a 12-problem stretch lab.",
-  "meta": ["30 marks", "6 lessons", "live line machine", "12-problem stretch lab"]
+  "blurb": "Two dials, m and c, drive a live line so y = mx + c is something you see before you read it; a two-stage function machine plots its own outputs and makes you build the machine behind a set of mappings. Pitched above textbook level, with a warm-up gate, a toolkit card and a 40-problem practice ladder that climbs from one-step warm-ups to final-question stretch problems.",
+  "meta": ["30 marks", "6 lessons", "live line machine", "40-problem practice ladder"]
 }
 </script>
 
@@ -266,6 +266,12 @@ svg.qfig{display:block;width:100%;max-width:470px;height:auto;margin:10px 0;back
 .worked ol{margin:0 0 10px;padding-left:20px}
 .labcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:0 var(--r) var(--r) 0;padding:16px 17px;margin-bottom:11px}
 .labscore{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--pc);background:var(--pc-tint);display:inline-block;padding:5px 12px;border-radius:99px;margin-bottom:12px}
+.tierhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:26px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.tierhead h3{margin:0;font-size:20px}
+.tierhead .tiercount{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink-soft);margin-left:auto}
+.tierhead p{flex:1 0 100%;margin:2px 0 0;font-size:15px;color:var(--ink-soft)}
+.labcard.tier-warm-up{border-left-color:var(--ok)} .labcard.tier-standard{border-left-color:var(--de)}
+.labcard.tier-exam{border-left-color:var(--fr)}
 #ln-table{gap:16px}
 @media (max-width:600px){
   .kit{grid-template-columns:1fr}
@@ -310,7 +316,7 @@ svg.qfig{display:block;width:100%;max-width:470px;height:auto;margin:10px 0;back
   <p class="lede">Every straight line on every exam paper is described by two numbers: where it crosses the y-axis, and how much it rises for each step to the right. Get those two and you can draw it, name it, compare it, and say what it means when the axes are rupees and kilometres instead of x and y.</p>
 
   <div class="target">
-    <strong>The deal.</strong> You've been landing around <span class="num">10 out of 15</span>. This page is out of <span class="num">30</span>, so the honest target is <span class="num">21</span> on the first pass and <span class="num">26</span> on the second. Fair warning: this page is pitched <strong>above</strong> the textbook exercise, because the school papers are. Q11 onwards are written at the level of the hardest question on a real paper. If you only want the easy marks, do Q1–Q10 and stop. If you want the grade, the stretch lab at the bottom is where it is won.
+    <strong>The deal.</strong> You've been landing around <span class="num">10 out of 15</span>. This page is out of <span class="num">30</span>, so the honest target is <span class="num">21</span> on the first pass and <span class="num">26</span> on the second. Fair warning: this page is pitched <strong>above</strong> the textbook exercise, because the school papers are. Q11 onwards are written at the level of the hardest question on a real paper. If you only want the easy marks, do Q1–Q10 and stop. If you want the grade, the practice ladder at the bottom is where it is won.
   </div>
 
   <div class="strip">
@@ -331,7 +337,7 @@ svg.qfig{display:block;width:100%;max-width:470px;height:auto;margin:10px 0;back
   <a href="#short">Short answers</a>
   <a href="#word">Word problems</a>
   <a href="#traps">Exam traps</a>
-  <a href="#lab">Stretch lab</a>
+  <a href="#ladder">Practice ladder</a>
   <a href="#papers">Test papers</a>
 </nav>
 
@@ -522,11 +528,11 @@ svg.qfig{display:block;width:100%;max-width:470px;height:auto;margin:10px 0;back
   </div>
 </section>
 
-<!-- ============ STRETCH LAB ============ -->
-<section id="lab">
-  <div class="shead"><h2>The stretch lab</h2><span class="tag">12 problems · not marked · exam level and above</span></div>
-  <p class="snote">These are harder than anything in the 30 marks above, deliberately. Each one is the shape of a final-question-on-the-paper problem. They count for nothing on the strip at the top, which means the only reason to do them is that they work. Tick a problem only if you got it <em>without</em> opening the solution.</p>
-  <div class="labscore" id="labScore">0 of 12 solved without the solution</div>
+<!-- ============ PRACTICE LADDER ============ -->
+<section id="ladder">
+  <div class="shead"><h2>The practice ladder</h2><span class="tag">40 problems · not marked</span></div>
+  <p class="snote">Forty problems in four rungs of ten, easiest first: warm-up, standard, exam, stretch. Start at the bottom even if the warm-up looks beneath you — it takes ten minutes and finds the gap before a stretch problem does. Then climb, in order. The last ten are harder than anything in the 30 marks above, deliberately. None of this counts on the strip at the top, so the only reason to do it is that it works. Tick a problem only if you solved it <em>without</em> opening the solution. A hint costs you nothing; reading the solution costs you the problem.</p>
+  <div class="labscore" id="labScore">0 of 40 solved without the solution</div>
   <div id="labList"></div>
 </section>
 
@@ -546,7 +552,7 @@ svg.qfig{display:block;width:100%;max-width:470px;height:auto;margin:10px 0;back
 </section>
 
 <footer>
-  <span>Your answers, marks, finished lessons and lab ticks are saved on this device.</span>
+  <span>Your answers, marks, finished lessons and ladder ticks are saved on this device.</span>
   <button class="btn ghost" type="button" id="resetBtn" style="margin-left:auto">Reset my progress</button>
 </footer>
 
@@ -799,8 +805,8 @@ const LESSONS = [
         <li>Same cost: 15g + 200 = 25g + 50, so 150 = 10g, <strong>g = 15 GB</strong>, where both cost ₹425.</li>
         <li>Beyond 15 GB, A is cheaper, because its gradient (₹15 per GB) is smaller: every extra GB adds less. At 20 GB: A ₹500, B ₹550.</li>
         <li>The exam rewards the reason, not just the verdict. “A, because it has the smaller gradient, so after the lines cross at 15 GB it stays below B.”</li></ol></details></div>`,
-  demo:`<strong>Do this:</strong> on one grid draw y = 2x − 6 and y = −x + 6 from x = 0 to 6. Find where they cross by reading, then by algebra (you should get (4, 2)). Now shade the triangle they make with the y-axis and work out its area. (24.) This is lab problem 3 — you have just done it.`,
-  cliff:`That's the lessons. Now go and lose to Q14 and Q15 — then come back tomorrow and take them apart. After that, the stretch lab.`}
+  demo:`<strong>Do this:</strong> on one grid draw y = 2x − 6 and y = −x + 6 from x = 0 to 6. Find where they cross by reading, then by algebra (you should get (4, 2)). Now shade the triangle they make with the y-axis and work out its area. (24.) This is ladder problem L39 — you have just done it.`,
+  cliff:`That's the lessons. Now go and lose to Q14 and Q15 — then come back tomorrow and take them apart. After that, the practice ladder.`}
 ];
 
 /* ---------------- questions ---------------- */
@@ -847,7 +853,7 @@ const SHORTS = [
  {n:9, m:2, lvl:"standard", q:"Find the equation of the straight line through <span class='num'>(1, 4)</span> and <span class='num'>(5, 16)</span>.",
   scheme:["Gradient = (16 − 4) ÷ (5 − 1) = 3 <span class='num'>[1]</span>",
           "4 = 3(1) + c, so c = 1: <strong>y = 3x + 1</strong> <span class='num'>[1]</span>"],
-  tip:"Check with the point you didn't use: 3(5) + 1 = 16 ✓. Lesson 4 has this exact example worked; if you needed it, that's fine — now do lab problem 2 without it."},
+  tip:"Check with the point you didn't use: 3(5) + 1 = 16 ✓. Lesson 4 has this exact example worked; if you needed it, that's fine — now do ladder problem L33 without it."},
  {n:10, m:2, lvl:"standard", q:`The graph shows the fare for a taxi journey.<br>${FIG_Q10}<strong>(a)</strong> Work out the gradient and say what it means. <span class='num'>[1]</span><br><strong>(b)</strong> What does the point where the line meets the fare axis represent? <span class='num'>[1]</span>`,
   scheme:["(a) (170 − 50) ÷ 10 = 12: the fare rises <strong>₹12 for every kilometre</strong> <span class='num'>[1]</span>. “12” alone scores 0.",
           "(b) <strong>A fixed charge of ₹50</strong> you pay before travelling at all (the fare at 0 km) <span class='num'>[1]</span>"],
@@ -898,47 +904,180 @@ const WORDS = [
   sol:["(a) x + 2 = −2x + 8, so 3x = 6, x = 2 and y = 4: <strong>(2, 4)</strong>. Check: −2(2) + 8 = 4 ✓",
        "(b) y = x + 2 crosses at <strong>(−2, 0)</strong>; y = −2x + 8 crosses at <strong>(4, 0)</strong>.",
        "(c) Base = 4 − (−2) = 6, height = 4. Area = ½ × 6 × 4 = <strong>12 square units</strong>.",
-       "The base is 6, not 2: the distance from −2 to 4 crosses zero. Writing 4 − 2 is the error this question was built to catch. Lab problems 3 and 12 are the same idea, one notch harder."]}
+       "The base is 6, not 2: the distance from −2 to 4 crosses zero. Writing 4 − 2 is the error this question was built to catch. Ladder problems L39 and L40 are the same idea, one notch harder."]}
 ];
 
-/* ---------------- stretch lab ---------------- */
+/* ---------------- practice ladder ---------------- */
+/* figures: every value the student reads off sits on a grid line
+   (checked by tools/legacy/maths_u9_u14/verify_graphs_ladder.py) */
+const FIG_LW4 = gsvg({id:'lw4', x0:0, x1:60, xs:10, y0:0, y1:100, ys:10, yl:2, w:440, h:300,
+  lines:[{pts:[[0,20],[60,80]]}], xt:'time charging (minutes)', yt:'battery (%)',
+  alt:'Battery charge against time: a straight line from 20% at 0 minutes to 80% at 60 minutes'});
+const FIG_LW7 = gsvg({id:'lw7', x0:0, x1:5, xs:1, y0:0, y1:400, ys:40, yl:2, w:440, h:300,
+  lines:[{pts:[[0,0],[5,400]]}], xt:'mass (kg)', yt:'cost (₹)',
+  alt:'Cost of mangoes against mass: a straight line from (0, 0) to (5, 400)'});
+const FIG_LW8 = gsvg({id:'lw8', x0:0, x1:5, xs:1, y0:0, y1:12, ys:1, yl:2, w:440, h:300,
+  lines:[{pts:[[0,1],[5,11]]}], pts:[{x:1,y:3,lab:'A'},{x:4,y:9,lab:'B'}], xt:'x', yt:'y',
+  alt:'A line through A and B on a grid of unit squares'});
+const FIG_LW10 = gsvg({id:'lw10', x0:0, x1:8, xs:1, y0:0, y1:24, ys:4, w:440, h:300,
+  lines:[{pts:[[0,24],[8,0]]}], xt:'time (hours)', yt:'height (cm)',
+  alt:'Candle height against time: a straight line from 24 cm at 0 hours to 0 cm at 8 hours'});
+const FIG_LS5 = gsvg({id:'ls5', x0:-1, x1:4, xs:1, y0:-3, y1:8, ys:1, w:440, h:300,
+  lines:[{pts:[[-1,8],[4,-2]]}], xt:'x', yt:'y',
+  alt:'A straight line falling from left to right, crossing both axes'});
+const FIG_LS8 = gsvg({id:'ls8', x0:-1, x1:4, xs:1, y0:-6, y1:10, ys:1, yl:2, w:440, h:320,
+  lines:[{pts:[[-1,5],[4,0]],col:'var(--fr)'},{pts:[[-1,-1],[4,9]],col:'var(--de)'},{pts:[[-1,-5],[4,5]],col:'var(--pc)'}],
+  text:[{x:3.55,y:0.9,t:'A',col:'var(--fr)'},{x:3.55,y:7.4,t:'B',col:'var(--de)'},{x:3.55,y:3.4,t:'C',col:'var(--pc)'}],
+  xt:'x', yt:'y', alt:'Three straight lines labelled A, B and C'});
+const FIG_LS10 = gsvg({id:'ls10', x0:0, x1:14, xs:1, y0:0, y1:1600, ys:100, yl:2, w:440, h:300,
+  lines:[{pts:[[0,200],[8,1000]]}], xt:'weeks', yt:'savings (₹)',
+  alt:'Savings against weeks: a straight line from ₹200 at week 0 to ₹1000 at week 8'});
+const FIG_LE6 = gsvg({id:'le6', x0:0, x1:50, xs:5, y0:0, y1:4000, ys:400, w:440, h:300,
+  lines:[{pts:[[0,0],[50,4000]]}], xt:'US dollars ($)', yt:'rupees (₹)',
+  alt:'Rupees against dollars: a straight line from (0, 0) to (50, 4000)'});
+const FIG_LE8 = gsvg({id:'le8', x0:0, x1:16, xs:1, y0:0, y1:100, ys:10, yl:2, w:440, h:300,
+  lines:[{pts:[[0,100],[6,40],[7,100],[10,70]]}], xt:'hours after 8 am', yt:'battery (%)',
+  alt:'Battery against time: falling from 100% to 40% over 6 hours, charging back to 100% by hour 7, then falling to 70% at hour 10'});
+
 const LAB = [
- {t:"Through a point, both axes", q:"A line has gradient −3/2 and passes through (2, −1). Find the coordinates of the points where it crosses both axes.",
+ {tier:'stretch', sub:'11.2', t:"Through a point, both axes", q:"A line has gradient −3/2 and passes through (2, −1). Find the coordinates of the points where it crosses both axes.",
   hints:["Find c first by substituting (2, −1) into y = −1.5x + c.","x-axis: y = 0. Dividing by −1.5 is the same as multiplying by −2/3."],
   sol:["−1 = −1.5(2) + c, so c = 2: y = −1.5x + 2.","y-axis: <strong>(0, 2)</strong>. x-axis: 0 = −1.5x + 2, x = 2 ÷ 1.5 = 4/3: <strong>(4/3, 0)</strong>.","Leaving the answer as a fraction is better than 1.33 — it is exact."]},
- {t:"Three in a row", q:"A(−2, 3), B(4, 6) and C(k, 9) lie on one straight line. Find k.",
+ {tier:'stretch', sub:'11.3', t:"Three in a row", q:"A(−2, 3), B(4, 6) and C(k, 9) lie on one straight line. Find k.",
   hints:["The gradient from A to B must equal the gradient from B to C.","Gradient AB is ½. From B, y has to rise 3 more. How far across does that take?"],
   sol:["Gradient AB = (6 − 3) ÷ (4 − (−2)) = 3/6 = ½.","From B to C, y rises 3, so x must rise 3 ÷ ½ = 6: <strong>k = 10</strong>.","Or: (9 − 6) ÷ (k − 4) = ½, so k − 4 = 6."]},
- {t:"Triangle on the y-axis", q:"The lines y = 2x − 6 and y = −x + 6 meet at P. Together with the y-axis they enclose a triangle. Find its area.",
+ {tier:'stretch', sub:'11.2', t:"Triangle on the y-axis", q:"The lines y = 2x − 6 and y = −x + 6 meet at P. Together with the y-axis they enclose a triangle. Find its area.",
   hints:["Find P by setting 2x − 6 = −x + 6.","This time the base lies on the y-axis, between the two y-intercepts. The height is P's x-coordinate."],
   sol:["2x − 6 = −x + 6, so x = 4, y = 2: P = (4, 2).","y-intercepts −6 and 6: base 12. Height = 4 (P's distance from the y-axis).","Area = ½ × 12 × 4 = <strong>24 square units</strong>."]},
- {t:"Run it backwards", q:"y = (2x − 3) ÷ 5. (a) Find x when y = 7. (b) Write the inverse function, x in terms of y.",
+ {tier:'stretch', sub:'11.1', t:"Run it backwards", q:"y = (2x − 3) ÷ 5. (a) Find x when y = 7. (b) Write the inverse function, x in terms of y.",
   hints:["The machine is × 2, − 3, ÷ 5. Undo it last-first.","× 5, then + 3, then ÷ 2."],
   sol:["(a) 7 × 5 = 35, + 3 = 38, ÷ 2 = <strong>19</strong>.","(b) <strong>x = (5y + 3) ÷ 2</strong>.","Check: (2 × 19 − 3) ÷ 5 = 35 ÷ 5 = 7 ✓"]},
- {t:"The temperature that agrees", q:"Fahrenheit and Celsius are linked by F = 1.8C + 32. At what temperature do both scales show the same number?",
+ {tier:'stretch', sub:'11.4', t:"The temperature that agrees", q:"Fahrenheit and Celsius are linked by F = 1.8C + 32. At what temperature do both scales show the same number?",
   hints:["“The same number” means F = C. Replace F with C.","C = 1.8C + 32. Collect the C terms."],
   sol:["C = 1.8C + 32, so −0.8C = 32, C = <strong>−40</strong>.","So −40 °C is −40 °F. On a graph of F against C, that is where the line meets y = x.","This is an intersection question in disguise."]},
- {t:"Fuel per hundred", q:"A car's tank holds 45 litres at the start of a trip and 15 litres after 400 km, falling steadily. (a) Find the gradient of the fuel–distance graph, with units. (b) How much fuel does it use per 100 km? (c) How far could it go on the full 45 litres?",
+ {tier:'stretch', sub:'11.4', t:"Fuel per hundred", q:"A car's tank holds 45 litres at the start of a trip and 15 litres after 400 km, falling steadily. (a) Find the gradient of the fuel–distance graph, with units. (b) How much fuel does it use per 100 km? (c) How far could it go on the full 45 litres?",
   hints:["Gradient = change in fuel ÷ change in distance. Fuel went down, so it is negative.","(c): at that rate, how many km does each litre last?"],
   sol:["(a) (15 − 45) ÷ 400 = −30/400 = <strong>−0.075 litres per km</strong>.","(b) 0.075 × 100 = <strong>7.5 litres per 100 km</strong>.","(c) 45 ÷ 0.075 = <strong>600 km</strong>. Or: 30 litres did 400 km, so 45 litres does 600."]},
- {t:"Parallel, rearranged first", q:"Find the equation of the line parallel to 3y = 2x + 9 that passes through (6, 1).",
+ {tier:'stretch', sub:'11.3', t:"Parallel, rearranged first", q:"Find the equation of the line parallel to 3y = 2x + 9 that passes through (6, 1).",
   hints:["Rearrange 3y = 2x + 9 to read its gradient. Divide every term by 3.","Gradient ⅔; substitute (6, 1)."],
   sol:["3y = 2x + 9 → y = ⅔x + 3, so m = ⅔.","1 = ⅔(6) + c = 4 + c, so c = −3.","<strong>y = ⅔x − 3</strong>. Taking the gradient as 2 (not rearranging first) is the trap."]},
- {t:"Spot the parallels", q:"Which of these lines are parallel to each other? y = 3x − 1, 2y = 6x + 5, y − 3x = 4, 3y = x + 2.",
+ {tier:'exam', sub:'11.3', t:"Spot the parallels", q:"Which of these lines are parallel to each other? y = 3x − 1, 2y = 6x + 5, y − 3x = 4, 3y = x + 2.",
   hints:["Put each one into y = mx + c and list the four gradients.","3y = x + 2 has gradient ⅓, not 3."],
   sol:["Gradients: 3, 3, 3 and ⅓.","So <strong>the first three are parallel</strong>; 3y = x + 2 is not.","Any of the first three could be the same line as another — check c: −1, 2.5 and 4. All different, so three distinct parallel lines."]},
- {t:"Described in words", q:"On a straight line, every time x increases by 4, y decreases by 10. The line passes through (2, 7). Find its equation and where it crosses the x-axis.",
+ {tier:'stretch', sub:'11.3', t:"Described in words", q:"On a straight line, every time x increases by 4, y decreases by 10. The line passes through (2, 7). Find its equation and where it crosses the x-axis.",
   hints:["The gradient is rise over run, and a decrease is a negative rise.","m = −10/4 = −2.5. Then c from (2, 7)."],
   sol:["m = −2.5; 7 = −2.5(2) + c, so c = 12: <strong>y = 12 − 2.5x</strong>.","x-axis: 0 = 12 − 2.5x, x = <strong>4.8</strong>, so (4.8, 0).","Check: 12 − 2.5(4.8) = 12 − 12 = 0 ✓"]},
- {t:"The catch-up", q:"Arjun leaves home at noon and cycles at 12 km/h. At the same moment Meera is 30 km down the same road, cycling away from him at 6 km/h. When and where does Arjun catch her?",
+ {tier:'stretch', sub:'11.4', t:"The catch-up", q:"Arjun leaves home at noon and cycles at 12 km/h. At the same moment Meera is 30 km down the same road, cycling away from him at 6 km/h. When and where does Arjun catch her?",
   hints:["Write each person's distance from Arjun's home after t hours. Arjun: d = 12t. Meera starts at 30.","Catching up means the same distance at the same time — set them equal."],
   sol:["Arjun: d = 12t. Meera: d = 30 + 6t.","12t = 30 + 6t → 6t = 30 → t = 5. <strong>At 5 pm, 60 km from home</strong>.","On a distance–time graph that is where the two lines cross; the gradients are the speeds."]},
- {t:"Find the machine", q:"A two-stage machine does × a then + b. It maps 2 → 11 and 5 → 20. Find a and b.",
+ {tier:'exam', sub:'11.1', t:"Find the machine", q:"A two-stage machine does × a then + b. It maps 2 → 11 and 5 → 20. Find a and b.",
   hints:["The outputs went up by 9 when the inputs went up by 3. Which stage causes that?","That is a gradient. Then find b like c."],
   sol:["Gradient = (20 − 11) ÷ (5 − 2) = 3, so <strong>a = 3</strong>.","11 = 3(2) + b, so <strong>b = 5</strong>.","× a then + b is y = ax + b — the machine is y = mx + c in disguise, which is why the function machine above always draws a straight line."]},
- {t:"Built from an area", q:"A line passes through (0, −4) and crosses the positive x-axis. The triangle it makes with the two axes has area 12. Find the equation of the line.",
+ {tier:'stretch', sub:'11.3', t:"Built from an area", q:"A line passes through (0, −4) and crosses the positive x-axis. The triangle it makes with the two axes has area 12. Find the equation of the line.",
   hints:["The triangle has a corner at the origin. One side is 4 long (down the y-axis). What must the other side be?","½ × 4 × k = 12 gives the x-intercept k. Then gradient from (0, −4) to (k, 0)."],
-  sol:["½ × 4 × k = 12, so k = 6: the line passes through (6, 0).","Gradient = (0 − (−4)) ÷ (6 − 0) = ⅔.","<strong>y = ⅔x − 4</strong>. Working backwards from an answer to a line is the skill a top-band question tests."]}
+  sol:["½ × 4 × k = 12, so k = 6: the line passes through (6, 0).","Gradient = (0 − (−4)) ÷ (6 − 0) = ⅔.","<strong>y = ⅔x − 4</strong>. Working backwards from an answer to a line is the skill a top-band question tests."]},
+
+ /* ---- warm-up: one step, straight recall (indices 12–21) ---- */
+ {tier:'warm-up', sub:'11.1', t:"Forwards through a machine", q:"A function machine does × 4 then − 3. What comes out when you put in 5? What comes out when you put in −2?",
+  hints:["Do the stages in the order the machine does them: × 4 first.","−2 × 4 = −8. Then take 3 more away."],
+  sol:["5 × 4 = 20, then 20 − 3 = <strong>17</strong>.","−2 × 4 = −8, then −8 − 3 = <strong>−11</strong>.","As an equation this machine is y = 4x − 3. Same machine, fewer boxes."]},
+ {tier:'warm-up', sub:'11.2', t:"On the line or not", q:"Which of these points lie on the line y = 2x − 1?<br>(3, 5) &nbsp; (−2, −4) &nbsp; (0, −1) &nbsp; (4, 9)",
+  hints:["Put the x-coordinate into the rule. If you get the y-coordinate, the point is on the line.","(−2, −4): work out 2 × (−2) − 1 carefully. Is it −4?"],
+  sol:["(3, 5): 2(3) − 1 = 5 ✓","(−2, −4): 2(−2) − 1 = −5, not −4 ✗","(0, −1): 2(0) − 1 = −1 ✓","(4, 9): 2(4) − 1 = 7, not 9 ✗","So <strong>(3, 5) and (0, −1)</strong>. A point is on a line exactly when its coordinates make the equation true — that sentence is most of plotting."]},
+ {tier:'warm-up', sub:'11.2', t:"Fill the table", q:"Complete the table for y = 3x − 2, then say what you notice about the y row.<table class='data' style='max-width:430px'><tr><th>x</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>y</th><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>",
+  hints:["x = −2: 3 × (−2) = −6, then − 2.","Look at how much y goes up each time x goes up by 1."],
+  sol:["y = <strong>−8, −5, −2, 1, 4, 7</strong>.","Each y is 3 more than the last — the 3 in front of x. That step is the gradient, and spotting it lets you check a table without redoing every column.","x = 0 gives −2: the y-intercept, sitting in the table exactly where you'd expect it."]},
+ {tier:'warm-up', sub:'11.4', t:"Read it off", q:`The graph shows a phone's battery while it charges.<br>${FIG_LW4}<strong>(a)</strong> What was the battery at when it went on charge? <strong>(b)</strong> What was it after 30 minutes?`,
+  hints:["“When it went on charge” is time 0 — where the line meets the battery axis.","For (b), go up from 30 on the time axis to the line, then across. Each square up is 10%."],
+  sol:["(a) The line starts at <strong>20%</strong>.","(b) At 30 minutes the line is at <strong>50%</strong>.","Read the scale before you count squares: one square across is 10 minutes, not 1."]},
+ {tier:'warm-up', sub:'11.1', t:"Backwards through a machine", q:"A function machine does × 2 then + 7. The output is 19. What was the input? What input gives an output of −3?",
+  hints:["Undo the last stage first: take away 7.","Then halve."],
+  sol:["19 − 7 = 12, 12 ÷ 2 = <strong>6</strong>. Check: 6 × 2 + 7 = 19 ✓","−3 − 7 = −10, −10 ÷ 2 = <strong>−5</strong>. Check: −5 × 2 + 7 = −3 ✓","Undoing in the wrong order — ÷ 2 first, then − 7 — gives 2.5 for the first one. A fraction where you expected a whole number is your warning."]},
+ {tier:'warm-up', sub:'11.3', t:"m and c, read straight off", q:"Write down the gradient and the y-intercept of each line. <strong>(a)</strong> y = 5 − 4x &nbsp; <strong>(b)</strong> y = ½x − 3 &nbsp; <strong>(c)</strong> y = 7",
+  hints:["The gradient is the number multiplying x, sign included — wherever it sits in the equation.","(c) has no x term at all. How much does y change when x goes up by 1?"],
+  sol:["(a) Gradient <strong>−4</strong>, intercept <strong>5</strong>. Answering “gradient 5” is the trap: the first number written is not always m.","(b) Gradient <strong>½</strong>, intercept <strong>−3</strong>.","(c) Gradient <strong>0</strong>, intercept <strong>7</strong>: a flat line through (0, 7)."]},
+ {tier:'warm-up', sub:'11.4', t:"Read it backwards", q:`The graph shows the cost of mangoes at a market stall.<br>${FIG_LW7}<strong>(a)</strong> How much do 2 kg cost? <strong>(b)</strong> How many kg can you buy for ₹240? <strong>(c)</strong> What is the price per kg?`,
+  hints:["One square up is ₹40, not ₹1 or ₹10. Check it against the labels.","For (b), start on the cost axis at 240, go across to the line, then down."],
+  sol:["(a) <strong>₹160</strong>.","(b) Across from ₹240 meets the line above <strong>3 kg</strong>.","(c) ₹160 for 2 kg is <strong>₹80 per kg</strong> — that is the gradient. A line through (0, 0) means no fixed charge: zero mangoes, zero rupees."]},
+ {tier:'warm-up', sub:'11.3', t:"Count the squares", q:`A and B lie on the line below.<br>${FIG_LW8}Find the gradient of the line, and write down where it crosses the y-axis.`,
+  hints:["Draw the triangle: from A, go across to below B, then up to B.","Count the squares across and the squares up. Gradient is up ÷ across."],
+  sol:["A(1, 3) to B(4, 9): up 6, across 3, gradient = 6 ÷ 3 = <strong>2</strong>.","It crosses the y-axis at <strong>(0, 1)</strong>.","Together: y = 2x + 1. The y labels skip every other line, so count squares, not labels."]},
+ {tier:'warm-up', sub:'11.3', t:"Gradient from two points", q:"Find the gradient of the line through <strong>(a)</strong> (1, 2) and (4, 14) &nbsp; <strong>(b)</strong> (−3, 5) and (1, −3).",
+  hints:["Change in y ÷ change in x, taking both changes in the same direction.","(b): y goes from 5 to −3. That is a change of −8, not 8."],
+  sol:["(a) (14 − 2) ÷ (4 − 1) = 12 ÷ 3 = <strong>4</strong>.","(b) (−3 − 5) ÷ (1 − (−3)) = −8 ÷ 4 = <strong>−2</strong>.","Negative gradient, line going downhill: y fell while x rose. If your sign and your sketch disagree, one of them is wrong."]},
+ {tier:'warm-up', sub:'11.4', t:"What the slope says", q:`The graph shows the height of a candle as it burns.<br>${FIG_LW10}Find the gradient, with units, and say in one sentence what it means.`,
+  hints:["Use the two ends of the line: (0, 24) and (8, 0).","Units of a gradient are units up ÷ units across — here, cm per hour."],
+  sol:["Gradient = (0 − 24) ÷ (8 − 0) = <strong>−3 cm per hour</strong>.","Meaning: <strong>the candle gets 3 cm shorter every hour</strong>.","“The gradient is −3” scores nothing on an interpret question. The sentence with “per hour” in it is the mark."]},
+
+ /* ---- standard: the textbook exercise (indices 22–31) ---- */
+ {tier:'standard', sub:'11.1', t:"Order matters", q:"Machine P does × 3 then − 5. Machine Q does − 5 then × 3. <strong>(a)</strong> Write each as an equation, y = … <strong>(b)</strong> Find each output when the input is 4.",
+  hints:["P: multiply x by 3 first, so 3x, then − 5.","Q: x − 5 happens first, so it needs a bracket before the × 3."],
+  sol:["(a) P: <strong>y = 3x − 5</strong>. Q: <strong>y = 3(x − 5) = 3x − 15</strong>.","(b) P: 3(4) − 5 = <strong>7</strong>. Q: 3(4 − 5) = <strong>−3</strong>.","Same two operations, different order, different function. Both lines have gradient 3, so they are parallel, 10 apart on the y-axis."]},
+ {tier:'standard', sub:'11.3', t:"Rearrange, then read", q:"Find the gradient and y-intercept of <strong>(a)</strong> 2y − 6x = 10 &nbsp; <strong>(b)</strong> 4x + 2y = 6.",
+  hints:["Get y on its own first. Move the x term across, then divide every term by the number in front of y.","(b): 2y = −4x + 6. Now divide all three terms by 2."],
+  sol:["(a) 2y = 6x + 10, so y = 3x + 5: gradient <strong>3</strong>, intercept <strong>5</strong>.","(b) 2y = −4x + 6, so y = −2x + 3: gradient <strong>−2</strong>, intercept <strong>3</strong>.","Reading the gradient as 6 or 4 before rearranging is the commonest lost mark on this topic."]},
+ {tier:'standard', sub:'11.2', t:"Two points are enough", q:"Without making a full table, find where the line x + 2y = 8 crosses each axis. Then find one more point on it, to check your line.",
+  hints:["On the y-axis, x = 0. On the x-axis, y = 0.","Check point: pick x = 2 and solve 2 + 2y = 8."],
+  sol:["x = 0: 2y = 8, y = 4, so <strong>(0, 4)</strong>.","y = 0: x = 8, so <strong>(8, 0)</strong>.","Check: x = 2 gives 2y = 6, y = 3, so <strong>(2, 3)</strong> should sit on the ruler line between them. If it doesn't, one of the three is wrong.","This is the cover-up method. For a line written ax + by = c it is quicker than rearranging."]},
+ {tier:'standard', sub:'11.1', t:"Build the inverse", q:"y = 4x + 9. <strong>(a)</strong> Write the inverse function, x = … <strong>(b)</strong> Use it to find x when y = 1, and when y = 29.",
+  hints:["The machine is × 4, then + 9. The inverse undoes it last-first.","− 9 first, then ÷ 4."],
+  sol:["(a) <strong>x = (y − 9) ÷ 4</strong>.","(b) y = 1: (1 − 9) ÷ 4 = <strong>−2</strong>. y = 29: (29 − 9) ÷ 4 = <strong>5</strong>.","Check: 4(−2) + 9 = 1 ✓ and 4(5) + 9 = 29 ✓. Leave out the bracket and y − 9 ÷ 4 means something else entirely."]},
+ {tier:'standard', sub:'11.3', t:"Equation off a graph", q:`Find the equation of this line.<br>${FIG_LS5}`,
+  hints:["Where does it cross the y-axis? That is c.","Use two places where the line crosses grid lines exactly, e.g. (0, 6) and (3, 0). Which way does the line go?"],
+  sol:["c = 6 (it crosses at (0, 6)).","From (0, 6) to (3, 0): down 6, across 3, so gradient = −6 ÷ 3 = −2.","<strong>y = −2x + 6</strong>. Check with (4, −2): −8 + 6 = −2 ✓. A line falling left to right must have a minus sign; y = 2x + 6 is what the marker sees from people who didn't look."]},
+ {tier:'standard', sub:'11.4', t:"Scooter hire", q:"A scooter costs ₹150 to hire plus ₹40 per hour. <strong>(a)</strong> Write a formula for the cost C (₹) of h hours. <strong>(b)</strong> What do 5 hours cost? <strong>(c)</strong> Ravi paid ₹470. How many hours did he have it?",
+  hints:["The fixed amount is c; the amount per hour is m.","(c): take off the fixed ₹150 first."],
+  sol:["(a) <strong>C = 40h + 150</strong>.","(b) 40 × 5 + 150 = <strong>₹350</strong>.","(c) 470 − 150 = 320, 320 ÷ 40 = <strong>8 hours</strong>.","On a graph of C against h, 150 is where the line starts on the cost axis and 40 is how steep it is. Part (c) is a function machine run backwards."]},
+ {tier:'standard', sub:'11.3', t:"Through two points", q:"Find the equation of the line through (−1, 7) and (3, −5).",
+  hints:["Gradient first: change in y ÷ change in x.","Then put one point into y = mx + c to find c."],
+  sol:["m = (−5 − 7) ÷ (3 − (−1)) = −12 ÷ 4 = −3.","7 = −3(−1) + c = 3 + c, so c = 4.","<strong>y = −3x + 4</strong>. Check the other point: −3(3) + 4 = −5 ✓"]},
+ {tier:'standard', sub:'11.2', t:"Which line is which", q:`Match each line A, B and C to its equation: y = 2x + 1, y = −x + 4, y = 2x − 3.<br>${FIG_LS8}`,
+  hints:["Which equation has a negative gradient? Only one line goes downhill.","The other two are parallel. Tell them apart by where they cross the y-axis."],
+  sol:["A falls from left to right: <strong>A is y = −x + 4</strong> (it crosses at (0, 4)).","B and C are parallel, both gradient 2. B crosses the y-axis at 1: <strong>B is y = 2x + 1</strong>.","C crosses at −3: <strong>C is y = 2x − 3</strong>.","Gradient tells you the direction, intercept tells you the position. Two facts, and every straight line is pinned."]},
+ {tier:'standard', sub:'11.2', t:"Cross by drawing", q:"Make a table of values for y = x + 1 and for y = 7 − x, for x = 0 to 6. Draw both lines on one grid. Where do they cross? Check by algebra.",
+  hints:["y = x + 1 gives 1, 2, 3, 4, 5, 6, 7. Now the other one.","Algebra check: x + 1 = 7 − x."],
+  sol:["y = 7 − x gives 7, 6, 5, 4, 3, 2, 1.","Both tables have y = 4 at x = 3, so the lines cross at <strong>(3, 4)</strong>.","Algebra: x + 1 = 7 − x, 2x = 6, x = 3, y = 4 ✓. When two tables share a column you don't even need the graph."]},
+ {tier:'standard', sub:'11.4', t:"Savings so far", q:`Kavya saves the same amount every week. The graph shows her first 8 weeks.<br>${FIG_LS10}<strong>(a)</strong> How much does she save each week? <strong>(b)</strong> Write a formula for her savings S (₹) after w weeks. <strong>(c)</strong> After how many weeks does she have ₹1500?`,
+  hints:["Read the start and the week-8 value: both are on grid lines.","(c): the line stops at week 8, so use your formula, or extend the line with a ruler."],
+  sol:["(a) ₹200 at week 0, ₹1000 at week 8: 800 ÷ 8 = <strong>₹100 per week</strong>.","(b) <strong>S = 100w + 200</strong>.","(c) 100w + 200 = 1500, so w = <strong>13</strong>. Extending the line with a ruler should land on (13, 1500) — a good check, not a substitute."]},
+
+ /* ---- exam: multi-step, in context (indices 32–39, plus 7 and 10 above) ---- */
+ {tier:'exam', sub:'11.2', t:"Plot it, then use it", q:"<strong>(a)</strong> Complete a table for y = 2x − 3 for x = −1 to 4, and draw the line. <strong>(b)</strong> Use your graph to solve 2x − 3 = 4. <strong>(c)</strong> Use it again to find where the line crosses the x-axis. Check both answers by algebra.",
+  hints:["The y values start −5, −3, … and go up by 2 each time.","(b): 2x − 3 = 4 means “where is y equal to 4?”. Go across from 4 on the y-axis to the line, then down."],
+  sol:["(a) y = <strong>−5, −3, −1, 1, 3, 5</strong>.","(b) Across from y = 4 meets the line at <strong>x = 3.5</strong>. Algebra: 2x = 7, x = 3.5 ✓","(c) It crosses where y = 0, at <strong>x = 1.5</strong>, so (1.5, 0). Algebra: 2x = 3 ✓","Solving an equation from a graph is just reading across from one axis. The algebra check is what turns a reading into an answer you trust."]},
+ {tier:'exam', sub:'11.1', t:"Two machines, one answer", q:"Machine A does × 3 then − 4. Machine B does + 2 then × 2. Find the input that gives the same output from both machines, and that output.",
+  hints:["Write each machine as an expression in x. Machine B needs a bracket.","3x − 4 = 2(x + 2). Expand and solve."],
+  sol:["A: 3x − 4. B: 2(x + 2) = 2x + 4.","3x − 4 = 2x + 4, so <strong>x = 8</strong>.","Output: 3(8) − 4 = <strong>20</strong>. Check B: (8 + 2) × 2 = 20 ✓","Graph both and they cross at (8, 20). Two machines agreeing is two lines meeting."]},
+ {tier:'exam', sub:'11.2', t:"One value is wrong", q:"Sana made this table for a straight line, and got one value wrong.<table class='data' style='max-width:430px'><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>y</th><td>3</td><td>7</td><td>11</td><td>16</td><td>19</td><td>23</td></tr></table><strong>(a)</strong> Which value is wrong, and what should it be? <strong>(b)</strong> Find the equation of the line. <strong>(c)</strong> Find y when x = 10.",
+  hints:["On a straight line, equal steps in x give equal steps in y. Work out the differences along the y row.","One wrong value spoils two differences, one on each side of it."],
+  sol:["(a) The differences are 4, 4, 5, 3, 4. The 5 and the 3 sit either side of the 16, so the 16 is wrong. It should be 11 + 4 = <strong>15</strong>.","(b) Gradient 4, y-intercept 3: <strong>y = 4x + 3</strong>.","(c) 4(10) + 3 = <strong>43</strong>.","Plotted, the bad point would sit off the ruler line. The differences find it without drawing anything."]},
+ {tier:'exam', sub:'11.4', t:"Dollars to rupees", q:`A money-changer uses this graph to convert US dollars to rupees.<br>${FIG_LE6}<strong>(a)</strong> Find the gradient and say what it means. <strong>(b)</strong> Use the graph to convert $35 into rupees. <strong>(c)</strong> The graph stops at $50. Convert ₹12 000 into dollars. <strong>(d)</strong> Why does the line pass through (0, 0)?`,
+  hints:["Find a point you are sure of. One square up is ₹400; one square across is $5.","(c): ₹12 000 is off the graph. Use the rate from (a)."],
+  sol:["(a) $50 is ₹4000, so the gradient is 4000 ÷ 50 = <strong>80 rupees per dollar</strong>: each dollar buys ₹80.","(b) Up from $35 meets the line at <strong>₹2800</strong> (35 × 80 = 2800 ✓).","(c) 12 000 ÷ 80 = <strong>$150</strong>.","(d) <strong>$0 converts to ₹0</strong>: there is no fixed fee. A money-changer who charged a flat fee would draw a line that does not start at the origin."]},
+ {tier:'exam', sub:'11.3', t:"Out to the axis", q:"A line passes through (−2, 9) and (4, −3). <strong>(a)</strong> Find its equation. <strong>(b)</strong> Find where it crosses the x-axis. <strong>(c)</strong> Does (10, −15) lie on it?",
+  hints:["m = (−3 − 9) ÷ (4 − (−2)).","(b): set y = 0. (c): substitute x = 10 and compare with −15."],
+  sol:["(a) m = −12 ÷ 6 = −2. 9 = −2(−2) + c = 4 + c, so c = 5: <strong>y = −2x + 5</strong>.","(b) 0 = −2x + 5, x = 2.5: <strong>(2.5, 0)</strong>.","(c) −2(10) + 5 = −15, so <strong>yes</strong>, it lies on the line.","Check (a) with the other point: −2(4) + 5 = −3 ✓. Two points in, one check out — always."]},
+ {tier:'exam', sub:'11.4', t:"A day of battery", q:`The graph shows Dev's phone battery, starting at 8 am (time 0).<br>${FIG_LE8}<strong>(a)</strong> At what rate does the battery fall in the first 6 hours? <strong>(b)</strong> At what rate does it charge? <strong>(c)</strong> After charging it falls at the same rate as in the morning. At what time of day does it reach 20%?`,
+  hints:["Rate = change in battery ÷ change in time. Falling means negative.","(c): from 100% at time 7, it has to fall 80%. At 10% an hour, how long is that? Then turn the time back into a clock time."],
+  sol:["(a) 100% to 40% in 6 hours: −60 ÷ 6 = <strong>−10% per hour</strong> (it falls 10% an hour).","(b) 40% to 100% in 1 hour: <strong>60% per hour</strong>.","(c) From 100% at time 7, falling 80% at 10% an hour takes 8 hours: time 15, which is <strong>11 pm</strong>.","Check against the graph: from 7 to 10 it goes 100 → 70, which is 10% an hour ✓. Turning time 15 back into a clock time is the step people skip."]},
+ {tier:'exam', sub:'11.3', t:"Meet, then go parallel", q:"The lines y = 3x − 5 and y = −x + 7 meet at P. <strong>(a)</strong> Find P. <strong>(b)</strong> Find the equation of the line through P parallel to y = 2x + 1. <strong>(c)</strong> Where does that line cross the x-axis?",
+  hints:["(a): set 3x − 5 = −x + 7.","(b): parallel means gradient 2. Put P into y = 2x + c."],
+  sol:["(a) 4x = 12, x = 3, y = 3(3) − 5 = 4: <strong>P = (3, 4)</strong>. Check: −3 + 7 = 4 ✓","(b) 4 = 2(3) + c, so c = −2: <strong>y = 2x − 2</strong>.","(c) 0 = 2x − 2, x = 1: <strong>(1, 0)</strong>.","Three skills chained: intersection, parallel, intercept. A final question is usually just this, in context."]},
+ {tier:'exam', sub:'11.4', t:"Two tanks", q:"Tank A holds 600 litres and drains at 40 litres a minute. Tank B holds 150 litres and fills at 50 litres a minute. Both start at the same moment. <strong>(a)</strong> Write an equation for the volume V (litres) in each tank after t minutes. <strong>(b)</strong> When do they hold the same amount, and how much is that? <strong>(c)</strong> When is A empty?",
+  hints:["Draining is a negative gradient: V = 600 − 40t.","(b): set the two expressions equal."],
+  sol:["(a) A: <strong>V = 600 − 40t</strong>. B: <strong>V = 150 + 50t</strong>.","(b) 600 − 40t = 150 + 50t, so 450 = 90t, t = 5: <strong>after 5 minutes, 400 litres each</strong>.","(c) 600 − 40t = 0, so t = <strong>15 minutes</strong>.","Check (b) in both: 600 − 200 = 400 and 150 + 250 = 400 ✓. On one graph, the falling line and the rising line cross at (5, 400)."]}
+];
+/* display order: warm-up, standard, exam, stretch — easiest first inside each tier.
+   Array indices never move, so a tick stored in S.lab stays on its problem. */
+const LADDER_ORDER = [12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+                      22, 23, 24, 25, 26, 27, 28, 29, 30, 31,
+                      10, 32, 7, 33, 34, 35, 36, 37, 38, 39,
+                      3, 6, 1, 0, 8, 4, 5, 9, 2, 11];
+const TIERS = [
+  {k:'warm-up',  h:'Warm-up',  d:'One step each. If one of these takes you more than two minutes, go back to the lesson it came from before you climb.'},
+  {k:'standard', h:'Standard', d:'The textbook exercise. Two or three steps, nothing hidden.'},
+  {k:'exam',     h:'Exam',     d:'Several steps, usually in a context — the last third of a school paper. This is where 21 becomes 26.'},
+  {k:'stretch',  h:'Stretch',  d:'Final-question level. Get these without the solution and Q11–Q15 stop being the hard ones.'}
 ];
 
 /* ---------------- render videos ---------------- */
@@ -1029,15 +1168,23 @@ WORDS.forEach(Q=>{
   wordList.appendChild(c);
 });
 
-/* ---------------- render stretch lab ---------------- */
+/* ---------------- render practice ladder ----------------
+   Cards appear in LADDER_ORDER (L1–L40), but every id and data-lab uses the array index. */
 const labList = document.getElementById('labList');
-LAB.forEach((L,i)=>{
-  const c = document.createElement('div');
-  c.className = 'labcard';
-  c.innerHTML = `
-    <div class="qhead"><span class="qn">L${i+1}</span><span class="lvl hard">stretch</span><span class="mk">${L.t}</span></div>
+let shownNo = 0;
+TIERS.forEach(T=>{
+  const head = document.createElement('div');
+  head.className = 'tierhead';
+  head.innerHTML = `<h3>${T.h}</h3><span class="tiercount" id="tc-${T.k}">0 of 10 solved</span><p>${T.d}</p>`;
+  labList.appendChild(head);
+  LADDER_ORDER.filter(i=>LAB[i].tier===T.k).forEach(i=>{
+    const L = LAB[i], no = ++shownNo;
+    const c = document.createElement('div');
+    c.className = 'labcard tier-' + L.tier;
+    c.innerHTML = `
+    <div class="qhead"><span class="qn">L${no}</span><span class="lvl${L.tier==='stretch'?' hard':''}">${L.tier}</span><span class="qn">${L.sub}</span><span class="mk">${L.t}</span></div>
     <p class="qtext">${L.q}</p>
-    <textarea data-note="L${i}" placeholder="Your working…" aria-label="Your working for lab problem ${i+1}"></textarea>
+    <textarea data-note="L${i}" placeholder="Your working…" aria-label="Your working for ladder problem L${no}"></textarea>
     <div class="row">
       <button class="btn ghost" type="button" data-labhint="${i}">Give me a hint</button>
       <button class="btn ghost" type="button" data-reveal="ls${i}">Show solution</button>
@@ -1045,11 +1192,18 @@ LAB.forEach((L,i)=>{
     <div id="lh${i}"></div>
     <div class="solbox" id="ls${i}" style="display:none"><ol>${L.sol.map(s=>`<li>${s}</li>`).join('')}</ol></div>
     <label class="done"><input type="checkbox" data-lab="${i}"> Solved it without opening the solution</label>`;
-  labList.appendChild(c);
+    labList.appendChild(c);
+  });
 });
 function labScore(){
-  const n = Object.values(S.lab).filter(Boolean).length;
+  const solved = LAB.map((L,i)=>!!S.lab[i]);
+  const n = solved.filter(Boolean).length;
   document.getElementById('labScore').textContent = n + ' of ' + LAB.length + ' solved without the solution';
+  TIERS.forEach(T=>{
+    const k = LAB.filter((L,i)=>L.tier===T.k && solved[i]).length;
+    const tot = LAB.filter(L=>L.tier===T.k).length;
+    document.getElementById('tc-'+T.k).textContent = k + ' of ' + tot + ' solved';
+  });
 }
 
 function markRow(n,m){

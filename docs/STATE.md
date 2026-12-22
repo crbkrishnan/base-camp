@@ -1,6 +1,6 @@
 # State and roadmap
 
-Last updated: 19 November 2026.
+Last updated: 22 December 2026.
 
 ## Done
 
@@ -36,6 +36,8 @@ Last updated: 19 November 2026.
 | Separating mixtures | Chemistry | `separating.html` | separation bench, chromatogram | A–D + scheme |
 | Solutions and solubility | Chemistry | `solutions.html` | dissolving tank, solubility curves | A–D + scheme |
 | Functions and graphs | Maths | `graphs.html` | line machine, function machine | A–D + scheme |
+| Sequences and functions (Unit 9) | Maths | `sequences.html` | pattern builder, sequence machine | A–D + scheme |
+| Translation, reflection, rotation (Unit 14.3–14.5) | Maths | `transformations.html` | transformation grid, describe-it bench | A–D + scheme |
 
 All topic pages above carry their four papers, and every paper is linked from the `#papers` section of the page that teaches it. The hub carries them all, a climb ladder, a six-puzzle weekly rotation, and a Practice sheets section that signposts each topic's papers rather than listing sixty PDFs.
 
@@ -210,7 +212,7 @@ harder than its siblings. Do not "level" it back down to match them.
   understand and master the topic"): an 8-item self-checking prerequisite gate (`DRILL`, stored in `S.drill`), a
   four-card toolkit (formulas, vocabulary, what the marker ticks when you draw a graph, the answer shape for
   interpreting), a worked example inside every lesson, six traps instead of five, and a **12-problem stretch lab**
-  (`LAB`, ticks stored in `S.lab`) above the level of the 30 marks. None of these feed the strip or the hub, so the
+  (`LAB`, ticks stored in `S.lab`) above the level of the 30 marks. **Superseded 22 December 2026:** the lab is now the 40-problem practice ladder — see "Maths Units 9, 11, 14" below. None of these feed the strip or the hub, so the
   hub bridge still reports `/30`, `/6` and puzzles exactly like every other page. The lab renders as `.labcard`, not
   `.qcard`, so smoke still reports `qcards=15`.
 - **Question graphs are drawn by one helper, `gsvg()`,** at render time, so the numbers in a question and the line
@@ -226,6 +228,41 @@ harder than its siblings. Do not "level" it back down to match them.
 - **Videos:** all six URLs were confirmed via YouTube oEmbed (Math Antics, Cognito ×3, Khan Academy, Corbettmaths).
   Video 6 is Corbettmaths' worked answers to its real-life-graphs sheet, linked alongside; it is only useful if the
   sheet is done first, and the page says so. Nobody has watched them end to end — skim before the student does.
+
+## Maths Units 9, 11, 14 — sequences, graphs ladder, transformations
+
+Added 22 December 2026 at the tutor's request for Unit 9 (9.1–9.4), Unit 11 (11.1–11.4) and Unit 14 (14.3–14.5), with the
+instruction to *increase the number of practice questions and their complexity, easy to hard*. 14.1–14.2 were not requested.
+
+| Unit | Subtopic | Page |
+|---|---|---|
+| 9.1–9.4 | Generating sequences, finding rules, using the nth term, representing simple functions | `sequences.html` |
+| 11.1–11.4 | Functions, plotting, gradient and intercept, interpreting graphs | `graphs.html` (already built; extended) |
+| 14.3–14.5 | Translating, reflecting, rotating 2D shapes | `transformations.html` |
+
+- **The practice ladder.** The 30 marks stay fixed (`CLAUDE.md` #5), so the extra volume is an unmarked `#ladder` section of
+  **40 problems in four tiers of 10**: warm-up (one step, recall) → standard (textbook exercise) → exam (multi-step, in context,
+  the last third of a school paper) → stretch (final-question level, working backwards, explain/prove). Each entry in `LAB` has a
+  `tier`; cards are `.labcard` (so smoke still reports `qcards=15`), ticks live in `S.lab`, and each tier shows its own "n of 10".
+  None of it feeds the strip or the hub, which still report /30.
+- **graphs.html:** the original 12 stretch-lab problems keep array indices 0–11 so stored ticks and notes stay attached
+  (10 became stretch, 2 exam); 28 new problems are appended at 12–39 and `LADDER_ORDER` sets the display order L1–L40. Cross-
+  references in a lesson, Q9's tip and Q15's solution were renumbered to the new L-numbers. Nothing else on the page changed.
+- **sequences.html** (`sequences-progress-v1`): pattern builder (tiles, with the zero term visible and crossed out when negative)
+  and sequence machine ("is X a term?" solved visibly), 8 puzzles each. Matchstick drawings in Lesson 2, Q6, Q15 and the papers
+  come from one edge list, so the sticks drawn always equal the count in the answer.
+- **transformations.html** (`transformations-progress-v1`): transformation grid (translate / reflect / rotate a flag onto a
+  target) and describe-it bench (applies the student's description and shows where it really lands).
+- **Papers:** `tools/papers/maths_sequences.py` and `maths_transformations.py`, both modelled on `maths_graphs.py`, each with its
+  own `_verify()` asserting 30 marks and recomputing every answer. The transformations generator carries its own grid drawing and
+  inline column vectors; `paper_lib.py` is untouched. Its mark scheme writes column vectors as "(top / bottom)".
+- **Checkers** in `tools/legacy/maths_u9_u14/`: `verify_sequences.py` (167 checks), `verify_transformations.py` (604),
+  `verify_graphs_ladder.py` (478) recompute every number on the pages; `test_sequences.js` and `test_transformations.js` drive
+  every puzzle through the UI in jsdom. Run them after editing any number on these pages.
+- **Python:** the system python on the tutor's Mac lacks reportlab; the papers were built with a venv at
+  `/Volumes/Hastam/src/github/purplenet-work/scratch/basecamp-venv` (`pip install -r requirements.txt`).
+- **Videos:** all twelve new URLs were confirmed via YouTube oEmbed (Corbettmaths, Cognito, FuseSchool, Khan Academy, Maths Genie).
+  Nobody has watched them. Transformations video 6 includes negative enlargement, which is outside the unit; the page says to skip it.
 
 ## Olympiad (IOQM) — a seventh subject
 
