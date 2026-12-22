@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combustion Reactions — Grade 7 IGCSE Chemistry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/json" id="hub-card">
+{
+  "id": "combustion",
+  "file": "combustion.html",
+  "subject": "chemistry",
+  "status": "ready",
+  "papers": 4,
+  "title": "Combustion Reactions",
+  "sub": "Chemistry · Unit 7 · Canvas handout companion",
+  "blurb": "Why does a candle go out under a jar even with wax left? Test the fire triangle, then account for every atom in a methane flame.",
+  "meta": [
+    "30 marks",
+    "6 lessons",
+    "Fire triangle"
+  ]
+}
+</script>
+<style>
+:root{
+  --ink:#1A1A22;
+  --ink-soft:#575463;
+  --paper:#F4EFE3;
+  --card:#FFFFFF;
+  --line:#D8D2C6;
+  --line-soft:#E8E3DA;
+  --su:#973B11;
+  --su-tint:#FFEAD1;
+  --sv:#13685A;
+  --sv-tint:#DEF3EA;
+  --sa:#87345F;
+  --sa-tint:#FDE6EE;
+  --fr:var(--su);  --fr-tint:var(--su-tint);
+  --de:var(--sv);  --de-tint:var(--sv-tint);
+  --pc:var(--sa);  --pc-tint:var(--sa-tint);
+  --steel:#A29B8C;
+  --steel-dark:#6F6A5D;
+  --ok:#1B7F4B;
+  --ok-tint:#E6F3EC;
+  --no:#98241B;
+  --no-tint:#FBEAE8;
+  --display:'Bricolage Grotesque','Trebuchet MS',sans-serif;
+  --body:'Newsreader',Georgia,serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --r:14px;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 90px}
+h1,h2,h3,h4,.ui{font-family:var(--display);font-weight:700;letter-spacing:-0.01em;line-height:1.15}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+a{color:var(--fr)}
+:focus-visible{outline:3px solid var(--fr);outline-offset:2px;border-radius:4px}
+
+/* ---------- masthead ---------- */
+.mast{padding:42px 0 22px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.mast h1{font-size:clamp(34px,7.2vw,62px);font-weight:800;margin:12px 0 6px}
+.mast h1 i{font-style:normal;color:var(--fr)}
+.mast h1 em{font-style:normal;color:var(--de)}
+.mast h1 b{font-weight:800;color:var(--pc)}
+.mast p.lede{font-size:19px;color:var(--ink-soft);max-width:58ch;margin:0}
+.target{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ok);
+  border-radius:0 var(--r) var(--r) 0;padding:12px 15px;font-size:15.5px}
+.target strong{font-family:var(--display)}
+
+.strip{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin:22px 0 10px}
+.stat{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.stat b{display:block;font-family:var(--mono);font-size:26px;font-weight:700;line-height:1.1}
+.stat span{font-family:var(--display);font-size:12.5px;color:var(--ink-soft);letter-spacing:.02em}
+.bar{height:8px;background:var(--line-soft);border-radius:99px;overflow:hidden;margin-top:9px}
+.bar i{display:block;height:100%;width:0;background:var(--fr);border-radius:99px;transition:width .45s ease}
+
+nav.jump{position:sticky;top:0;z-index:20;margin:18px -20px 0;padding:10px 20px;
+  background:rgba(236,233,241,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+nav.jump a{flex:0 0 auto;font-family:var(--display);font-size:13.5px;font-weight:700;text-decoration:none;
+  color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 13px}
+nav.jump a:hover{border-color:var(--fr);color:var(--fr)}
+
+section{padding-top:46px}
+.shead{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:20px}
+.shead h2{font-size:clamp(24px,4.4vw,32px);margin:0}
+.shead .tag{font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin-left:auto;white-space:nowrap}
+.snote{margin-top:-8px;color:var(--ink-soft);font-size:15.5px}
+
+/* ---------- machine panels ---------- */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.panel-top{padding:16px 18px 6px}
+.panel-top h2{font-size:22px;margin:0 0 4px}
+.panel-top p{margin:0;font-size:15.5px;color:var(--ink-soft)}
+svg.stage{display:block;width:100%;height:auto;touch-action:none;user-select:none}
+
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line)}
+.ctrl label{font-family:var(--display);font-size:13px;color:var(--ink-soft);flex:0 0 auto}
+input[type=range]{flex:1 1 200px;accent-color:var(--pc);min-width:150px}
+input[type=number]{font-family:var(--mono);font-size:15px;width:110px;padding:7px 9px;border:1px solid var(--line);
+  border-radius:9px;background:var(--paper);color:var(--ink)}
+.btn{font-family:var(--display);font-weight:700;font-size:13.5px;cursor:pointer;border-radius:99px;
+  padding:8px 15px;border:1px solid var(--ink);background:var(--ink);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.small{font-size:12.5px;padding:6px 12px}
+.btn.on{background:var(--fr);border-color:var(--fr);color:#fff}
+
+.rows{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line-soft)}
+.rows.two{grid-template-columns:1fr 1fr}
+.cell{background:var(--card);padding:11px 15px}
+.cell .lab{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.cell .val{font-family:var(--mono);font-weight:700;font-size:19px;margin-top:3px}
+.cell .sub{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);margin-top:2px}
+.cell.f .lab{color:var(--fr)} .cell.f .val{color:var(--fr)}
+.cell.d .lab{color:var(--de)} .cell.d .val{color:var(--de)}
+.cell.p .lab{color:var(--pc)} .cell.p .val{color:var(--pc)}
+.phasebar{grid-column:1/-1;background:var(--card);padding:12px 15px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+  font-family:var(--display);font-weight:700;font-size:16px;border-top:1px solid var(--line-soft)}
+.pill{font-family:var(--mono);font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
+.pill.bal{background:var(--ok-tint);color:var(--ok)}
+.pill.go{background:var(--fr-tint);color:var(--fr)}
+.pill.up{background:var(--pc-tint);color:var(--pc)}
+.pill.down{background:var(--de-tint);color:var(--de)}
+.push{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.quizbox{grid-column:1/-1;background:var(--fr-tint);border-top:1px solid var(--line-soft);padding:12px 16px;font-size:15.5px;display:none}
+.quizbox.on{display:block}
+.quizbox .qrow{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap;align-items:center}
+
+/* ---------- hundred grid ---------- */
+#gridWrap{padding:16px}
+.hgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;max-width:400px;margin:0 auto;touch-action:none}
+.hcell{aspect-ratio:1/1;background:var(--paper);border:1px solid var(--line);border-radius:3px;cursor:pointer}
+.hcell.on{background:var(--fr);border-color:var(--fr)}
+.gtools{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+
+/* ---------- videos ---------- */
+.vid{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;
+  display:grid;grid-template-columns:auto 1fr;gap:14px}
+.vid .play{width:40px;height:40px;border-radius:11px;background:var(--fr);color:#fff;display:grid;place-items:center;
+  font-family:var(--mono);font-size:15px;font-weight:700}
+.vid h3{margin:0 0 3px;font-size:17.5px}
+.vid h3 a{text-decoration:none;color:var(--ink);border-bottom:2px solid var(--fr-tint)}
+.vid h3 a:hover{border-bottom-color:var(--fr)}
+.vid .chan{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);letter-spacing:.04em}
+.vid p{margin:8px 0 0;font-size:15.5px}
+.vid .task{margin-top:9px;background:var(--paper);border-left:3px solid var(--pc);padding:9px 12px;border-radius:0 8px 8px 0;font-size:15px}
+
+/* ---------- lessons ---------- */
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+.lesson > summary{list-style:none;cursor:pointer;padding:15px 17px;display:flex;gap:14px;align-items:center}
+.lesson > summary::-webkit-details-marker{display:none}
+.lesson .no{font-family:var(--mono);font-size:12px;font-weight:700;color:#fff;background:var(--ink);
+  width:26px;height:26px;border-radius:7px;display:grid;place-items:center;flex:0 0 auto}
+.lesson .ttl{font-family:var(--display);font-weight:700;font-size:17.5px;flex:1}
+.lesson .len{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);flex:0 0 auto}
+.lesson[open] .no{background:var(--fr)}
+.lbody{padding:0 17px 17px;border-top:1px solid var(--line-soft);margin-top:2px;padding-top:14px}
+.lbody p{margin:0 0 11px}
+.lbody ol,.lbody ul{margin:0 0 11px;padding-left:20px}
+.lbody li{margin-bottom:5px}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin:16px 0 5px}
+.demo{background:var(--paper);border-left:3px solid var(--de);padding:11px 14px;border-radius:0 8px 8px 0;font-size:15.5px}
+.cliff{border-left:3px solid var(--pc);background:var(--pc-tint);padding:11px 14px;border-radius:0 8px 8px 0;font-size:15.5px}
+.done{display:flex;align-items:center;gap:9px;margin-top:15px;font-family:var(--display);font-size:14px;cursor:pointer}
+.done input{width:18px;height:18px;accent-color:var(--ok)}
+.eqline{font-family:var(--mono);font-size:14.5px;background:var(--paper);padding:9px 12px;border-radius:8px;margin:10px 0;overflow-x:auto}
+.frtxt{color:var(--fr);font-weight:700}
+.detxt{color:var(--de);font-weight:700}
+.pctxt{color:var(--pc);font-weight:700}
+table.data{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13.5px;margin:10px 0}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+table.data th{background:var(--paper);font-family:var(--display);font-size:13px}
+
+/* ---------- questions ---------- */
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 17px;margin-bottom:11px}
+.qhead{display:flex;gap:10px;align-items:baseline;margin-bottom:9px}
+.qhead .qn{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+.qhead .lvl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--paper);color:var(--ink-soft)}
+.qhead .lvl.hard{background:var(--pc-tint);color:var(--pc)}
+.qhead .mk{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);margin-left:auto;border:1px solid var(--line);border-radius:99px;padding:2px 9px}
+.qtext{margin:0 0 12px}
+.opts{display:grid;gap:7px}
+.opt{display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:10px 13px;cursor:pointer;font-family:var(--body);font-size:16.5px;color:var(--ink)}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt .k{font-family:var(--mono);font-weight:700;font-size:13.5px;flex:0 0 auto;padding-top:2px}
+.opt.right{background:var(--ok-tint);border-color:var(--ok)}
+.opt.wrong{background:var(--no-tint);border-color:var(--no)}
+.opt[disabled]{cursor:default;opacity:.85}
+.opt.right[disabled],.opt.wrong[disabled]{opacity:1}
+.fb{margin-top:11px;font-size:15.5px;padding:10px 13px;border-radius:9px;display:none}
+.fb.on{display:block}
+.fb.good{background:var(--ok-tint);color:#14512F}
+.fb.bad{background:var(--no-tint);color:#6E1D17}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.hintbox{background:var(--de-tint);border-radius:9px;padding:10px 13px;margin-top:9px;font-size:15.5px}
+.solbox{background:var(--paper);border-radius:9px;padding:12px 14px;margin-top:9px;font-size:15.5px;border:1px solid var(--line)}
+.solbox ol{margin:6px 0 0;padding-left:20px}
+.solbox li{margin-bottom:5px}
+.selfmark{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:12px;border-top:1px dashed var(--line);padding-top:11px}
+.selfmark .q{font-family:var(--display);font-size:13.5px;color:var(--ink-soft)}
+.mbtn{font-family:var(--mono);font-weight:700;font-size:13.5px;min-width:36px;height:32px;border-radius:8px;
+  border:1px solid var(--line);background:var(--paper);cursor:pointer;color:var(--ink)}
+.mbtn:hover{border-color:var(--ink)}
+.mbtn.sel{background:var(--ok);border-color:var(--ok);color:#fff}
+textarea{width:100%;min-height:74px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+  font-family:var(--body);font-size:16px;color:var(--ink);background:var(--paper);resize:vertical}
+.tipline{font-size:14.5px;color:var(--ink-soft);margin-top:10px;font-style:italic}
+
+.traps{display:grid;gap:11px}
+.trap{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:0 var(--r) var(--r) 0;padding:14px 16px}
+.trap h4{margin:0 0 5px;font-size:16.5px}
+.trap p{margin:0;font-size:15.5px;color:var(--ink-soft)}
+
+.papers{display:grid;gap:11px}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;text-decoration:none;color:inherit}
+.paper:hover{border-color:var(--ink)}
+.paper .pn{font-family:var(--mono);font-weight:700;font-size:12px;color:#fff;background:var(--ink);padding:4px 9px;border-radius:7px}
+.paper .pn.hard{background:var(--pc)}
+.paper .pt{font-family:var(--display);font-weight:700;font-size:16.5px;flex:1 1 220px}
+.paper .pd{font-size:14.5px;color:var(--ink-soft);flex:1 1 100%;margin:0}
+
+footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink-soft)}
+
+@media (max-width:600px){
+  body{font-size:16.5px}
+  .rows,.rows.two{grid-template-columns:1fr}
+  .vid{grid-template-columns:1fr}
+  .vid .play{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+
+nav.jump{background:rgba(244,239,227,.95)}
+.lab{padding:clamp(14px,3vw,28px);background:var(--card);border:1px solid var(--line);border-radius:20px}
+.dials{display:flex;flex-wrap:wrap;gap:14px}
+.dials label{flex:1 1 170px;font:700 15px var(--display);min-width:0}
+.dials select{display:block;margin-top:6px;width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:var(--paper);font:16px var(--display);color:var(--ink)}
+.result{background:var(--fr-tint);padding:18px;margin:20px 0;border-radius:14px}
+.result strong{display:block;color:var(--fr);font:700 21px var(--display);margin-bottom:12px}
+.reading{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px;font:14px var(--mono);margin-bottom:10px}
+.reading meter{width:100%;height:23px}
+.challenge{border-top:1px solid var(--line);margin-top:16px}
+.challenge span{font-weight:600}
+</style>
+
+<script>
+/* ---- hub bridge (1/2): storage that works both inside Claude and on a plain web server ---- */
+(function(){
+  if(window.storage) return;
+  var mem = {};
+  var ls = null;
+  try{ ls = window.localStorage; ls.setItem('__t','1'); ls.removeItem('__t'); }catch(e){ ls = null; }
+  window.storage = {
+    get: function(k){ var v = ls ? ls.getItem(k) : (k in mem ? mem[k] : null);
+                      return Promise.resolve(v===null||v===undefined ? null : {key:k, value:v}); },
+    set: function(k,v){ try{ ls ? ls.setItem(k,v) : (mem[k]=v); }catch(e){}
+                        return Promise.resolve({key:k, value:v}); },
+    delete: function(k){ try{ ls ? ls.removeItem(k) : delete mem[k]; }catch(e){}
+                         return Promise.resolve({key:k, deleted:true}); },
+    list: function(p){ p = p||''; var keys=[];
+                       try{ var src = ls ? Object.keys(ls) : Object.keys(mem);
+                            keys = src.filter(function(k){ return k.indexOf(p)===0; }); }catch(e){}
+                       return Promise.resolve({keys:keys, prefix:p}); }
+  };
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+
+<a href="index.html" style="display:inline-block;margin:22px 0 -20px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft);border:1px solid var(--line);border-radius:99px;padding:6px 14px;background:var(--card)">&larr;&nbsp; Base camp</a>
+
+<header class="mast">
+  <div class="eyebrow">IGCSE Chemistry · Grade 7 · Unit 7 · Canvas handout companion</div>
+  <h1>Combustion <i>Reactions</i></h1>
+  <p class="lede">Why does a candle go out under a jar even with wax left? Test the fire triangle, then account for every atom in a methane flame.</p>
+  <div class="target">
+    <strong>The deal.</strong> You've been landing around <span class="num">10 out of 15</span>. This page is out of <span class="num">30</span>, so the honest target is <span class="num">21</span> on the first pass and <span class="num">26</span> on the second. Use your Canvas handout alongside this page. Name the fuel before predicting the products.
+  </div>
+
+  <div class="strip">
+    <div class="stat"><b class="num" id="s-marks">0<span style="font-size:15px;color:var(--ink-soft)">/30</span></b><span>marks banked</span><div class="bar"><i id="bar-marks"></i></div></div>
+    <div class="stat"><b class="num" id="s-lessons">0<span style="font-size:15px;color:var(--ink-soft)">/6</span></b><span>lessons finished</span><div class="bar"><i id="bar-lessons"></i></div></div>
+    <div class="stat"><b class="num" id="s-puzzles">0</b><span>machine puzzles solved</span><div class="bar"><i id="bar-puzzles"></i></div></div>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Sections">
+  <a href="#lab1">Fire triangle</a>
+  <a href="#videos">6 videos</a>
+  <a href="#lessons">6 lessons</a>
+  <a href="#lab2">Atom counter</a>
+  <a href="#quick">Quick checks</a>
+  <a href="#short">Short answers</a>
+  <a href="#word">Word problems</a>
+  <a href="#traps">Exam traps</a>
+  <a href="#papers">Test papers</a>
+</nav>
+
+
+<section class="lab" id="lab1">
+  <div class="shead"><h2>Fire triangle</h2><span class="tag">Model 1</span></div>
+  <p>A virtual burner starts cold. Select the fuel, air supply and starting condition. Each setting is a new trial. This model assumes a suitable fuel–air mixture whenever both are present.</p><div class="dials"><label>Fuel<select id="lab1-0"><option value="0">Methane</option><option value="1">None</option></select></label><label>Air supply<select id="lab1-1"><option value="0">Plenty</option><option value="1">Limited</option><option value="2">None</option></select></label><label>Start<select id="lab1-2"><option value="0">Cold</option><option value="1">Ignition</option></select></label></div>
+  <div class="result" aria-live="polite"></div>
+  <button class="btn set">Set me a puzzle</button>
+  <div class="challenge" hidden><p></p><button class="btn ghost check">Check</button> <span role="status"></span></div>
+</section>
+
+<section id="videos">
+  <div class="shead"><h2>Watch these six, in this order</h2><span class="tag">One written job each</span></div>
+  <p class="snote">Each video comes with one small written job. Do the job, or the video was a screensaver with chemistry on it. If you are not going to write the lines underneath, close the video and go straight to the questions instead — that is a legitimate choice.</p>
+  <div id="videoList"></div>
+</section>
+
+<!-- ============ LESSONS ============ -->
+<section id="lessons">
+  <div class="shead"><h2>Six lessons</h2><span class="tag">30 min</span></div>
+  <div id="lessonList"></div>
+</section>
+
+<section class="lab" id="lab2">
+  <div class="shead"><h2>Atom counter</h2><span class="tag">Model 2</span></div>
+  <p>Build the complete combustion products of one methane molecule. Choose how many molecules go in each slot. The bars count atoms on each side.</p><div class="dials"><label>Oxygen in<select id="lab2-0"><option value="0">1 O₂</option><option value="1">2 O₂</option><option value="2">3 O₂</option></select></label><label>Carbon dioxide out<select id="lab2-1"><option value="0">1 CO₂</option><option value="1">2 CO₂</option><option value="2">3 CO₂</option></select></label><label>Water out<select id="lab2-2"><option value="0">1 H₂O</option><option value="1">2 H₂O</option><option value="2">3 H₂O</option></select></label></div>
+  <div class="result" aria-live="polite"></div>
+  <button class="btn set">Set me a puzzle</button>
+  <div class="challenge" hidden><p></p><button class="btn ghost check">Check</button> <span role="status"></span></div>
+</section>
+
+<section id="quick">
+  <div class="shead"><h2>Quick checks</h2><span class="tag">Q1–Q5 · 5 marks</span></div>
+  <p class="snote">One try each, and the feedback tells you why. No notes, no looking back at the lessons. These are the five marks you should never drop.</p>
+  <div id="mcqList"></div>
+</section>
+
+<section id="short">
+  <div class="shead"><h2>Short answers</h2><span class="tag">Q6–Q10 · 10 marks</span></div>
+  <p class="snote">Write your answer first, <em>then</em> open the mark scheme and mark yourself honestly. Marks only count if you write your answer before opening the scheme — otherwise you're just reading, and reading feels like learning without being learning.</p>
+  <div id="shortList"></div>
+</section>
+
+<section id="word">
+  <div class="shead"><h2>Word problems</h2><span class="tag">Q11–Q15 · 15 marks</span></div>
+  <p class="snote">Stuck? Take one hint, not the whole solution. A hint costs you nothing; reading the answer costs you the question. Q14 and Q15 are the two that separate a 21 from a 26.</p>
+  <div id="wordList"></div>
+</section>
+
+
+
+<section id="traps">
+  <div class="shead"><h2>Five traps</h2><span class="tag">Read before any test</span></div>
+  <div class="traps">
+    <div class="trap"><h4>“All the oxygen disappeared.”</h4><p>The level can fall too low for burning before it reaches zero.</p></div>
+    <div class="trap"><h4>“Melting wax is combustion.”</h4><p>Melting is physical. Vapour reacting with oxygen is chemical.</p></div>
+    <div class="trap"><h4>“All fuels give water.”</h4><p>Check for hydrogen first. Magnesium has none.</p></div>
+    <div class="trap"><h4>“No smoke means no CO.”</h4><p>CO is invisible. Smoke cannot rule it out.</p></div>
+    <div class="trap"><h4>“Mass is lost in a flame.”</h4><p>Include oxygen entering and gases leaving the balance.</p></div>
+  </div>
+</section>
+
+
+
+<section id="papers">
+  <div class="shead"><h2>The four test papers</h2><span class="tag">30 marks each</span></div>
+  <p class="snote">These are the printed papers that go with this page. Do them on paper, timed, with your phone in another room. Medium first; only move to the hard papers once you're clearing 21 on a medium one.</p>
+  <div class="papers">
+    <a class="paper" href="sheets/chemistry-combustion-paper-a.pdf" download><span class="pn">A</span><span class="pt">Paper A — Medium</span><span class="num" style="color:var(--ink-soft);font-size:13px">35 min</span>
+      <p class="pd">The fire triangle, candle wax and gas tests.</p></a>
+    <a class="paper" href="sheets/chemistry-combustion-paper-b.pdf" download><span class="pn">B</span><span class="pt">Paper B — Medium</span><span class="num" style="color:var(--ink-soft);font-size:13px">35 min</span>
+      <p class="pd">Hydrocarbons, atom counts and soot.</p></a>
+    <a class="paper" href="sheets/chemistry-combustion-paper-c.pdf" download><span class="pn hard">C</span><span class="pt">Paper C — Hard</span><span class="num" style="color:var(--ink-soft);font-size:13px">45 min</span>
+      <p class="pd">Metal oxides, closed vessels and evidence.</p></a>
+    <a class="paper" href="sheets/chemistry-combustion-paper-d.pdf" download><span class="pn hard">D</span><span class="pt">Paper D — Hard</span><span class="num" style="color:var(--ink-soft);font-size:13px">45 min</span>
+      <p class="pd">Flame comparisons, controls and two corrections.</p></a>
+  </div>
+</section>
+
+
+
+<footer>
+  <span>Your answers, marks and finished lessons are saved on this device.</span>
+  <button class="btn ghost" type="button" id="resetBtn" style="margin-left:auto">Reset my progress</button>
+</footer>
+
+
+</div>
+
+<script>
+
+
+const KEY = 'combustion-progress-v1';
+let S = { lessons:{}, mcq:{}, marks:{}, notes:{}, puzzles:0 };
+let saveTimer = null;
+async function loadState(){
+  try{
+    const r = await window.storage.get(KEY);
+    if(r && r.value) S = Object.assign(S, JSON.parse(r.value));
+  }catch(e){}
+}
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async ()=>{
+    try{ await window.storage.set(KEY, JSON.stringify(S)); }catch(e){}
+  }, 350);
+}
+
+
+
+/* ---------------- videos ---------------- *//* ---------------- videos ---------------- */
+const VIDEOS = [
+  {
+    "url": "https://www.youtube.com/watch?v=pX7aGbVYdvg",
+    "ch": "Safety Unlimited, Inc.",
+    "t": "The fire triangle",
+    "why": "See how three conditions fit together.",
+    "task": "Draw the triangle and add a missing-condition example beside each edge."
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=cRnpKjHpFyg",
+    "ch": "FuseSchool - Global Education",
+    "t": "Complete and incomplete combustion",
+    "why": "Follow the carbon when oxygen runs short.",
+    "task": "Make two columns for plenty of oxygen and limited oxygen. List the possible carbon products."
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=vLSDpCSAyWo",
+    "ch": "Herr Weiner",
+    "t": "Testing for carbon dioxide",
+    "why": "Watch a combustion product pass through limewater.",
+    "task": "Record the appearance before and after the gas passes through."
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=hNNvIsQLSV8",
+    "ch": "Cognito",
+    "t": "Which way does energy travel?",
+    "why": "The diagrams separate the energy needed to start from the overall transfer.",
+    "task": "Draw a hump. Label start, finish and the push needed to get over it."
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=_xCbal2YyaE",
+    "ch": "Royal Society of Chemistry",
+    "t": "Magnesium in dry ice",
+    "why": "An extension from the Royal Society of Chemistry shows an unusual source of oxygen atoms. Watch only.",
+    "task": "Dry ice is carbon dioxide. Underline the element in CO₂ that can join magnesium."
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=xYU7RSoOZ0U",
+    "ch": "FuseSchool - Global Education",
+    "t": "Changes of state",
+    "why": "Watch particle spacing change during melting.",
+    "task": "Sketch the same six particles just before and after melting."
+  }
+];
+const LESSONS = [
+  {
+    "t": "What keeps a flame going?",
+    "len": "5 min",
+    "body": "<p>Ordinary combustion in air is a chemical reaction between a <b>fuel and oxygen</b> that releases energy, often as heat and light. The fire triangle needs fuel, oxygen and enough heat for ignition.</p><p>A jar limits the supply of fresh air. As oxygen is used up, its concentration can fall too low to sustain the flame. Wax and some oxygen can still remain.</p>",
+    "demo": "Draw a triangle. Cross out one corner to explain the jar.",
+    "cliff": "In a candle, which part of the wax actually burns?"
+  },
+  {
+    "t": "Two changes in one candle",
+    "len": "5 min",
+    "body": "<p>Heat melts the solid wax. Liquid wax travels up the wick and vaporises. The <b>wax vapour</b> reacts with oxygen. Melting and vaporising take in energy. Burning releases enough to keep the cycle going.</p><p>Melting changes state. Burning rearranges atoms into new substances. A flame can drive an endothermic change beside it.</p>",
+    "demo": "Sketch a wick. Put arrows where wax travels and where oxygen enters.",
+    "cliff": "Where does the wax go when there is no visible smoke?"
+  },
+  {
+    "t": "Follow the carbon and hydrogen",
+    "len": "5 min",
+    "body": "<p>A hydrocarbon contains only carbon and hydrogen. With enough oxygen and good mixing, complete combustion gives <b>carbon dioxide and water</b>. For methane, write methane + oxygen → carbon dioxide + water.</p><p>One CH₄ has one C and four H atoms. One CO₂ takes the carbon. Two H₂O take the hydrogen. Count four O atoms on the right, supplied by two O₂ on the left. Energy leaves but has no atoms to count.</p>",
+    "demo": "Use letters on scraps of paper to build both sides.",
+    "cliff": "How would you identify two invisible products?"
+  },
+  {
+    "t": "Evidence beats a guess",
+    "len": "5 min",
+    "body": "<p>In a teacher demonstration, carbon dioxide turns clear <b>limewater milky</b>. Water turns <b>white anhydrous copper sulfate blue</b>. Droplets on a cold surface suggest condensation, but the surrounding air may already contain moisture.</p><p>Compare gases from the flame with air passed through the same apparatus without the flame. A control helps identify what the flame added.</p>",
+    "demo": "Make a three-column table for product, test and positive result.",
+    "cliff": "What would a black deposit tell you?"
+  },
+  {
+    "t": "When oxygen runs short",
+    "len": "5 min",
+    "body": "<p>Limited oxygen or poor mixing can cause <b>incomplete combustion</b>. Carbon may end up as carbon monoxide (CO) or solid carbon (soot), alongside some carbon dioxide. Hydrogen can still form water. Less energy is released per gram of the same fuel than in complete combustion.</p><p>CO is poisonous, colourless and odourless. No visible soot does not rule it out. A flame colour alone cannot identify a gas.</p>",
+    "demo": "Write CO and CO₂. Circle the difference and name each gas.",
+    "cliff": "Does every burning substance produce carbon dioxide?"
+  },
+  {
+    "t": "Test the fuel first",
+    "len": "5 min",
+    "body": "<p>Magnesium burns in oxygen to give <b>magnesium oxide</b>. There is no carbon or hydrogen in either reactant, so carbon dioxide and water cannot be products of this reaction.</p><p>Collected magnesium oxide can weigh more than the metal because oxygen joins it. A candle gets lighter because products escape. Count the entire closed system and the total mass stays constant.</p>",
+    "demo": "Write a mass account with a space for oxygen on the left.",
+    "cliff": "How could a metal gain mass while a candle loses it? Q15 needs both boundaries."
+  }
+];
+const MCQS = [
+  {
+    "n": 1,
+    "lvl": "warm-up",
+    "q": "Which gas in air supports ordinary burning?",
+    "o": [
+      "Nitrogen",
+      "Oxygen",
+      "Carbon dioxide",
+      "Water vapour"
+    ],
+    "a": 1,
+    "why": "Air is a mixture. Oxygen is the reactant."
+  },
+  {
+    "n": 2,
+    "lvl": "warm-up",
+    "q": "What burns just above the wick?",
+    "o": [
+      "Solid wax",
+      "Liquid wax alone",
+      "Wax vapour",
+      "Melted glass"
+    ],
+    "a": 2,
+    "why": "Melting supplies liquid. Vapour mixes with oxygen."
+  },
+  {
+    "n": 3,
+    "lvl": "standard",
+    "q": "Complete combustion of methane gives…",
+    "o": [
+      "Carbon dioxide and water",
+      "Carbon only",
+      "Oxygen and water",
+      "Carbon monoxide only"
+    ],
+    "a": 0,
+    "why": "Account for the hydrogen as well as the carbon."
+  },
+  {
+    "n": 4,
+    "lvl": "standard",
+    "q": "Which observation suggests incomplete combustion?",
+    "o": [
+      "Water droplets",
+      "Heat",
+      "Milky limewater",
+      "Black soot"
+    ],
+    "a": 3,
+    "why": "Soot is unoxidised carbon. Water can form in both cases."
+  },
+  {
+    "n": 5,
+    "lvl": "trap",
+    "q": "Magnesium burns in pure oxygen. Which product fits?",
+    "o": [
+      "Carbon dioxide",
+      "Magnesium oxide",
+      "Water",
+      "Methane"
+    ],
+    "a": 1,
+    "why": "There are no carbon or hydrogen atoms available."
+  }
+];
+const SHORTS = [
+  {
+    "n": 6,
+    "m": 2,
+    "lvl": "standard",
+    "q": "Give the fire triangle and explain why a jar can extinguish a candle.",
+    "scheme": [
+      "Fuel, oxygen and heat. [1]",
+      "Oxygen falls below the level needed to sustain burning. [1]"
+    ],
+    "tip": "Avoid saying every oxygen molecule is gone."
+  },
+  {
+    "n": 7,
+    "m": 2,
+    "lvl": "standard",
+    "q": "Write the word equation for complete combustion of methane.",
+    "scheme": [
+      "Methane + oxygen → [1]",
+      "Carbon dioxide + water. [1]"
+    ],
+    "tip": "Energy is transferred separately."
+  },
+  {
+    "n": 8,
+    "m": 2,
+    "lvl": "standard",
+    "q": "Give the test and positive result for carbon dioxide.",
+    "scheme": [
+      "Pass the gas through limewater. [1]",
+      "Clear limewater turns milky. [1]"
+    ],
+    "tip": "Bubbles alone only show a gas passing through."
+  },
+  {
+    "n": 9,
+    "m": 2,
+    "lvl": "standard",
+    "q": "How can a teacher identify water in the condensate?",
+    "scheme": [
+      "Use white anhydrous copper sulfate. [1]",
+      "It turns blue. [1]"
+    ],
+    "tip": "Name the starting colour."
+  },
+  {
+    "n": 10,
+    "m": 2,
+    "lvl": "trap",
+    "q": "Why is smell a poor warning of carbon monoxide?",
+    "scheme": [
+      "CO has no smell. [1]",
+      "It can poison someone without any warning smell. [1]"
+    ],
+    "tip": "Distinguish CO from visible soot."
+  }
+];
+const WORDS = [
+  {
+    "n": 11,
+    "m": 3,
+    "lvl": "standard",
+    "q": "A candle melts and burns. Identify the physical change, the chemical change and the energy direction for each.",
+    "hints": [
+      "Where does wax keep its identity?",
+      "Where do new substances form?",
+      "Which change supplies the other?"
+    ],
+    "sol": [
+      "Melting is physical and absorbs energy.",
+      "Burning vapour is chemical and releases energy.",
+      "Energy from burning supplies melting and vaporisation."
+    ]
+  },
+  {
+    "n": 12,
+    "m": 3,
+    "lvl": "standard",
+    "q": "A flame deposits black powder. Name it, explain why it formed and name a possible invisible hazard.",
+    "hints": [
+      "Which element is black here?",
+      "Check the air supply.",
+      "Think of a carbon oxide."
+    ],
+    "sol": [
+      "Carbon or soot.",
+      "Insufficient oxygen for complete combustion.",
+      "Poisonous carbon monoxide may form."
+    ]
+  },
+  {
+    "n": 13,
+    "m": 3,
+    "lvl": "standard",
+    "q": "Aarav writes CH₄ + O₂ → CO₂ + H₂O. Fix the product count, count oxygen atoms needed and write the corrected equation.",
+    "hints": [
+      "Start with hydrogen.",
+      "Count oxygen in both products.",
+      "Oxygen comes in pairs."
+    ],
+    "sol": [
+      "Two H₂O for four H atoms.",
+      "Four oxygen atoms needed.",
+      "CH₄ + 2O₂ → CO₂ + 2H₂O."
+    ]
+  },
+  {
+    "n": 14,
+    "m": 3,
+    "lvl": "hard",
+    "q": "A cold tube above a flame collects droplets. Dev says this proves complete combustion. Give a water test, a control and a reason his conclusion fails.",
+    "hints": [
+      "How do you identify water?",
+      "What was in the air before burning?",
+      "Can hydrogen still react when carbon makes soot?"
+    ],
+    "sol": [
+      "White anhydrous copper sulfate turns blue.",
+      "Repeat with room air and no flame.",
+      "Incomplete combustion can also produce water."
+    ]
+  },
+  {
+    "n": 15,
+    "m": 3,
+    "lvl": "hard",
+    "q": "A metal gains mass on burning while a candle loses mass. Explain both observations and predict the total mass change in a closed vessel.",
+    "hints": [
+      "Which gas joins the metal?",
+      "Where do wax products go?",
+      "Include every gas in the vessel."
+    ],
+    "sol": [
+      "Oxygen adds mass to the solid oxide.",
+      "Gaseous products escape from the candle.",
+      "Total mass is unchanged in a closed vessel because atoms are rearranged."
+    ]
+  }
+];
+/* ---------------- render videos ---------------- */
+const videoList = document.getElementById('videoList');
+VIDEOS.forEach((V,i)=>{
+  const c = document.createElement('div');
+  c.className = 'vid';
+  c.innerHTML = `
+    <div class="play">${i+1}</div>
+    <div>
+      <h3><a href="${V.url}" target="_blank" rel="noopener">${V.t}</a></h3>
+      <div class="chan">${V.ch}</div>
+      <p>${V.why}</p>
+      <div class="task"><strong>Your job:</strong> ${V.task}</div>
+    </div>`;
+  videoList.appendChild(c);
+});
+
+/* ---------------- render lessons ---------------- */
+const lessonList = document.getElementById('lessonList');
+LESSONS.forEach((L,i)=>{
+  const d = document.createElement('details');
+  d.className = 'lesson';
+  d.innerHTML = `
+    <summary><span class="no">${i+1}</span><span class="ttl">${L.t}</span><span class="len">${L.len}</span></summary>
+    <div class="lbody">
+      ${L.body}
+      <div class="kicker">Do this away from the screen</div>
+      <div class="demo">${L.demo}</div>
+      <div class="kicker">Before you move on</div>
+      <div class="cliff">${L.cliff}</div>
+      <label class="done"><input type="checkbox" data-lesson="${i}"> I've worked through this lesson</label>
+    </div>`;
+  lessonList.appendChild(d);
+});
+
+/* ---------------- render questions ---------------- */
+const mcqList = document.getElementById('mcqList');
+MCQS.forEach(Q=>{
+  const c = document.createElement('div');
+  c.className='qcard';
+  c.innerHTML = `
+    <div class="qhead"><span class="qn">Q${Q.n}</span><span class="lvl">${Q.lvl}</span><span class="mk">1 mark</span></div>
+    <p class="qtext">${Q.q}</p>
+    <div class="opts" data-mcq="${Q.n}">
+      ${Q.o.map((o,j)=>`<button type="button" class="opt" data-i="${j}"><span class="k">${'ABCD'[j]}</span><span>${o}</span></button>`).join('')}
+    </div>
+    <div class="fb" id="fb${Q.n}"></div>`;
+  mcqList.appendChild(c);
+});
+
+const shortList = document.getElementById('shortList');
+SHORTS.forEach(Q=>{
+  const c = document.createElement('div');
+  c.className='qcard';
+  c.innerHTML = `
+    <div class="qhead"><span class="qn">Q${Q.n}</span><span class="lvl">${Q.lvl}</span><span class="mk">${Q.m} marks</span></div>
+    <p class="qtext">${Q.q}</p>
+    <textarea data-note="${Q.n}" placeholder="Your answer…" aria-label="Your answer to question ${Q.n}"></textarea>
+    <div class="row"><button class="btn ghost" type="button" data-reveal="s${Q.n}">Show mark scheme</button></div>
+    <div class="solbox" id="s${Q.n}" style="display:none">
+      <ol>${Q.scheme.map(s=>`<li>${s}</li>`).join('')}</ol>
+      <p class="tipline">${Q.tip}</p>
+    </div>
+    ${markRow(Q.n,Q.m)}`;
+  shortList.appendChild(c);
+});
+
+const wordList = document.getElementById('wordList');
+WORDS.forEach(Q=>{
+  const c = document.createElement('div');
+  c.className='qcard';
+  c.innerHTML = `
+    <div class="qhead"><span class="qn">Q${Q.n}</span><span class="lvl${Q.lvl==='hard'?' hard':''}">${Q.lvl}</span><span class="mk">${Q.m} marks</span></div>
+    <p class="qtext">${Q.q}</p>
+    <textarea data-note="${Q.n}" placeholder="Your working…" aria-label="Your working for question ${Q.n}"></textarea>
+    <div class="row">
+      <button class="btn ghost" type="button" data-hint="${Q.n}">Give me a hint</button>
+      <button class="btn ghost" type="button" data-reveal="w${Q.n}">Show full solution</button>
+    </div>
+    <div id="h${Q.n}"></div>
+    <div class="solbox" id="w${Q.n}" style="display:none">
+      <ol>${Q.sol.map(s=>`<li>${s}</li>`).join('')}</ol>
+    </div>
+    ${markRow(Q.n,Q.m)}`;
+  wordList.appendChild(c);
+});
+
+function markRow(n,m){
+  let b='';
+  for(let i=0;i<=m;i++) b += `<button class="mbtn" type="button" data-mark="${n}" data-v="${i}">${i}</button>`;
+  return `<div class="selfmark"><span class="q">I scored</span>${b}<span class="q">out of ${m}</span></div>`;
+}
+
+/* ---------------- interactions ---------------- */
+document.addEventListener('click', e=>{
+  const opt = e.target.closest('.opt');
+  if(opt && !opt.disabled){
+    const n = +opt.closest('.opts').dataset.mcq;
+    answerMcq(n, +opt.dataset.i);
+    S.mcq[n] = +opt.dataset.i;
+    save(); refresh(); return;
+  }
+  const rev = e.target.closest('[data-reveal]');
+  if(rev){ document.getElementById(rev.dataset.reveal).style.display='block'; rev.remove(); return; }
+
+  const hb = e.target.closest('[data-hint]');
+  if(hb){
+    const n = +hb.dataset.hint;
+    const Q = WORDS.find(x=>x.n===n);
+    const host = document.getElementById('h'+n);
+    const shown = host.children.length;
+    if(shown < Q.hints.length){
+      const d=document.createElement('div');
+      d.className='hintbox';
+      d.innerHTML = `<strong>Hint ${shown+1}.</strong> ${Q.hints[shown]}`;
+      host.appendChild(d);
+      if(host.children.length===Q.hints.length) hb.textContent='No hints left';
+    }
+    return;
+  }
+  const mb = e.target.closest('[data-mark]');
+  if(mb){
+    const n = mb.dataset.mark, v = +mb.dataset.v;
+    S.marks[n] = v;
+    mb.parentElement.querySelectorAll('.mbtn').forEach(b=>b.classList.toggle('sel', +b.dataset.v===v));
+    save(); refresh(); return;
+  }
+});
+
+function answerMcq(n, i){
+  const Q = MCQS.find(x=>x.n===n);
+  const box = document.querySelector(`.opts[data-mcq="${n}"]`);
+  if(!box) return;
+  box.querySelectorAll('.opt').forEach(b=>{
+    b.disabled = true;
+    if(+b.dataset.i === Q.a) b.classList.add('right');
+    else if(+b.dataset.i === i) b.classList.add('wrong');
+  });
+  const fb = document.getElementById('fb'+n);
+  fb.className = 'fb on ' + (i===Q.a ? 'good':'bad');
+  fb.innerHTML = (i===Q.a ? '<strong>Correct.</strong> ' : '<strong>Not this time.</strong> ') + Q.why;
+}
+
+document.addEventListener('change', e=>{
+  const cb = e.target.closest('[data-lesson]');
+  if(cb){ S.lessons[cb.dataset.lesson] = cb.checked; save(); refresh(); }
+});
+document.addEventListener('input', e=>{
+  const ta = e.target.closest('[data-note]');
+  if(ta){ S.notes[ta.dataset.note] = ta.value; save(); }
+});
+
+document.getElementById('resetBtn').addEventListener('click', async ()=>{
+  if(!confirm('Clear every answer, mark and finished lesson on this page?')) return;
+  S = { lessons:{}, mcq:{}, marks:{}, notes:{}, puzzles:0 };
+  try{ await window.storage.delete(KEY); }catch(e){}
+  location.reload();
+});
+
+/* ---------------- progress ---------------- */
+function refresh(){
+  let marks = 0;
+  MCQS.forEach(Q=>{ if(S.mcq[Q.n]===Q.a) marks += 1; });
+  [...SHORTS,...WORDS].forEach(Q=>{ if(typeof S.marks[Q.n]==='number') marks += S.marks[Q.n]; });
+  const lessons = Object.values(S.lessons).filter(Boolean).length;
+  const small = 'font-size:15px;color:var(--ink-soft)';
+  document.getElementById('s-marks').innerHTML = marks + `<span style="${small}">/30</span>`;
+  document.getElementById('s-lessons').innerHTML = lessons + `<span style="${small}">/6</span>`;
+  document.getElementById('s-puzzles').textContent = S.puzzles||0;
+  document.getElementById('bar-marks').style.width = (marks/30*100)+'%';
+  document.getElementById('bar-lessons').style.width = (lessons/6*100)+'%';
+  document.getElementById('bar-puzzles').style.width = Math.min(100,(S.puzzles||0)*10)+'%';
+}
+
+function restore(){
+  Object.keys(S.lessons).forEach(i=>{
+    const cb = document.querySelector(`[data-lesson="${i}"]`);
+    if(cb) cb.checked = !!S.lessons[i];
+  });
+  Object.keys(S.mcq).forEach(n=>{ if(MCQS.find(x=>x.n==n)) answerMcq(+n, S.mcq[n]); });
+  Object.keys(S.marks).forEach(n=>{
+    const btn = document.querySelector(`[data-mark="${n}"][data-v="${S.marks[n]}"]`);
+    if(btn) btn.classList.add('sel');
+  });
+  Object.keys(S.notes).forEach(n=>{
+    const ta = document.querySelector(`[data-note="${n}"]`);
+    if(ta) ta.value = S.notes[n];
+  });
+  refresh();
+}
+
+
+
+
+function machine(id, calculate, puzzles){
+  const panel = document.getElementById(id);
+  const get = selector => panel.querySelector(selector);
+  const values = () => Array.from(panel.querySelectorAll('select'), el => Number(el.value));
+  const draw = () => {
+    const [caption, detail, bars] = calculate(values());
+    get('.result').innerHTML = '<strong>'+caption+'</strong>' + bars.map(([label,n,max]) =>
+      '<div class="reading"><span>'+label+'</span><meter min="0" max="'+max+'" value="'+n+'"></meter></div>'
+    ).join('') + detail;
+  };
+  let current = -1;
+  panel.addEventListener('change', draw);
+  get('.set').onclick = () => {
+    current = (current+1)%puzzles.length;
+    get('.challenge').hidden=false;
+    get('.challenge p').textContent=puzzles[current][0];
+    get('[role=status]').textContent='';
+    get('.check').disabled=false;
+  };
+  get('.check').onclick = () => {
+    const [task,goal,why] = puzzles[current];
+    const state = values();
+    if(!goal.every((v,i)=>v===null || v===state[i])){
+      get('[role=status]').textContent='Try again. Check each condition against your readings.';
+      return;
+    }
+    get('[role=status]').textContent='Solved. '+why;
+    get('.check').disabled=true;
+    S.puzzles++;
+    save();
+    refresh();
+  };
+  draw();
+}
+
+function boot(){
+  machine('lab1', ([a,b,c])=>{
+
+    const live=!a && b<2 && c;
+    return [live?(b?'Incomplete combustion possible':'Complete combustion model'):'No sustained flame',
+      live?(b?'Less oxygen can leave carbon monoxide or soot.':'Methane + oxygen → carbon dioxide + water. Energy leaves the flame.'):
+      'Missing parts · '+[a?'fuel':'',b===2?'oxygen':'',!c?'starting energy':''].filter(Boolean).join(', '),
+      [['Fuel',1-a,1],['Oxygen supply',2-b,2],['Ignition',c,1]]];
+
+  }, [["Show complete combustion.", [0, 0, 1], "All three conditions are met with ample oxygen."], ["Keep burning possible but allow soot.", [0, 1, 1], "Oxygen is limited."], ["Prevent ignition by removing only the fuel. Keep ample air.", [1, 0, 1], "Heat and oxygen alone are insufficient."]]);
+  machine('lab2', ([a,b,c])=>{
+
+    const pairs=[['C',1,b+1],['H',4,2*(c+1)],['O',2*(a+1),2*(b+1)+c+1]];
+    const off=pairs.filter(([,l,r])=>l!==r).map(([name])=>name);
+    return ['CH₄ + '+(a+1)+' O₂ → '+(b+1)+' CO₂ + '+(c+1)+' H₂O',
+      off.length?'Check these atoms · '+off.join(', '):'Balanced. Every atom has a place.',
+      pairs.flatMap(([name,l,r])=>[[name+' in · '+l,l,9],[name+' out · '+r,r,9]])];
+
+  }, [["Balance every element.", [1, 0, 1], "One carbon, four hydrogen and four oxygen atoms on each side."], ["Keep C and H balanced but leave the input short by two oxygen atoms.", [0, 0, 1], "One more O₂ would repair it."], ["Keep C and H balanced but supply two surplus oxygen atoms.", [2, 0, 1], "Unused oxygen would remain after burning."]]);
+}
+/* ---------------- boot ---------------- */
+(async function(){
+  await loadState();
+  restore();
+  boot();
+})();
+</script>
+
+<script>
+/* ---- hub bridge (2/2): mirror this page's progress strip into the hub ---- */
+(function(){
+  var ID='combustion', SUBJECT='chemistry', TITLE='Combustion Reactions', HKEY='hub-progress-v1';
+  function num(id){ var el=document.getElementById(id); if(!el) return 0;
+                    var m=(el.textContent||'').match(/-?\d+/); return m?parseInt(m[0],10):0; }
+  var last='';
+  function report(){
+    var row = { marks:num('s-marks'), marksTotal:30,
+                lessons:num('s-lessons'), lessonsTotal:6,
+                puzzles:num('s-puzzles'), subject:SUBJECT, title:TITLE, seen:Date.now() };
+    var sig = row.marks+'|'+row.lessons+'|'+row.puzzles;
+    if(sig===last) return; last=sig;
+    window.storage.get(HKEY).then(function(r){
+      var all={}; try{ all = r&&r.value ? JSON.parse(r.value) : {}; }catch(e){}
+      all[ID]=row;
+      return window.storage.set(HKEY, JSON.stringify(all));
+    }).catch(function(){});
+  }
+  function start(){
+    var el=document.getElementById('s-marks');
+    if(!el){ return; }
+    try{ new MutationObserver(report).observe(document.querySelector('.strip')||el,
+          {childList:true, subtree:true, characterData:true}); }catch(e){}
+    setInterval(report, 4000);
+    window.addEventListener('pagehide', report);
+    document.addEventListener('visibilitychange', function(){ if(document.hidden) report(); });
+    setTimeout(report, 900);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+</body>
+</html>

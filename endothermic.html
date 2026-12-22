@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endothermic Changes — Grade 7 IGCSE Chemistry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/json" id="hub-card">
+{
+  "id": "endothermic",
+  "file": "endothermic.html",
+  "subject": "chemistry",
+  "status": "ready",
+  "papers": 4,
+  "title": "Endothermic Changes",
+  "sub": "Chemistry · Unit 7.2 · pp. 145–154",
+  "blurb": "How can a pack cool your wrist without ice? Change the amount of powder, then see how a slow thermometer check can hide the deepest dip.",
+  "meta": [
+    "30 marks",
+    "6 lessons",
+    "Cold pack bench"
+  ]
+}
+</script>
+<style>
+:root{
+  --ink:#1A1A22;
+  --ink-soft:#575463;
+  --paper:#EBF1F4;
+  --card:#FFFFFF;
+  --line:#D8D2C6;
+  --line-soft:#E8E3DA;
+  --su:#155B96;
+  --su-tint:#DDEFFF;
+  --sv:#13685A;
+  --sv-tint:#DEF3EA;
+  --sa:#87345F;
+  --sa-tint:#FDE6EE;
+  --fr:var(--su);  --fr-tint:var(--su-tint);
+  --de:var(--sv);  --de-tint:var(--sv-tint);
+  --pc:var(--sa);  --pc-tint:var(--sa-tint);
+  --steel:#A29B8C;
+  --steel-dark:#6F6A5D;
+  --ok:#1B7F4B;
+  --ok-tint:#E6F3EC;
+  --no:#98241B;
+  --no-tint:#FBEAE8;
+  --display:'Bricolage Grotesque','Trebuchet MS',sans-serif;
+  --body:'Newsreader',Georgia,serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --r:14px;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 90px}
+h1,h2,h3,h4,.ui{font-family:var(--display);font-weight:700;letter-spacing:-0.01em;line-height:1.15}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+a{color:var(--fr)}
+:focus-visible{outline:3px solid var(--fr);outline-offset:2px;border-radius:4px}
+
+/* ---------- masthead ---------- */
+.mast{padding:42px 0 22px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.mast h1{font-size:clamp(34px,7.2vw,62px);font-weight:800;margin:12px 0 6px}
+.mast h1 i{font-style:normal;color:var(--fr)}
+.mast h1 em{font-style:normal;color:var(--de)}
+.mast h1 b{font-weight:800;color:var(--pc)}
+.mast p.lede{font-size:19px;color:var(--ink-soft);max-width:58ch;margin:0}
+.target{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ok);
+  border-radius:0 var(--r) var(--r) 0;padding:12px 15px;font-size:15.5px}
+.target strong{font-family:var(--display)}
+
+.strip{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin:22px 0 10px}
+.stat{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.stat b{display:block;font-family:var(--mono);font-size:26px;font-weight:700;line-height:1.1}
+.stat span{font-family:var(--display);font-size:12.5px;color:var(--ink-soft);letter-spacing:.02em}
+.bar{height:8px;background:var(--line-soft);border-radius:99px;overflow:hidden;margin-top:9px}
+.bar i{display:block;height:100%;width:0;background:var(--fr);border-radius:99px;transition:width .45s ease}
+
+nav.jump{position:sticky;top:0;z-index:20;margin:18px -20px 0;padding:10px 20px;
+  background:rgba(236,233,241,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+nav.jump a{flex:0 0 auto;font-family:var(--display);font-size:13.5px;font-weight:700;text-decoration:none;
+  color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 13px}
+nav.jump a:hover{border-color:var(--fr);color:var(--fr)}
+
+section{padding-top:46px}
+.shead{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:20px}
+.shead h2{font-size:clamp(24px,4.4vw,32px);margin:0}
+.shead .tag{font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin-left:auto;white-space:nowrap}
+.snote{margin-top:-8px;color:var(--ink-soft);font-size:15.5px}
+
+/* ---------- machine panels ---------- */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.panel-top{padding:16px 18px 6px}
+.panel-top h2{font-size:22px;margin:0 0 4px}
+.panel-top p{margin:0;font-size:15.5px;color:var(--ink-soft)}
+svg.stage{display:block;width:100%;height:auto;touch-action:none;user-select:none}
+
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line)}
+.ctrl label{font-family:var(--display);font-size:13px;color:var(--ink-soft);flex:0 0 auto}
+input[type=range]{flex:1 1 200px;accent-color:var(--pc);min-width:150px}
+input[type=number]{font-family:var(--mono);font-size:15px;width:110px;padding:7px 9px;border:1px solid var(--line);
+  border-radius:9px;background:var(--paper);color:var(--ink)}
+.btn{font-family:var(--display);font-weight:700;font-size:13.5px;cursor:pointer;border-radius:99px;
+  padding:8px 15px;border:1px solid var(--ink);background:var(--ink);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.small{font-size:12.5px;padding:6px 12px}
+.btn.on{background:var(--fr);border-color:var(--fr);color:#fff}
+
+.rows{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line-soft)}
+.rows.two{grid-template-columns:1fr 1fr}
+.cell{background:var(--card);padding:11px 15px}
+.cell .lab{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.cell .val{font-family:var(--mono);font-weight:700;font-size:19px;margin-top:3px}
+.cell .sub{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);margin-top:2px}
+.cell.f .lab{color:var(--fr)} .cell.f .val{color:var(--fr)}
+.cell.d .lab{color:var(--de)} .cell.d .val{color:var(--de)}
+.cell.p .lab{color:var(--pc)} .cell.p .val{color:var(--pc)}
+.phasebar{grid-column:1/-1;background:var(--card);padding:12px 15px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+  font-family:var(--display);font-weight:700;font-size:16px;border-top:1px solid var(--line-soft)}
+.pill{font-family:var(--mono);font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
+.pill.bal{background:var(--ok-tint);color:var(--ok)}
+.pill.go{background:var(--fr-tint);color:var(--fr)}
+.pill.up{background:var(--pc-tint);color:var(--pc)}
+.pill.down{background:var(--de-tint);color:var(--de)}
+.push{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.quizbox{grid-column:1/-1;background:var(--fr-tint);border-top:1px solid var(--line-soft);padding:12px 16px;font-size:15.5px;display:none}
+.quizbox.on{display:block}
+.quizbox .qrow{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap;align-items:center}
+
+/* ---------- hundred grid ---------- */
+#gridWrap{padding:16px}
+.hgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;max-width:400px;margin:0 auto;touch-action:none}
+.hcell{aspect-ratio:1/1;background:var(--paper);border:1px solid var(--line);border-radius:3px;cursor:pointer}
+.hcell.on{background:var(--fr);border-color:var(--fr)}
+.gtools{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+
+/* ---------- videos ---------- */
+.vid{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;
+  display:grid;grid-template-columns:auto 1fr;gap:14px}
+.vid .play{width:40px;height:40px;border-radius:11px;background:var(--fr);color:#fff;display:grid;place-items:center;
+  font-family:var(--mono);font-size:15px;font-weight:700}
+.vid h3{margin:0 0 3px;font-size:17.5px}
+.vid h3 a{text-decoration:none;color:var(--ink);border-bottom:2px solid var(--fr-tint)}
+.vid h3 a:hover{border-bottom-color:var(--fr)}
+.vid .chan{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);letter-spacing:.04em}
+.vid p{margin:8px 0 0;font-size:15.5px}
+.vid .task{margin-top:9px;background:var(--paper);border-left:3px solid var(--pc);padding:9px 12px;border-radius:0 8px 8px 0;font-size:15px}
+
+/* ---------- lessons ---------- */
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+.lesson > summary{list-style:none;cursor:pointer;padding:15px 17px;display:flex;gap:14px;align-items:center}
+.lesson > summary::-webkit-details-marker{display:none}
+.lesson .no{font-family:var(--mono);font-size:12px;font-weight:700;color:#fff;background:var(--ink);
+  width:26px;height:26px;border-radius:7px;display:grid;place-items:center;flex:0 0 auto}
+.lesson .ttl{font-family:var(--display);font-weight:700;font-size:17.5px;flex:1}
+.lesson .len{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);flex:0 0 auto}
+.lesson[open] .no{background:var(--fr)}
+.lbody{padding:0 17px 17px;border-top:1px solid var(--line-soft);margin-top:2px;padding-top:14px}
+.lbody p{margin:0 0 11px}
+.lbody ol,.lbody ul{margin:0 0 11px;padding-left:20px}
+.lbody li{margin-bottom:5px}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin:16px 0 5px}
+.demo{background:var(--paper);border-left:3px solid var(--de);padding:11px 14px;border-radius:0 8px 8px 0;font-size:15.5px}
+.cliff{border-left:3px solid var(--pc);background:var(--pc-tint);padding:11px 14px;border-radius:0 8px 8px 0;font-size:15.5px}
+.done{display:flex;align-items:center;gap:9px;margin-top:15px;font-family:var(--display);font-size:14px;cursor:pointer}
+.done input{width:18px;height:18px;accent-color:var(--ok)}
+.eqline{font-family:var(--mono);font-size:14.5px;background:var(--paper);padding:9px 12px;border-radius:8px;margin:10px 0;overflow-x:auto}
+.frtxt{color:var(--fr);font-weight:700}
+.detxt{color:var(--de);font-weight:700}
+.pctxt{color:var(--pc);font-weight:700}
+table.data{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13.5px;margin:10px 0}
+table.data th,table.data td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+table.data th{background:var(--paper);font-family:var(--display);font-size:13px}
+
+/* ---------- questions ---------- */
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 17px;margin-bottom:11px}
+.qhead{display:flex;gap:10px;align-items:baseline;margin-bottom:9px}
+.qhead .qn{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+.qhead .lvl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--paper);color:var(--ink-soft)}
+.qhead .lvl.hard{background:var(--pc-tint);color:var(--pc)}
+.qhead .mk{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);margin-left:auto;border:1px solid var(--line);border-radius:99px;padding:2px 9px}
+.qtext{margin:0 0 12px}
+.opts{display:grid;gap:7px}
+.opt{display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;padding:10px 13px;cursor:pointer;font-family:var(--body);font-size:16.5px;color:var(--ink)}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt .k{font-family:var(--mono);font-weight:700;font-size:13.5px;flex:0 0 auto;padding-top:2px}
+.opt.right{background:var(--ok-tint);border-color:var(--ok)}
+.opt.wrong{background:var(--no-tint);border-color:var(--no)}
+.opt[disabled]{cursor:default;opacity:.85}
+.opt.right[disabled],.opt.wrong[disabled]{opacity:1}
+.fb{margin-top:11px;font-size:15.5px;padding:10px 13px;border-radius:9px;display:none}
+.fb.on{display:block}
+.fb.good{background:var(--ok-tint);color:#14512F}
+.fb.bad{background:var(--no-tint);color:#6E1D17}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.hintbox{background:var(--de-tint);border-radius:9px;padding:10px 13px;margin-top:9px;font-size:15.5px}
+.solbox{background:var(--paper);border-radius:9px;padding:12px 14px;margin-top:9px;font-size:15.5px;border:1px solid var(--line)}
+.solbox ol{margin:6px 0 0;padding-left:20px}
+.solbox li{margin-bottom:5px}
+.selfmark{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:12px;border-top:1px dashed var(--line);padding-top:11px}
+.selfmark .q{font-family:var(--display);font-size:13.5px;color:var(--ink-soft)}
+.mbtn{font-family:var(--mono);font-weight:700;font-size:13.5px;min-width:36px;height:32px;border-radius:8px;
+  border:1px solid var(--line);background:var(--paper);cursor:pointer;color:var(--ink)}
+.mbtn:hover{border-color:var(--ink)}
+.mbtn.sel{background:var(--ok);border-color:var(--ok);color:#fff}
+textarea{width:100%;min-height:74px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+  font-family:var(--body);font-size:16px;color:var(--ink);background:var(--paper);resize:vertical}
+.tipline{font-size:14.5px;color:var(--ink-soft);margin-top:10px;font-style:italic}
+
+.traps{display:grid;gap:11px}
+.trap{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:0 var(--r) var(--r) 0;padding:14px 16px}
+.trap h4{margin:0 0 5px;font-size:16.5px}
+.trap p{margin:0;font-size:15.5px;color:var(--ink-soft)}
+
+.papers{display:grid;gap:11px}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;text-decoration:none;color:inherit}
+.paper:hover{border-color:var(--ink)}
+.paper .pn{font-family:var(--mono);font-weight:700;font-size:12px;color:#fff;background:var(--ink);padding:4px 9px;border-radius:7px}
+.paper .pn.hard{background:var(--pc)}
+.paper .pt{font-family:var(--display);font-weight:700;font-size:16.5px;flex:1 1 220px}
+.paper .pd{font-size:14.5px;color:var(--ink-soft);flex:1 1 100%;margin:0}
+
+footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--ink-soft)}
+
+@media (max-width:600px){
+  body{font-size:16.5px}
+  .rows,.rows.two{grid-template-columns:1fr}
+  .vid{grid-template-columns:1fr}
+  .vid .play{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+
+nav.jump{background:rgba(235,241,244,.95)}
+.lab{padding:clamp(14px,3vw,28px);background:var(--card);border:1px solid var(--line);border-radius:20px}
+.dials{display:flex;flex-wrap:wrap;gap:14px}
+.dials label{flex:1 1 170px;font:700 15px var(--display);min-width:0}
+.dials select{display:block;margin-top:6px;width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:var(--paper);font:16px var(--display);color:var(--ink)}
+.result{background:var(--fr-tint);padding:18px;margin:20px 0;border-radius:14px}
+.result strong{display:block;color:var(--fr);font:700 21px var(--display);margin-bottom:12px}
+.reading{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px;font:14px var(--mono);margin-bottom:10px}
+.reading meter{width:100%;height:23px}
+.challenge{border-top:1px solid var(--line);margin-top:16px}
+.challenge span{font-weight:600}
+</style>
+
+<script>
+/* ---- hub bridge (1/2): storage that works both inside Claude and on a plain web server ---- */
+(function(){
+  if(window.storage) return;
+  var mem = {};
+  var ls = null;
+  try{ ls = window.localStorage; ls.setItem('__t','1'); ls.removeItem('__t'); }catch(e){ ls = null; }
+  window.storage = {
+    get: function(k){ var v = ls ? ls.getItem(k) : (k in mem ? mem[k] : null);
+                      return Promise.resolve(v===null||v===undefined ? null : {key:k, value:v}); },
+    set: function(k,v){ try{ ls ? ls.setItem(k,v) : (mem[k]=v); }catch(e){}
+                        return Promise.resolve({key:k, value:v}); },
+    delete: function(k){ try{ ls ? ls.removeItem(k) : delete mem[k]; }catch(e){}
+                         return Promise.resolve({key:k, deleted:true}); },
+    list: function(p){ p = p||''; var keys=[];
+                       try{ var src = ls ? Object.keys(ls) : Object.keys(mem);
+                            keys = src.filter(function(k){ return k.indexOf(p)===0; }); }catch(e){}
+                       return Promise.resolve({keys:keys, prefix:p}); }
+  };
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+
+<a href="index.html" style="display:inline-block;margin:22px 0 -20px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft);border:1px solid var(--line);border-radius:99px;padding:6px 14px;background:var(--card)">&larr;&nbsp; Base camp</a>
+
+<header class="mast">
+  <div class="eyebrow">IGCSE Chemistry · Grade 7 · Unit 7.2 · pp. 145–154</div>
+  <h1>Endothermic <i>Changes</i></h1>
+  <p class="lede">How can a pack cool your wrist without ice? Change the amount of powder, then see how a slow thermometer check can hide the deepest dip.</p>
+  <div class="target">
+    <strong>The deal.</strong> You've been landing around <span class="num">10 out of 15</span>. This page is out of <span class="num">30</span>, so the honest target is <span class="num">21</span> on the first pass and <span class="num">26</span> on the second. Follow energy into the change and keep the minus sign.
+  </div>
+
+  <div class="strip">
+    <div class="stat"><b class="num" id="s-marks">0<span style="font-size:15px;color:var(--ink-soft)">/30</span></b><span>marks banked</span><div class="bar"><i id="bar-marks"></i></div></div>
+    <div class="stat"><b class="num" id="s-lessons">0<span style="font-size:15px;color:var(--ink-soft)">/6</span></b><span>lessons finished</span><div class="bar"><i id="bar-lessons"></i></div></div>
+    <div class="stat"><b class="num" id="s-puzzles">0</b><span>machine puzzles solved</span><div class="bar"><i id="bar-puzzles"></i></div></div>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Sections">
+  <a href="#lab1">Cold pack bench</a>
+  <a href="#videos">6 videos</a>
+  <a href="#lessons">6 lessons</a>
+  <a href="#lab2">Catch the dip</a>
+  <a href="#quick">Quick checks</a>
+  <a href="#short">Short answers</a>
+  <a href="#word">Word problems</a>
+  <a href="#traps">Exam traps</a>
+  <a href="#papers">Test papers</a>
+</nav>
+
+
+<section class="lab" id="lab1">
+  <div class="shead"><h2>Cold pack bench</h2><span class="tag">Model 1</span></div>
+  <p>Predict the reading before you change a dial. These are model readings for the same powder in water. Twice the powder transfers twice the energy here. Assume it all dissolves and ignore the cup’s heat capacity.</p><div class="dials"><label>Start<select id="lab1-0"><option value="0">20 °C</option><option value="1">24 °C</option><option value="2">28 °C</option></select></label><label>Powder<select id="lab1-1"><option value="0">1 g</option><option value="1">2 g</option><option value="2">3 g</option></select></label><label>Water<select id="lab1-2"><option value="0">50 g</option><option value="1">100 g</option></select></label></div>
+  <div class="result" aria-live="polite"></div>
+  <button class="btn set">Set me a puzzle</button>
+  <div class="challenge" hidden><p></p><button class="btn ghost check">Check</button> <span role="status"></span></div>
+</section>
+
+<section id="videos">
+  <div class="shead"><h2>Watch these six, in this order</h2><span class="tag">One written job each</span></div>
+  <p class="snote">Each video comes with one small written job. Do the job, or the video was a screensaver with chemistry on it. If you are not going to write the lines underneath, close the video and go straight to the questions instead — that is a legitimate choice.</p>
+  <div id="videoList"></div>
+</section>
+
+<!-- ============ LESSONS ============ -->
+<section id="lessons">
+  <div class="shead"><h2>Six lessons</h2><span class="tag">30 min</span></div>
+  <div id="lessonList"></div>
+</section>
+
+<section class="lab" id="lab2">
+  <div class="shead"><h2>Catch the dip</h2><span class="tag">Model 2</span></div>
+  <p>A fast change cools a cup. The room then warms it again. Sample this model every 10 seconds or every 30 seconds. Which reading would you report?</p><div class="dials"><label>Sampling interval<select id="lab2-0"><option value="0">30 seconds</option><option value="1">10 seconds</option></select></label><label>Reading to use<select id="lab2-1"><option value="0">Last</option><option value="1">Lowest</option><option value="2">Highest</option></select></label></div>
+  <div class="result" aria-live="polite"></div>
+  <button class="btn set">Set me a puzzle</button>
+  <div class="challenge" hidden><p></p><button class="btn ghost check">Check</button> <span role="status"></span></div>
+</section>
+
+<section id="quick">
+  <div class="shead"><h2>Quick checks</h2><span class="tag">Q1–Q5 · 5 marks</span></div>
+  <p class="snote">One try each, and the feedback tells you why. No notes, no looking back at the lessons. These are the five marks you should never drop.</p>
+  <div id="mcqList"></div>
+</section>
+
+<section id="short">
+  <div class="shead"><h2>Short answers</h2><span class="tag">Q6–Q10 · 10 marks</span></div>
+  <p class="snote">Write your answer first, <em>then</em> open the mark scheme and mark yourself honestly. Marks only count if you write your answer before opening the scheme — otherwise you're just reading, and reading feels like learning without being learning.</p>
+  <div id="shortList"></div>
+</section>
+
+<section id="word">
+  <div class="shead"><h2>Word problems</h2><span class="tag">Q11–Q15 · 15 marks</span></div>
+  <p class="snote">Stuck? Take one hint, not the whole solution. A hint costs you nothing; reading the answer costs you the question. Q14 and Q15 are the two that separate a 21 from a 26.</p>
+  <div id="wordList"></div>
+</section>
+
+
+
+<section id="traps">
+  <div class="shead"><h2>Five traps</h2><span class="tag">Read before any test</span></div>
+  <div class="traps">
+    <div class="trap"><h4>“Cold enters my hand.”</h4><p>Energy leaves your warmer hand.</p></div>
+    <div class="trap"><h4>“A fall of −7 °C.”</h4><p>Write a fall of 7 °C or a change of −7 °C.</p></div>
+    <div class="trap"><h4>“Every salt cools water.”</h4><p>Some warm it. Check the minimum and maximum against the start.</p></div>
+    <div class="trap"><h4>“A flat graph means no transfer.”</h4><p>Energy can change particle arrangement during melting.</p></div>
+    <div class="trap"><h4>“The missing solid was destroyed.”</h4><p>In an open kiln, carbon dioxide leaves. Include it in the mass balance.</p></div>
+  </div>
+</section>
+
+
+
+<section id="papers">
+  <div class="shead"><h2>The four test papers</h2><span class="tag">30 marks each</span></div>
+  <p class="snote">These are the printed papers that go with this page. Do them on paper, timed, with your phone in another room. Medium first; only move to the hard papers once you're clearing 21 on a medium one.</p>
+  <div class="papers">
+    <a class="paper" href="sheets/chemistry-endothermic-paper-a.pdf" download><span class="pn">A</span><span class="pt">Paper A — Medium</span><span class="num" style="color:var(--ink-soft);font-size:13px">35 min</span>
+      <p class="pd">Cold packs, signed changes and dissolving.</p></a>
+    <a class="paper" href="sheets/chemistry-endothermic-paper-b.pdf" download><span class="pn">B</span><span class="pt">Paper B — Medium</span><span class="num" style="color:var(--ink-soft);font-size:13px">35 min</span>
+      <p class="pd">Melting, evaporation and cooling curves.</p></a>
+    <a class="paper" href="sheets/chemistry-endothermic-paper-c.pdf" download><span class="pn hard">C</span><span class="pt">Paper C — Hard</span><span class="num" style="color:var(--ink-soft);font-size:13px">45 min</span>
+      <p class="pd">Thermal decomposition, mass and energy accounts.</p></a>
+    <a class="paper" href="sheets/chemistry-endothermic-paper-d.pdf" download><span class="pn hard">D</span><span class="pt">Paper D — Hard</span><span class="num" style="color:var(--ink-soft);font-size:13px">45 min</span>
+      <p class="pd">Sampling times, fair tests and two corrections.</p></a>
+  </div>
+</section>
+
+
+
+<footer>
+  <span>Your answers, marks and finished lessons are saved on this device.</span>
+  <button class="btn ghost" type="button" id="resetBtn" style="margin-left:auto">Reset my progress</button>
+</footer>
+
+
+</div>
+
+<script>
+
+
+const KEY = 'endothermic-progress-v1';
+let S = { lessons:{}, mcq:{}, marks:{}, notes:{}, puzzles:0 };
+let saveTimer = null;
+async function loadState(){
+  try{
+    const r = await window.storage.get(KEY);
+    if(r && r.value) S = Object.assign(S, JSON.parse(r.value));
+  }catch(e){}
+}
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async ()=>{
+    try{ await window.storage.set(KEY, JSON.stringify(S)); }catch(e){}
+  }, 350);
+}
+
+
+
+/* ---------------- videos ---------------- *//* ---------------- videos ---------------- */
+const VIDEOS = [
+  {
+    "url": "https://www.youtube.com/watch?v=MR8jMs7kOkI",
+    "ch": "Cienciabit: Science and Technology",
+    "t": "Inside a cold pack",
+    "why": "See what changes when the two contents mix.",
+    "task": "Sketch the barrier before use and the energy arrow after mixing."
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=hNNvIsQLSV8",
+    "ch": "Cognito",
+    "t": "Which way does energy travel?",
+    "why": "The diagrams separate the energy needed to start from the overall transfer.",
+    "task": "Draw a hump. Label start, finish and the push needed to get over it."
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=xYU7RSoOZ0U",
+    "ch": "FuseSchool - Global Education",
+    "t": "Changes of state",
+    "why": "Watch particle spacing change during melting.",
+    "task": "Sketch the same six particles just before and after melting."
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=HNyoeoHVnio",
+    "ch": "Jumeirah College Science",
+    "t": "Evaporation and cooling",
+    "why": "Connect a wet surface to a falling temperature.",
+    "task": "Draw the escaping particles and label the energy source."
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=Mw94Hd5tG8s",
+    "ch": "Cienciabit: Science and Technology",
+    "t": "Breaking down limestone",
+    "why": "Watch heat drive a chemical change.",
+    "task": "Write the starting substance and both products."
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=rdI7xEq4Ew8",
+    "ch": "Freesciencelessons",
+    "t": "Measuring a temperature change",
+    "why": "Watch where the thermometer goes and when readings are taken.",
+    "task": "Sketch the cup and label two ways to get a better reading."
+  }
+];
+const LESSONS = [
+  {
+    "t": "What leaves your wrist?",
+    "len": "5 min",
+    "body": "<p>An instant cold pack keeps water apart from a solid such as urea. When the barrier breaks, the solid dissolves. This particular dissolving process <b>takes in energy from its surroundings</b>. That is what endothermic means.</p><p>The liquid cools. Energy then moves from your warmer skin into the cooler pack. “Cold flows out” puts the arrow backwards.</p>",
+    "demo": "Draw wrist, pack and dissolving solid. Connect them with energy arrows.",
+    "cliff": "Can the pack cool without producing a new substance?"
+  },
+  {
+    "t": "Dissolving can go either way",
+    "len": "5 min",
+    "body": "<p>Water particles pull particles away from the solid and surround them. Separating particles costs energy. Attractions formed between particles release energy. For urea in water the cost is greater, so the process takes in energy overall.</p><p>The solid spreads through the water. It has not melted into liquid urea. Some other solids warm water when they dissolve. Use the readings to decide.</p>",
+    "demo": "Draw four solid particles in a cluster, then dispersed among water particles.",
+    "cliff": "Which reading matters if the liquid starts warming again?"
+  },
+  {
+    "t": "The lowest point",
+    "len": "5 min",
+    "body": "<p>Read the water temperature before mixing. Stir gently, record frequently and find the lowest temperature. For 24 °C down to 17 °C, <b>change = 17 − 24 = −7 °C</b>. The size of the fall is 7 °C.</p><p>A warmer room supplies energy to the cold cup. Late readings hide the dip. Insulation slows this transfer. Repeat with the same masses and starting temperatures.</p>",
+    "demo": "Write the change and the size of the fall on separate lines.",
+    "cliff": "Can something absorb energy without getting hotter?"
+  },
+  {
+    "t": "Ice at the melting point",
+    "len": "5 min",
+    "body": "<p>Pure ice melting at normal atmospheric pressure stays at about 0 °C while ice and water coexist in equilibrium. The energy helps particles escape fixed positions. They can slide past each other. Their average kinetic energy stays steady during the plateau.</p><p>Evaporation also requires energy. Faster particles tend to escape from the surface, leaving a lower average kinetic energy unless the liquid receives enough energy to compensate. That is how evaporating sweat cools you.</p>",
+    "demo": "Sketch a flat section on a heating graph and label both states.",
+    "cliff": "Does taking in energy always leave the same substance behind?"
+  },
+  {
+    "t": "Heat that makes new substances",
+    "len": "5 min",
+    "body": "<p>In a kiln, heat breaks down limestone. <b>Calcium carbonate → calcium oxide + carbon dioxide</b>. This is thermal decomposition. Energy is taken in overall. The solid left weighs less because gas escapes.</p><p>Compare melting. Melted ice is still water. Calcium oxide is a different substance from calcium carbonate. That is your evidence for chemical change.</p>",
+    "demo": "Cover the equation and write it from memory. Circle the escaping product.",
+    "cliff": "If heating is involved, how do you distinguish decomposition from a fuel burning?"
+  },
+  {
+    "t": "Starting energy or overall energy?",
+    "len": "5 min",
+    "body": "<p>Fuel may need a spark but then releases energy overall. Decomposing limestone needs a net input. For a reaction, breaking bonds costs energy and forming bonds releases it. If breaking costs more, the reaction is endothermic.</p><p>Picture a graph of chemical energy. Endothermic products sit <b>above</b> the reactants. The height of the hump tells you about starting the reaction. Measure between the two ends to decide the overall direction.</p>",
+    "demo": "Draw two humps with the same peak. Finish one above its start and one below.",
+    "cliff": "Can a hotter kiln contain a change that takes in energy? Defend your answer in Q15."
+  }
+];
+const MCQS = [
+  {
+    "n": 1,
+    "lvl": "warm-up",
+    "q": "In an endothermic change, energy moves…",
+    "o": [
+      "Into the change",
+      "Into the surroundings overall",
+      "Nowhere",
+      "Only into a flame"
+    ],
+    "a": 0,
+    "why": "The surroundings supply energy even though they may feel colder."
+  },
+  {
+    "n": 2,
+    "lvl": "warm-up",
+    "q": "24 °C to 17 °C. What is the signed change?",
+    "o": [
+      "7 °C",
+      "41 °C",
+      "−7 °C",
+      "17 °C"
+    ],
+    "a": 2,
+    "why": "Use final minus initial. A fall of 7 has a negative sign."
+  },
+  {
+    "n": 3,
+    "lvl": "standard",
+    "q": "Which takes in energy?",
+    "o": [
+      "Condensing",
+      "Freezing",
+      "Burning",
+      "Melting"
+    ],
+    "a": 3,
+    "why": "Melting frees particles from fixed positions. Freezing is the reverse."
+  },
+  {
+    "n": 4,
+    "lvl": "standard",
+    "q": "What escapes from decomposing calcium carbonate?",
+    "o": [
+      "Oxygen",
+      "Carbon dioxide",
+      "Hydrogen",
+      "Calcium vapour"
+    ],
+    "a": 1,
+    "why": "The carbonate gives an oxide and carbon dioxide. Oxygen gas is a common guess."
+  },
+  {
+    "n": 5,
+    "lvl": "trap",
+    "q": "A cold pack warms after use. Why?",
+    "o": [
+      "Cold escapes",
+      "Dissolving must release heat",
+      "The room supplies energy",
+      "Particles swell"
+    ],
+    "a": 2,
+    "why": "A warmer room transfers energy to the colder pack. The original change is over."
+  }
+];
+const SHORTS = [
+  {
+    "n": 6,
+    "m": 2,
+    "lvl": "standard",
+    "q": "Define endothermic and describe the effect on the surrounding water in an insulated cup.",
+    "scheme": [
+      "The process takes in energy from its surroundings. [1]",
+      "Water cools. [1]"
+    ],
+    "tip": "Give the arrow and its effect."
+  },
+  {
+    "n": 7,
+    "m": 2,
+    "lvl": "standard",
+    "q": "Readings are 22, 18, 14, 16 °C. Find the minimum and signed change from the start to that minimum.",
+    "scheme": [
+      "14 °C. [1]",
+      "14 − 22 = −8 °C. [1]"
+    ],
+    "tip": "Ignore the rebound."
+  },
+  {
+    "n": 8,
+    "m": 2,
+    "lvl": "standard",
+    "q": "Why can evaporating sweat cool your skin?",
+    "scheme": [
+      "Evaporation needs energy. [1]",
+      "Some comes from your skin, which cools. [1]"
+    ],
+    "tip": "Identify the source."
+  },
+  {
+    "n": 9,
+    "m": 2,
+    "lvl": "standard",
+    "q": "Write the word equation for thermal decomposition of limestone.",
+    "scheme": [
+      "Calcium carbonate on the left. [1]",
+      "Calcium oxide + carbon dioxide on the right. [1]"
+    ],
+    "tip": "Heat is a condition."
+  },
+  {
+    "n": 10,
+    "m": 2,
+    "lvl": "trap",
+    "q": "Why is dissolving urea different from melting it?",
+    "scheme": [
+      "Dissolving disperses particles through a solvent. [1]",
+      "Melting changes the solid itself into a liquid. [1]"
+    ],
+    "tip": "Name the second substance involved in dissolving."
+  }
+];
+const WORDS = [
+  {
+    "n": 11,
+    "m": 3,
+    "lvl": "standard",
+    "q": "A pack starts at 25 °C, reaches 19 °C and returns to 23 °C. Calculate the greatest fall, classify the change and explain recovery.",
+    "hints": [
+      "Find the minimum.",
+      "Which way did energy go?",
+      "Compare room and pack."
+    ],
+    "sol": [
+      "25 − 19 = 6 °C.",
+      "Endothermic, taking energy from the water.",
+      "Warmer surroundings transfer energy back."
+    ]
+  },
+  {
+    "n": 12,
+    "m": 3,
+    "lvl": "standard",
+    "q": "A sealed bag contains water and urea in separate compartments. Explain why squeezing starts cooling, what happens to the particles and why the mass stays constant.",
+    "hints": [
+      "Look for the barrier.",
+      "Picture the solid after mixing.",
+      "Check the outer boundary."
+    ],
+    "sol": [
+      "The barrier breaks and endothermic dissolving starts.",
+      "Urea particles spread among water particles.",
+      "Nothing enters or leaves the sealed bag."
+    ]
+  },
+  {
+    "n": 13,
+    "m": 3,
+    "lvl": "standard",
+    "q": "Nila tests two salts with different masses of water in different cups. Give two controls and the result she should compare.",
+    "hints": [
+      "What shares the energy?",
+      "Where can energy enter?",
+      "Account for starting readings."
+    ],
+    "sol": [
+      "Same mass of water.",
+      "Identical insulated cups. Also keep salt mass and starting temperature fixed.",
+      "Compare falls from the start to the minimum."
+    ]
+  },
+  {
+    "n": 14,
+    "m": 3,
+    "lvl": "hard",
+    "q": "Ice melts at a steady 0 °C despite energy entering. Explain the particle arrangement change, where the energy goes and why temperature stays constant.",
+    "hints": [
+      "What can liquid particles do?",
+      "Think about attractions.",
+      "What does temperature track?"
+    ],
+    "sol": [
+      "Particles leave fixed positions and slide past each other.",
+      "Energy helps overcome attractions.",
+      "Average kinetic energy stays constant during melting."
+    ]
+  },
+  {
+    "n": 15,
+    "m": 3,
+    "lvl": "hard",
+    "q": "A kiln is hotter than the room. Breaking bonds in a model reaction costs 8 units and forming bonds returns 3. Calculate the net transfer, classify the reaction and assess the claim that a hot kiln proves energy release.",
+    "hints": [
+      "Compare cost and return.",
+      "Name the direction.",
+      "Who heats the kiln?"
+    ],
+    "sol": [
+      "8 − 3 = 5 units taken in.",
+      "Endothermic.",
+      "An external source heats the kiln. Its temperature alone cannot show the direction of transfer."
+    ]
+  }
+];
+/* ---------------- render videos ---------------- */
+const videoList = document.getElementById('videoList');
+VIDEOS.forEach((V,i)=>{
+  const c = document.createElement('div');
+  c.className = 'vid';
+  c.innerHTML = `
+    <div class="play">${i+1}</div>
+    <div>
+      <h3><a href="${V.url}" target="_blank" rel="noopener">${V.t}</a></h3>
+      <div class="chan">${V.ch}</div>
+      <p>${V.why}</p>
+      <div class="task"><strong>Your job:</strong> ${V.task}</div>
+    </div>`;
+  videoList.appendChild(c);
+});
+
+/* ---------------- render lessons ---------------- */
+const lessonList = document.getElementById('lessonList');
+LESSONS.forEach((L,i)=>{
+  const d = document.createElement('details');
+  d.className = 'lesson';
+  d.innerHTML = `
+    <summary><span class="no">${i+1}</span><span class="ttl">${L.t}</span><span class="len">${L.len}</span></summary>
+    <div class="lbody">
+      ${L.body}
+      <div class="kicker">Do this away from the screen</div>
+      <div class="demo">${L.demo}</div>
+      <div class="kicker">Before you move on</div>
+      <div class="cliff">${L.cliff}</div>
+      <label class="done"><input type="checkbox" data-lesson="${i}"> I've worked through this lesson</label>
+    </div>`;
+  lessonList.appendChild(d);
+});
+
+/* ---------------- render questions ---------------- */
+const mcqList = document.getElementById('mcqList');
+MCQS.forEach(Q=>{
+  const c = document.createElement('div');
+  c.className='qcard';
+  c.innerHTML = `
+    <div class="qhead"><span class="qn">Q${Q.n}</span><span class="lvl">${Q.lvl}</span><span class="mk">1 mark</span></div>
+    <p class="qtext">${Q.q}</p>
+    <div class="opts" data-mcq="${Q.n}">
+      ${Q.o.map((o,j)=>`<button type="button" class="opt" data-i="${j}"><span class="k">${'ABCD'[j]}</span><span>${o}</span></button>`).join('')}
+    </div>
+    <div class="fb" id="fb${Q.n}"></div>`;
+  mcqList.appendChild(c);
+});
+
+const shortList = document.getElementById('shortList');
+SHORTS.forEach(Q=>{
+  const c = document.createElement('div');
+  c.className='qcard';
+  c.innerHTML = `
+    <div class="qhead"><span class="qn">Q${Q.n}</span><span class="lvl">${Q.lvl}</span><span class="mk">${Q.m} marks</span></div>
+    <p class="qtext">${Q.q}</p>
+    <textarea data-note="${Q.n}" placeholder="Your answer…" aria-label="Your answer to question ${Q.n}"></textarea>
+    <div class="row"><button class="btn ghost" type="button" data-reveal="s${Q.n}">Show mark scheme</button></div>
+    <div class="solbox" id="s${Q.n}" style="display:none">
+      <ol>${Q.scheme.map(s=>`<li>${s}</li>`).join('')}</ol>
+      <p class="tipline">${Q.tip}</p>
+    </div>
+    ${markRow(Q.n,Q.m)}`;
+  shortList.appendChild(c);
+});
+
+const wordList = document.getElementById('wordList');
+WORDS.forEach(Q=>{
+  const c = document.createElement('div');
+  c.className='qcard';
+  c.innerHTML = `
+    <div class="qhead"><span class="qn">Q${Q.n}</span><span class="lvl${Q.lvl==='hard'?' hard':''}">${Q.lvl}</span><span class="mk">${Q.m} marks</span></div>
+    <p class="qtext">${Q.q}</p>
+    <textarea data-note="${Q.n}" placeholder="Your working…" aria-label="Your working for question ${Q.n}"></textarea>
+    <div class="row">
+      <button class="btn ghost" type="button" data-hint="${Q.n}">Give me a hint</button>
+      <button class="btn ghost" type="button" data-reveal="w${Q.n}">Show full solution</button>
+    </div>
+    <div id="h${Q.n}"></div>
+    <div class="solbox" id="w${Q.n}" style="display:none">
+      <ol>${Q.sol.map(s=>`<li>${s}</li>`).join('')}</ol>
+    </div>
+    ${markRow(Q.n,Q.m)}`;
+  wordList.appendChild(c);
+});
+
+function markRow(n,m){
+  let b='';
+  for(let i=0;i<=m;i++) b += `<button class="mbtn" type="button" data-mark="${n}" data-v="${i}">${i}</button>`;
+  return `<div class="selfmark"><span class="q">I scored</span>${b}<span class="q">out of ${m}</span></div>`;
+}
+
+/* ---------------- interactions ---------------- */
+document.addEventListener('click', e=>{
+  const opt = e.target.closest('.opt');
+  if(opt && !opt.disabled){
+    const n = +opt.closest('.opts').dataset.mcq;
+    answerMcq(n, +opt.dataset.i);
+    S.mcq[n] = +opt.dataset.i;
+    save(); refresh(); return;
+  }
+  const rev = e.target.closest('[data-reveal]');
+  if(rev){ document.getElementById(rev.dataset.reveal).style.display='block'; rev.remove(); return; }
+
+  const hb = e.target.closest('[data-hint]');
+  if(hb){
+    const n = +hb.dataset.hint;
+    const Q = WORDS.find(x=>x.n===n);
+    const host = document.getElementById('h'+n);
+    const shown = host.children.length;
+    if(shown < Q.hints.length){
+      const d=document.createElement('div');
+      d.className='hintbox';
+      d.innerHTML = `<strong>Hint ${shown+1}.</strong> ${Q.hints[shown]}`;
+      host.appendChild(d);
+      if(host.children.length===Q.hints.length) hb.textContent='No hints left';
+    }
+    return;
+  }
+  const mb = e.target.closest('[data-mark]');
+  if(mb){
+    const n = mb.dataset.mark, v = +mb.dataset.v;
+    S.marks[n] = v;
+    mb.parentElement.querySelectorAll('.mbtn').forEach(b=>b.classList.toggle('sel', +b.dataset.v===v));
+    save(); refresh(); return;
+  }
+});
+
+function answerMcq(n, i){
+  const Q = MCQS.find(x=>x.n===n);
+  const box = document.querySelector(`.opts[data-mcq="${n}"]`);
+  if(!box) return;
+  box.querySelectorAll('.opt').forEach(b=>{
+    b.disabled = true;
+    if(+b.dataset.i === Q.a) b.classList.add('right');
+    else if(+b.dataset.i === i) b.classList.add('wrong');
+  });
+  const fb = document.getElementById('fb'+n);
+  fb.className = 'fb on ' + (i===Q.a ? 'good':'bad');
+  fb.innerHTML = (i===Q.a ? '<strong>Correct.</strong> ' : '<strong>Not this time.</strong> ') + Q.why;
+}
+
+document.addEventListener('change', e=>{
+  const cb = e.target.closest('[data-lesson]');
+  if(cb){ S.lessons[cb.dataset.lesson] = cb.checked; save(); refresh(); }
+});
+document.addEventListener('input', e=>{
+  const ta = e.target.closest('[data-note]');
+  if(ta){ S.notes[ta.dataset.note] = ta.value; save(); }
+});
+
+document.getElementById('resetBtn').addEventListener('click', async ()=>{
+  if(!confirm('Clear every answer, mark and finished lesson on this page?')) return;
+  S = { lessons:{}, mcq:{}, marks:{}, notes:{}, puzzles:0 };
+  try{ await window.storage.delete(KEY); }catch(e){}
+  location.reload();
+});
+
+/* ---------------- progress ---------------- */
+function refresh(){
+  let marks = 0;
+  MCQS.forEach(Q=>{ if(S.mcq[Q.n]===Q.a) marks += 1; });
+  [...SHORTS,...WORDS].forEach(Q=>{ if(typeof S.marks[Q.n]==='number') marks += S.marks[Q.n]; });
+  const lessons = Object.values(S.lessons).filter(Boolean).length;
+  const small = 'font-size:15px;color:var(--ink-soft)';
+  document.getElementById('s-marks').innerHTML = marks + `<span style="${small}">/30</span>`;
+  document.getElementById('s-lessons').innerHTML = lessons + `<span style="${small}">/6</span>`;
+  document.getElementById('s-puzzles').textContent = S.puzzles||0;
+  document.getElementById('bar-marks').style.width = (marks/30*100)+'%';
+  document.getElementById('bar-lessons').style.width = (lessons/6*100)+'%';
+  document.getElementById('bar-puzzles').style.width = Math.min(100,(S.puzzles||0)*10)+'%';
+}
+
+function restore(){
+  Object.keys(S.lessons).forEach(i=>{
+    const cb = document.querySelector(`[data-lesson="${i}"]`);
+    if(cb) cb.checked = !!S.lessons[i];
+  });
+  Object.keys(S.mcq).forEach(n=>{ if(MCQS.find(x=>x.n==n)) answerMcq(+n, S.mcq[n]); });
+  Object.keys(S.marks).forEach(n=>{
+    const btn = document.querySelector(`[data-mark="${n}"][data-v="${S.marks[n]}"]`);
+    if(btn) btn.classList.add('sel');
+  });
+  Object.keys(S.notes).forEach(n=>{
+    const ta = document.querySelector(`[data-note="${n}"]`);
+    if(ta) ta.value = S.notes[n];
+  });
+  refresh();
+}
+
+
+
+
+function machine(id, calculate, puzzles){
+  const panel = document.getElementById(id);
+  const get = selector => panel.querySelector(selector);
+  const values = () => Array.from(panel.querySelectorAll('select'), el => Number(el.value));
+  const draw = () => {
+    const [caption, detail, bars] = calculate(values());
+    get('.result').innerHTML = '<strong>'+caption+'</strong>' + bars.map(([label,n,max]) =>
+      '<div class="reading"><span>'+label+'</span><meter min="0" max="'+max+'" value="'+n+'"></meter></div>'
+    ).join('') + detail;
+  };
+  let current = -1;
+  panel.addEventListener('change', draw);
+  get('.set').onclick = () => {
+    current = (current+1)%puzzles.length;
+    get('.challenge').hidden=false;
+    get('.challenge p').textContent=puzzles[current][0];
+    get('[role=status]').textContent='';
+    get('.check').disabled=false;
+  };
+  get('.check').onclick = () => {
+    const [task,goal,why] = puzzles[current];
+    const state = values();
+    if(!goal.every((v,i)=>v===null || v===state[i])){
+      get('[role=status]').textContent='Try again. Check each condition against your readings.';
+      return;
+    }
+    get('[role=status]').textContent='Solved. '+why;
+    get('.check').disabled=true;
+    S.puzzles++;
+    save();
+    refresh();
+  };
+  draw();
+}
+
+function boot(){
+  machine('lab1', ([a,b,c])=>{
+
+    const start=20+a*4, delta=-1*4*(b+1)/(1+c), end=start+delta;
+    return [start+' → '+end+' °C · change '+(delta>0?'+':'')+delta+' °C',
+      delta>0?'Dissolving → water. The water gains energy.':'Water → dissolving process. The water loses energy.',
+      [['Start '+start+' °C',start,40],['Reading '+end+' °C',end,40]]];
+
+  }, [["Start at 24 °C. Use 50 g of water and finish at 16 °C.", [1, 1, 0], "Two grams give an 8 °C change here."], ["Use 100 g of water. Start at 20 °C and get a 6 °C fall.", [0, 2, 1], "More water shares the same transfer."], ["Use the least powder to change 28 °C by 4 °C.", [2, 0, 0], "Less water gives a larger change per gram."]]);
+  machine('lab2', ([a,b,c])=>{
+
+    const readings=a?[24,20,17,19,21,22,23]:[24,19,23];
+    const pick=[23,Math.min(...readings),24][b];
+    return ['Reported change '+(pick-24)+' °C',a?'The dip at 20 s is visible. Compare it with the last reading.':'You skipped the readings between 0 and 30 s.',
+      readings.map((t,i)=>[i*(a?10:30)+' s · '+t+' °C',t,25])];
+
+  }, [["Report the full 7 °C fall.", [1, 1], "The minimum arrives at 20 seconds."], ["Show how a careful choice of reading still misses 2 °C of the fall with sparse sampling.", [0, 1], "The lowest sample is 19 °C."], ["Take frequent readings but report only a 1 °C fall.", [1, 0], "The last reading hides the dip."]]);
+}
+/* ---------------- boot ---------------- */
+(async function(){
+  await loadState();
+  restore();
+  boot();
+})();
+</script>
+
+<script>
+/* ---- hub bridge (2/2): mirror this page's progress strip into the hub ---- */
+(function(){
+  var ID='endothermic', SUBJECT='chemistry', TITLE='Endothermic Changes', HKEY='hub-progress-v1';
+  function num(id){ var el=document.getElementById(id); if(!el) return 0;
+                    var m=(el.textContent||'').match(/-?\d+/); return m?parseInt(m[0],10):0; }
+  var last='';
+  function report(){
+    var row = { marks:num('s-marks'), marksTotal:30,
+                lessons:num('s-lessons'), lessonsTotal:6,
+                puzzles:num('s-puzzles'), subject:SUBJECT, title:TITLE, seen:Date.now() };
+    var sig = row.marks+'|'+row.lessons+'|'+row.puzzles;
+    if(sig===last) return; last=sig;
+    window.storage.get(HKEY).then(function(r){
+      var all={}; try{ all = r&&r.value ? JSON.parse(r.value) : {}; }catch(e){}
+      all[ID]=row;
+      return window.storage.set(HKEY, JSON.stringify(all));
+    }).catch(function(){});
+  }
+  function start(){
+    var el=document.getElementById('s-marks');
+    if(!el){ return; }
+    try{ new MutationObserver(report).observe(document.querySelector('.strip')||el,
+          {childList:true, subtree:true, characterData:true}); }catch(e){}
+    setInterval(report, 4000);
+    window.addEventListener('pagehide', report);
+    document.addEventListener('visibilitychange', function(){ if(document.hidden) report(); });
+    setTimeout(report, 900);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+</body>
+</html>
