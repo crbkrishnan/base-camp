@@ -23,6 +23,7 @@ Last updated: 22 December 2026.
 | Characteristics of forces | Physics | `forces.html` | tug-of-war rig, weighing bay | A–D + scheme |
 | Pressure in solids and liquids | Physics | `pressure.html` | pressure pad, depth tank | A–D + scheme |
 | Gas pressure and diffusion | Physics | `gaspressure.html` | gas box, diffusion tube | A–D + scheme |
+| Electromagnets and their uses | Physics | `electromagnets.html` | coil and relay benches, 40 practice problems | A–D + scheme |
 | Magnets and magnetic fields | Physics | `magnetism.html` | field plotter, two-magnet bench | A–D + scheme |
 | Reading comprehension | English | `reading.html` | evidence bench, mark machine | A–D + scheme |
 | Hindi sentence construction | Hindi | `hindi.html` | sentence builder, marker machine | **none yet** |
@@ -120,6 +121,15 @@ Checked against the Grade 7 portions in August 2026. Four pages were added on 30
 | 9.4 | The particle model and pressure | `gaspressure.html` |
 | 9.5 | Diffusion | `gaspressure.html` |
 | 11.1 | Magnetic fields | `magnetism.html` |
+| 11.2–11.3 | Electromagnets and uses of electromagnets | `electromagnets.html` |
+
+22 December 2026. Units 8.1–8.2 keep the original Speed page, saved answers and papers.
+The new practice graph measures distance from home. Starting a journey puzzle clears the previous preset.
+Units 11.2–11.3 share a new page covering coils, fair tests, cranes, relays and bells.
+The field bars are a relative classroom model. Both pages save 40 unmarked ticks in `S.lab`.
+Keep the problem order stable. Run `node tools/test_physics.js` to check both pages.
+`tools/papers/physics_electromagnets.py` opts into separate mark scheme pages with `separate_papers`.
+YouTube oEmbed confirmed all twelve links. Full video content and physical phone layouts remain unchecked.
 
 Two notes on how this was split:
 

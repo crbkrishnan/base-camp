@@ -52,6 +52,7 @@ forces.html             Physics   · characteristics of forces
 pressure.html           Physics   · pressure in solids and liquids
 gaspressure.html        Physics   · gas pressure, particle model, diffusion
 magnetism.html          Physics   · magnets and magnetic fields
+electromagnets.html     Physics   · electromagnets and their uses (11.2–11.3)
 respiration.html        Biology   · gas exchange
 particles.html          Chemistry · the particle model
 mixtures.html           Chemistry · pure substances and mixtures

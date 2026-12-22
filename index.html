@@ -397,6 +397,10 @@ let S = { puzzles:{}, filter:'all', pIdx:null };
    The printed papers live on each topic page, in its #papers section — set papers
    to how many that page links, and this hub signposts them.                      */
 const TOPICS = [
+ {id:'electromagnets', file:'electromagnets.html', subject:'physics', status:'ready', papers:4,
+  title:'Electromagnets', sub:'11.2 Electromagnets · 11.3 Uses of electromagnets',
+  blurb:'Wind a coil, reverse its poles and find out why a relay can click while the lamp stays dark. Then diagnose a crane and a bell.',
+  meta:['30 marks', '6 lessons', 'coil & relay']},
  {id:'transformations', file:'transformations.html', subject:'maths', status:'ready', papers:4,
   title:'Slide, Flip, Turn', sub:'Translation, reflection and rotation on a coordinate grid',
   blurb:'A live transformation grid where you slide, flip and turn a flag onto a target, and a describe-it bench that applies your written description and shows you where it really lands. Pitched above textbook level, with a warm-up gate, a toolkit and a 40-problem practice ladder that climbs from one-step to final-question level.',
@@ -534,9 +538,9 @@ const TOPICS = [
   meta:['30 marks','6 lessons','live particle box']},
 
  {id:'speed', file:'speed.html', subject:'physics', status:'ready', papers:4,
-  title:'How Fast, How Far, How Long', sub:'Speed, distance, time and travel graphs',
-  blurb:'A car on a road with its distance–time graph drawing itself underneath, so the gradient stops being an abstract picture. Plus a solver that shows the working the way the exam wants it.',
-  meta:['30 marks','6 lessons','live journey graph']},
+  title:'How Fast, How Far, How Long', sub:'8.1 Speed · 8.2 Distance–time graphs',
+  blurb:'Run a journey, read its graph and solve for speed, distance or time. Work through 40 problems from unit conversions to catch-up races.',
+  meta:['30 marks', '6 lessons', 'live journey graph']},
 
  {id:'acids', subject:'chemistry', status:'next',
   title:'Acids and Alkalis', sub:'pH, indicators, neutralisation',
